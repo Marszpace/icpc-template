@@ -225,6 +225,37 @@
 
 \lstdefinelanguage{raw}{} % Raw language, no keywords.
 
+% Syntax highlighting. preprocessor.py prints C++ in the language hlcpp: emph class 1 = the file's
+% function names, class 2 = its type names, number literals between backticks (invisible delimiters).
+% By default everything is black as before (bold keywords, italic comments); \kactlhighlighting
+% in kactl.tex switches on the colours of VS Code's Light+ theme, with variables in black.
+\lstdefinelanguage{hlcpp}[ISO]{C++}{
+	keywords={alignas,alignof,auto,bool,char,class,const,constexpr,decltype,delete,double,enum,explicit,
+		extern,false,float,friend,inline,int,long,mutable,namespace,new,noexcept,nullptr,operator,private,
+		protected,public,short,signed,sizeof,static,static_assert,struct,template,this,true,typedef,typename,
+		union,unsigned,using,virtual,void,volatile},
+	morekeywords=[2]{if,else,for,while,do,return,break,continue,goto,switch,case,default,try,catch,throw},
+	moredelim=[is][\hlNum]{`}{`},
+	deletedirectives={line},
+}
+\newcommand\hlKey{\bfseries}\newcommand\hlCtrl{\bfseries}\newcommand\hlType{}\newcommand\hlFunc{}
+\newcommand\hlNum{}\newcommand\hlStr{}\newcommand\hlCom{\normalfont\itshape}\newcommand\hlDir{}
+\lstset{keywordstyle=\hlKey, keywordstyle=[2]\hlCtrl, emphstyle=\hlFunc, emphstyle=[2]\hlType,
+	commentstyle=\hlCom, stringstyle=\hlStr, directivestyle=\hlDir}
+\newcommand{\kactlhighlighting}{
+	\definecolor{hlkey}{HTML}{0000FF}  % int, const, struct, #define
+	\definecolor{hlctrl}{HTML}{AF00DB} % if, for, return
+	\definecolor{hltype}{HTML}{267F99} % vector, ll, struct names
+	\definecolor{hlfunc}{HTML}{795E26} % functions and macros called with ()
+	\definecolor{hlnum}{HTML}{098658}
+	\definecolor{hlstr}{HTML}{A31515}
+	\definecolor{hlcom}{HTML}{008000}
+	\renewcommand\hlKey{\color{hlkey}}\renewcommand\hlCtrl{\color{hlctrl}}
+	\renewcommand\hlType{\color{hltype}}\renewcommand\hlFunc{\color{hlfunc}}
+	\renewcommand\hlNum{\color{hlnum}}\renewcommand\hlStr{\color{hlstr}}
+	\renewcommand\hlCom{\color{hlcom}\ttfamily\upshape}\renewcommand\hlDir{\color{hlkey}}
+}
+
 \setlength{\columnseprule}{0.5pt} % Multicol separation line with
 \setlength{\columnsep}{6pt} % Multicol separation margin
 \setcounter{tocdepth}{1} % Table of contents depth

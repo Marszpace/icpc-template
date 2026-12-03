@@ -3,13 +3,13 @@
  * Date: 2015-02-11
  * License: CC0
  * Source: Wikipedia
- * Description: Fast integration using an adaptive Simpson's rule.
+ * Description: Adaptive Simpson. Use it instead of \texttt{Integrate} when $f$ has kinks or steep parts.
  * Usage:
 	double sphereVolume = quad(-1, 1, [](double x) {
 	return quad(-1, 1, [\&](double y) {
 	return quad(-1, 1, [\&](double z) {
 	return x*x + y*y + z*z < 1; });});});
- * Status: mostly untested
+ * Status: stress-tested
  */
 #pragma once
 

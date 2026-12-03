@@ -1,5 +1,7 @@
 # Syntax highlighting samples (2026-11-15)
 
+**Applied 2026-12-03:** the team chose 02 (VS Code Light+, black variables). The prototype here was turned into `\kactlhighlighting` (`content/tex/kactlpkg.sty`) and the always-on markup in `content/tex/preprocessor.py`.
+
 Samples only: **the book is unchanged.** Every scheme is rendered through the real build (`preprocessor.py`, `kactlpkg.sty`,
 LaTeX `listings`) on the same page: `macros.cpp`, `KMP.h`, `SegmentTree.h`, `DominatorTree.h` and a check line.
 

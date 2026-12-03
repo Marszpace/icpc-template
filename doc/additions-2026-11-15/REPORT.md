@@ -1,5 +1,7 @@
 # Additions test (2026-11-15)
 
+**Applied 2026-12-03:** the team chose `preview-no-simplex.pdf`; it is in the book (with syntax highlighting). The text below is the original proposal.
+
 Preview only: **the book (`content/`, `kactl.pdf`) is unchanged.** This folder shows what the book looks like with the
 items from the "risky cuts" and "never included" lists added.
 

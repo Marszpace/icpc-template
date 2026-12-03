@@ -2,10 +2,8 @@
  * Author: Simon Lindholm
  * Date: 2016-12-08
  * Source: The regular matrix inverse code
- * Description: Invert matrix $A$ modulo a prime.
- * Returns rank; result is stored in $A$ unless singular (rank < n).
- * For prime powers, repeatedly set $A^{-1} = A^{-1} (2I - AA^{-1})\  (\text{mod }p^k)$ where $A^{-1}$ starts as
- * the inverse of A mod p, and k is doubled in each step.
+ * Description: Inverts $A$ modulo the prime \texttt{mod}. Returns the rank; $A$ holds the inverse unless singular (rank $< n$).
+ * Prime power $p^k$: from the inverse mod $p$, repeat $A^{-1} \gets A^{-1}(2I - AA^{-1})$, doubling $k$.
  * Time: O(n^3)
  * Status: stress-tested
  */

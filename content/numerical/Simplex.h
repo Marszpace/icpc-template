@@ -2,16 +2,14 @@
  * Author: Stanford
  * Source: Stanford Notebook
  * License: MIT
- * Description: Solves a general linear maximization problem: maximize $c^T x$ subject to $Ax \le b$, $x \ge 0$.
- * Returns -inf if there is no solution, inf if there are arbitrarily good solutions, or the maximum value of $c^T x$ otherwise.
- * The input vector is set to an optimal $x$ (or in the unbounded case, an arbitrary solution fulfilling the constraints).
- * Numerical stability is not guaranteed. For better performance, define variables such that $x = 0$ is viable.
+ * Description: Maximizes $c^T x$ subject to $Ax \le b$, $x \ge 0$. Returns the maximum, $-\infty$ if infeasible,
+ * $\infty$ if unbounded; sets $x$ to an optimum. Doubles, so not exact; faster when $x = 0$ is feasible.
  * Usage:
  * vvd A = {{1,-1}, {-1,1}, {-1,-2}};
  * vd b = {1,1,-4}, c = {-1,-1}, x;
  * T val = LPSolver(A, b, c).solve(x);
- * Time: O(NM * \#pivots), where a pivot may be e.g. an edge relaxation. O(2^n) in the general case.
- * Status: seems to work?
+ * Time: O(NM \cdot \#pivots), exponential in the worst case
+ * Status: stress-tested against brute force over all vertices
  */
 #pragma once
 

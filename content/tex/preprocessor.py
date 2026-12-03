@@ -4,6 +4,7 @@
 # Source code preprocessor for KACTL build process.
 # License: CC0
 
+import re
 import sys
 import getopt
 import subprocess
@@ -66,6 +67,47 @@ def find_start_comment(source, start=None):
             first = (i, i + len(s), e)
 
     return first
+
+
+# Syntax highlighting (see \kactlhighlighting in kactlpkg.sty). C++ code goes to the listings
+# language hlcpp, with the file's function and type names as emph classes 1 and 2, and number
+# literals wrapped in backticks (invisible delimiters printed in \hlNum). Hashes and line counts
+# are computed before this, from the plain source.
+HL_KW = set("""alignas alignof auto bool char char16_t char32_t class const constexpr const_cast decltype
+    delete double dynamic_cast enum explicit extern false float friend inline int long mutable namespace new
+    noexcept nullptr operator private protected public register reinterpret_cast short signed sizeof static
+    static_assert static_cast struct template this thread_local true typedef typeid typename union unsigned
+    using virtual void volatile wchar_t if else for while do return break continue goto switch case default
+    try catch throw""".split())
+HL_TYPES = set("""vector array pair string map set multiset multimap unordered_map unordered_set priority_queue
+    deque queue stack bitset tuple complex function valarray basic_string ll pii vi ull uint64_t int64_t
+    uint32_t __int128 __uint128_t size_t mt19937 mt19937_64 istream ostream gp_hash_table tree""".split())
+HL_TOKEN = re.compile(r"""(//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|^[ \t]*\#[ \t]*include[^\n]*)"""
+    r"""|(?<![\w.])((?:0[xX][0-9a-fA-F']+|0[bB][01']+|\d[\d']*(?:\.\d*)?(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)[uUlLfF]*)(?![\w.])""",
+    re.S | re.M)
+
+def hl_numbers(src):
+    # number literals outside comments, strings and names: `42`
+    return HL_TOKEN.sub(lambda m: m.group(1) if m.group(1) else '`' + m.group(2) + '`', src)
+
+def hl_options(src):
+    code = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', ' ', src, flags=re.S)
+    code = re.sub(r'^\s*#\s*include[^\n]*', ' ', code, flags=re.M)
+    types = set(HL_TYPES)
+    types |= set(re.findall(r'\b(?:struct|class|typename|union|enum)\s+([A-Za-z_]\w*)', code))
+    types |= set(re.findall(r'\btypedef\b[^;]*?\b([A-Za-z_]\w*)\s*;', code))
+    types |= set(re.findall(r'\busing\s+([A-Za-z_]\w*)\s*=', code))
+    # a function: a name followed by ( more often than not (so not dfs in dfs(dfs, r), nor arrays like vi num(n))
+    calls, other = {}, {}
+    for m in re.finditer(r'\b([A-Za-z_]\w*)\b(\s*\()?', code):
+        d = calls if m.group(2) else other
+        d[m.group(1)] = d.get(m.group(1), 0) + 1
+    funcs = {w for w in calls if calls[w] > other.get(w, 0)} - HL_KW - types
+    types -= HL_KW
+    opt = ''
+    if funcs: opt += ', emph={%s}' % ','.join(sorted(funcs))
+    if types: opt += ', emph={[2]%s}' % ','.join(sorted(types))
+    return opt
 
 def processwithcomments(caption, instream, outstream, listingslang):
     knowncommands = ['Author', 'Date', 'Description', 'Source', 'Time', 'Memory', 'License', 'Status', 'Usage', 'Details']
@@ -174,9 +216,11 @@ def processwithcomments(caption, instream, outstream, listingslang):
         if nsource:
             out.append(r"\rightcaption{%s%d lines}" % (hsh, len(nsource.split("\n"))))
         langstr = ", language="+listingslang
+        if listingslang == 'C++':
+            langstr = ", language=hlcpp" + hl_options(nsource)
         out.append(r"\kactltitle{%s}" % pathescape(caption))
         out.append(r"\begin{lstlisting}[caption={%s}%s]" % (pathescape(caption), langstr))
-        out.append(nsource)
+        out.append(hl_numbers(nsource) if listingslang == 'C++' else nsource)
         out.append(r"\end{lstlisting}")
 
     for line in out:
@@ -188,7 +232,10 @@ def processraw(caption, instream, outstream, listingslang = 'raw'):
         addref(caption, outstream)
         print(r"\rightcaption{%d lines}" % len(source.split("\n")), file=outstream)
         print(r"\kactltitle{%s}" % pathescape(caption), file=outstream)
-        print(r"\begin{lstlisting}[language=%s,caption={%s}]" % (listingslang, pathescape(caption)), file=outstream)
+        extra = ''
+        if listingslang == 'C++':
+            listingslang, extra, source = 'hlcpp', hl_options(source), hl_numbers(source)
+        print(r"\begin{lstlisting}[language=%s,caption={%s}%s]" % (listingslang, pathescape(caption), extra), file=outstream)
         print(source, file=outstream)
         print(r"\end{lstlisting}", file=outstream)
     except:

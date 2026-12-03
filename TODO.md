@@ -128,3 +128,5 @@ Mo with updates, circle union area, minimum-area bounding rectangle, 3D formulas
 - [x] New code: `RadixConversion.h` (bijective base conversion), `BostanMori.h` (n-th term in O(n log n log k)).
 - [x] `make test` 104/104 and `make test-compiles` 152/152, with and without `#define int long long`.
 - [x] SOS DP note (Various).
+- [x] Additions (2026-12-03, team chose the no-Simplex version of `doc/additions-2026-11-15/`): `MatrixInverse-mod`, `IntegrateAdaptive`, `PolygonUnion`, 3D section, and the new `DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion`, each stress-tested. Book: 26 pages, at the limit.
+- [x] Syntax highlighting (2026-12-03): VS Code Light+ with black variables (scheme 02 of `doc/highlighting-2026-11-15/`); `\kactlhighlighting` in `content/kactl.tex`.

@@ -1,8 +1,8 @@
 /**
  * Author: Mattias de Zalenski
  * Date: 2002-11-04
- * Description: Magic formula for the volume of a polyhedron. Faces should point outwards.
- * Status: tested
+ * Description: Volume of a polyhedron with triangular faces pointing outwards, e.g. from \texttt{hull3d}.
+ * Status: stress-tested
  */
 #pragma once
 

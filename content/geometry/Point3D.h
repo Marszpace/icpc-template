@@ -3,10 +3,8 @@
  * Date: 2009-04-14
  * License: CC0
  * Source:
- * Description: Class to handle points in 3D space.
- * 	T can be e.g. double or long long.
- * Usage:
- * Status: tested, except for phi and theta
+ * Description: Point in 3D; \texttt{T} is e.g. double or long long.
+ * Status: tested
  */
 #pragma once
 

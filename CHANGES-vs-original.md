@@ -4,7 +4,7 @@
 **printed in `kactl.pdf`**; cut files stay in the repository (only their `\kactlimport` line is commented out),
 so they can be turned back on in the `chapter.tex` of their directory.
 
-`LinearSieve.h` is printed again (team edit 2026-11-13; it was in the cut list before). The book is now **25 PDF pages (cover + 24)**, one under the Danang limit (26), after the team cut *C++ pitfalls* and `Int128.h` (2026-11-09), changed the layout and shortened the descriptions (2026-11-11). About 2.2 columns are free on the last body page; the techniques page is full.
+`LinearSieve.h` is printed again (team edit 2026-11-13; it was in the cut list before). The book is now **26 PDF pages (cover + 25)**, exactly the Danang limit, after the team cut *C++ pitfalls* and `Int128.h` (2026-11-09), changed the layout and shortened the descriptions (2026-11-11), and added 10 files on 2026-12-03 (below; `doc/additions-2026-11-15/`). About 1 column is free on the last body page; the techniques page is full. Since 2026-12-03 the code is printed with **syntax highlighting** (see *Syntax highlighting* below).
 
 ## Added to the book
 
@@ -37,7 +37,15 @@ so they can be turned back on in the `chapter.tex` of their directory.
 | strings | `PalindromicTree.h` | 39 |  |
 | strings | `SuffixAutomaton.h` | 47 | new; replaces `SuffixTree` |
 | various | `IntervalMap.h` | 39 | new; replaces `IntervalContainer` (with `bool` values it does the same job) |
-| | **27 files** | **1105** | |
+| numerical | `MatrixInverse-mod.h` | 50 | 2026-12-03; `GeneralMatching` includes it, but it was not printed (not in the original KACTL either) |
+| numerical | `IntegrateAdaptive.h` | 30 | 2026-12-03, was cut; adaptive Simpson for kinks where `Integrate` fails; new test |
+| numerical | `SubsetConvolution.h` | 28 | 2026-12-03, new: ranked zeta transform, mod `mod` |
+| graph | `DominatorTree.h` | 51 | 2026-12-03, new: Lengauer-Tarjan |
+| graph | `ChromaticNumber.h` | 29 | 2026-12-03, new: inclusion-exclusion, O(2^n n) |
+| geometry | `CircleUnion.h` | 46 | 2026-12-03, new: area of a union of circles (Green's theorem) |
+| geometry | `PolygonUnion.h` | 47 | 2026-12-03; was in the repository and tested, but not printed (not in the original KACTL either) |
+| geometry | `Point3D.h`, `3dHull.h`, `PolyhedronVolume.h` | 41 + 62 + 14 | 2026-12-03, were cut; new *3D* section; new test against brute force |
+| | **37 files** | **1503** | |
 
 Also new in the book, as text notes (no code):
 
@@ -64,9 +72,6 @@ Also new in the book, as text notes (no code):
 | combinatorial | Factorial table (`factorial.tex`) | 10 | team edit 2026-11-13 |
 | various | `Int128.h` | 21 | printing for `__int128`; team: known by heart (kept as file, stress-tested, used by the DuSieve test) |
 | geometry | `FastDelaunay.h` | 106 |  |
-| geometry | `PolyhedronVolume.h` | 14 |  |
-| geometry | `Point3D.h` | 43 |  |
-| geometry | `3dHull.h` | 63 |  |
 | geometry | `sphericalDistance.h` | 23 |  |
 | graph | `EdmondsKarp.h` | 47 | replaced by `Dinic` |
 | graph | `EdgeColoring.h` | 46 |  |
@@ -74,8 +79,7 @@ Also new in the book, as text notes (no code):
 | number-theory | `FracBinarySearch.h` | 38 | niche number theory |
 | numerical | `PolyRoots.h` | 35 |  |
 | numerical | `GoldenSectionSearch.h` | 33 |  |
-| numerical | `IntegrateAdaptive.h` | 30 |  |
-| numerical | `Simplex.h` | 85 | LP is rare; flows cover most uses |
+| numerical | `Simplex.h` | 83 | LP is rare; flows cover most uses. Team 2026-12-03: left out to stay at 26 pages (with it the book is 27). Description shortened and stress-tested since 2026-11-15 |
 | numerical | `Tridiagonal.h` | 61 |  |
 | strings | `SuffixTree.h` | 65 | replaced by `SuffixAutomaton` |
 | various | `IntervalContainer.h` | 34 | replaced by `IntervalMap` |
@@ -85,10 +89,10 @@ Also new in the book, as text notes (no code):
 | various | `SmallPtr.h` | 22 |  |
 | various | `BumpAllocatorSTL.h` | 25 |  |
 | various | `SIMD.h` | 57 |  |
-| | **23 files** | **973** | |
+| | **19 files** | **821** | |
 
-Also in the repository but **not printed in the original KACTL either** (so they are not cuts): `UnionFind.h`, `PolygonUnion.h`,
-`DelaunayTriangulation.h`, `Euclid.java`, `MatrixInverse-mod.h`, `Unrolling.h` (their imports are commented out in the original `chapter.tex`),
+Also in the repository but **not printed in the original KACTL either** (so they are not cuts): `UnionFind.h`,
+`DelaunayTriangulation.h`, `Euclid.java`, `Unrolling.h` (their imports are commented out in the original `chapter.tex`),
 and `Eratosthenes.h`, `Hashing-codeforces.h` (no import at all).
 
 Kept on purpose although they were candidates: `GomoryHu`, `GlobalMinCut`, `HillClimbing`, `CircleTangents`,
@@ -152,8 +156,9 @@ Gotchas for your own code with the define: `max(x, 0)` / `min(x, 1)` need `0LL` 
 `IntervalMap`, `DynCon`, `PersistentSegmentTree`, `CentroidDecomposition`, `DsuOnTree`, `SuffixAutomaton`,
 `HalfPlane`, `MinkowskiSum`, `LinearSieve`, `ExLucas`, `XorBasis`, `RadixConversion` (incl. `radixToPerm` / `permToRadix`), `Int128` (file only, not printed), `Lucy`, `DuSieve`, `ModularArithmetic` (rewritten for `mint`), `IntPerm`, `TreapLazy`, `BostanMori`, `LazySegTree` (4 tests, incl. `maxRight`: beats block, affine, clamp, min query), `RectangleUnion`, `PolyOps`,
 `SolveLinearMod`, `Binomial`, `LagrangeInterpolation`, `PrimitiveRoot`, `LiChao`, `BlockCutTree`, `PalindromicTree`,
-and for original KACTL files that had no test of the real header: `MatrixInverse`, `MatrixInverse-mod`, `Determinant`, `IntDeterminant`, `SolveLinear` (real header added to the old test), `Polynomial`, `PolyInterpolate`, `Integrate`, `HillClimbing`, `TernarySearch`, `BiconnectedComponents`, `CompressTree`, `GeneralMatching`, `Manacher`, `DivideAndConquerDP`, `IntervalCover`, `HashMap`, `OrderStatisticTree`, `Matrix`, `phiFunction`, `multinomial`, `linearTransformation`, `kdTree`, `Angle`
-(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 133/133 and `make test-compiles` 155/155, both also with `LLINT=1` (2026-11-09).
+`DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion` (2026-11-15, brute force or numeric integration),
+and for original KACTL files that had no test of the real header: `MatrixInverse`, `MatrixInverse-mod`, `Determinant`, `IntDeterminant`, `SolveLinear` (real header added to the old test), `Polynomial`, `PolyInterpolate`, `Integrate`, `HillClimbing`, `TernarySearch`, `BiconnectedComponents`, `CompressTree`, `GeneralMatching`, `Manacher`, `DivideAndConquerDP`, `IntervalCover`, `HashMap`, `OrderStatisticTree`, `Matrix`, `phiFunction`, `multinomial`, `linearTransformation`, `kdTree`, `Angle`, `3dHull` (with `Point3D` and `PolyhedronVolume`), `IntegrateAdaptive`, `Simplex` (not printed)
+(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 139/139 and `make test-compiles` 161/161, both also with `LLINT=1` (2026-12-03).
 
 ## Layout changes (2026-11-09)
 
@@ -169,6 +174,22 @@ Applied on top of the original KACTL layout (details, pictures and the rejected 
 - Descriptions of all 126 files shortened (2026-11-11, level H of `doc/overnight-2026-11-10/`): the useful facts of the original text are kept, and facts that belong to one function (index base, return value, precondition) moved into trailing comments on its signature line (36 files, 42 comments); hashes unchanged. Two text-only headers keep their text.
 - *Techniques* page: replaced by a 180-entry list of non-obvious techniques, each with a one-line hint (from the original page, the OI-wiki list and our own); `doc/overnight-2026-11-10/techniques/techniques.csv` has every candidate, kept or not, with the reason.
 
+## Syntax highlighting (2026-12-03)
+
+The code is printed in the colours of VS Code's *Light+* theme, with variables in black (team choice from the 12 schemes in
+`doc/highlighting-2026-11-15/`): `int`, `const`, `struct`, `#define` blue; `if`, `for`, `return` purple; types teal; functions brown;
+numbers green; strings dark red; comments green, in the code font (they were serif italic). `\kactlhighlighting` in `content/kactl.tex`
+turns it on; without that line the code prints in black as before.
+
+- `listings` alone only knows keywords, comments and strings, so `content/tex/preprocessor.py` adds the rest for each C++ file: its
+  function names (a name followed by `(` more often than not, e.g. `rep`, `sz`, `push_back`, but not `dfs` in `dfs(dfs, r)` or an array
+  declared as `vi num(n)`) and type names (STL types, `ll` / `vi` / `pii`, and names from `struct`, `typedef`, `using`) as `emph` classes,
+  and wraps number literals outside comments, strings and names in backticks, which the listings language `hlcpp`
+  (`content/tex/kactlpkg.sty`) prints invisibly in the number colour. So `10`, `0x1F`, `1e-9` are green but the digits of `x1` are not.
+- Hashes and line counts are computed from the plain source first, so they are unchanged; the page layout is unchanged too
+  (every character of a listing has the same width).
+- The shell scripts (`stress.sh`, `interactive.sh`) use the existing bash keywords, so they are coloured as well.
+
 ## Things to know
 
 - `FenwickTree2d.h` was **removed entirely** (file and test; team decision 2026-11-12, it needed `fakeUpdate` for every cell before `init`). `FenwickTree.h` stays 0-indexed:
@@ -178,6 +199,7 @@ Applied on top of the original KACTL layout (details, pictures and the rejected 
   (originally each of `ModPow`, NTT, `IntDeterminant` and `LinearRecurrence` defined its own, so two of them could not be included together). Used by `mint`,
   `modpow`, NTT, `PolyOps`, `BostanMori`, `IntDeterminant`, `LinearRecurrence`, `SolveLinearMod`, `LagrangeInterpolation`, ... `ModPow.h` is only `modpow` now.
   NTT has a `static_assert` that `mod = c * 2^k + 1`. The test prelude declares it (998244353, `-DTEST_MOD` overrides).
-- The page limit of the Danang contest is 26 PDF pages (25 + cover), confirmed by the team on 2026-11-08.
+- The page limit of the Danang contest is 26 PDF pages (25 + cover), confirmed by the team on 2026-11-08. The book is at the limit now (2026-12-03).
+- `make kactl` runs LaTeX three times: from an empty `build/` the table of contents needs a third pass to get the page numbers right.
 - The cover page (`content/kactl.tex`) now names the NTU team.
 - On GCC 16 or newer, add `#include <cassert>` to the contest template if you use `assert`.
