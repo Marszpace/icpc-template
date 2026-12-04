@@ -58,6 +58,28 @@ ll viaKitamasa(const vl& S, const vl& tr, ll k) {
 
 ll rnd() { return ((ll)rand() * 32768 + rand()) % mod; }
 
+// the recurrence form, built as the description says
+ll rec(const vl& S, const vl& tr, ll k) {
+	int n = sz(tr);
+	vl Q(n + 1, 1);
+	rep(j,0,n) Q[j + 1] = (mod - tr[j]) % mod;
+	vl P = conv(S, Q);
+	P.resize(n);
+	return bostanMori(P, Q, k);
+}
+
+// first cnt coefficients of P/Q by long division
+vl series(const vl& P, const vl& Q, int cnt) {
+	vl c(cnt);
+	ll inv = modpow(Q[0], mod - 2);
+	rep(i,0,cnt) {
+		ll x = i < sz(P) ? P[i] : 0;
+		rep(j,1,min(i + 1, sz(Q))) x = (x - Q[j] * c[i - j] % mod + mod) % mod;
+		c[i] = x * inv % mod;
+	}
+	return c;
+}
+
 signed main() {
 	srand(4);
 	// every term of small random recurrences, including the extremes of the field
@@ -67,7 +89,7 @@ signed main() {
 		for (ll& x : S) x = it % 7 == 0 ? mod - 1 : it % 5 == 0 ? rand() % 2 : rnd();
 		for (ll& x : tr) x = it % 3 == 0 ? mod - 1 : it % 4 == 0 ? rand() % 2 : rnd();
 		vl want = terms(S, tr, cnt);
-		rep(k,0,cnt) assert(bostanMori(S, tr, k) == want[k]);
+		rep(k,0,cnt) assert(rec(S, tr, k) == want[k]);
 	}
 	// huge k against two independent methods
 	rep(it,0,200) {
@@ -76,7 +98,7 @@ signed main() {
 		for (ll& x : S) x = rnd();
 		for (ll& x : tr) x = rnd();
 		ll k = rnd() * rnd() + rand() % 3; // up to about 1e18
-		ll a = bostanMori(S, tr, k);
+		ll a = rec(S, tr, k);
 		assert(a == viaMatrix(S, tr, k));
 		assert(a == viaKitamasa(S, tr, k));
 	}
@@ -87,7 +109,7 @@ signed main() {
 		for (ll& x : S) x = rnd();
 		for (ll& x : tr) x = rnd();
 		ll k = rnd() * rnd(); // up to about 1e18
-		assert(bostanMori(S, tr, k) == viaKitamasa(vl(S.begin(), S.begin() + n), tr, k));
+		assert(rec(S, tr, k) == viaKitamasa(vl(S.begin(), S.begin() + n), tr, k));
 	}
 	// Fibonacci: F(10^18) mod 998244353 by fast doubling
 	{
@@ -98,8 +120,22 @@ signed main() {
 			return n % 2 ? make_pair(d, (c + d) % mod) : make_pair(c, d);
 		};
 		for (ll k : {0LL, 1LL, 2LL, 10LL, 1000000000000000000LL})
-			assert(bostanMori({0, 1}, {1, 1}, k) == fib(k, fib).first);
+			assert(rec({0, 1}, {1, 1}, k) == fib(k, fib).first);
+		for (ll k : {0LL, 1LL, 2LL, 10LL, 1000000000000000000LL}) // the Usage line
+			assert(bostanMori({0, 1}, {1, mod - 1, mod - 1}, k) == fib(k, fib).first);
 	}
-	assert(bostanMori({}, {}, 5) == 0);
+	// general P / Q: any Q[0] != 0, deg P >= deg Q, constant Q, empty P
+	rep(it,0,2000) {
+		int a = rand() % 8, b = 1 + rand() % 6, cnt = 40;
+		vl P(a), Q(b);
+		for (ll& x : P) x = it % 5 == 0 ? mod - 1 : rnd();
+		for (ll& x : Q) x = it % 7 == 0 ? mod - 1 : rnd();
+		if (!Q[0]) Q[0] = 1;
+		vl want = series(P, Q, cnt);
+		rep(k,0,cnt) assert(bostanMori(P, Q, k) == want[k]);
+	}
+	assert(bostanMori({}, {3}, 5) == 0 && bostanMori({4}, {2}, 0) == 2 && bostanMori({4}, {2}, 7) == 0);
+	assert(bostanMori({1, 2}, {5}, 1) == 2 * modpow(5, mod - 2) % mod); // Q constant, n odd
+	assert(rec({}, {}, 5) == 0);
 	cout<<"Tests passed!"<<endl;
 }

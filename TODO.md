@@ -129,4 +129,5 @@ Mo with updates, circle union area, minimum-area bounding rectangle, 3D formulas
 - [x] `make test` 104/104 and `make test-compiles` 152/152, with and without `#define int long long`.
 - [x] SOS DP note (Various).
 - [x] Additions (2026-12-03, team chose the no-Simplex version of `doc/additions-2026-11-15/`): `MatrixInverse-mod`, `IntegrateAdaptive`, `PolygonUnion`, 3D section, and the new `DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion`, each stress-tested. Book: 26 pages, at the limit.
+- [x] 2026-12-04 (teammate requests): `BostanMori` is now the general `[x^n] P/Q` (any Q[0] != 0, safe when P becomes empty), the recurrence case is in its description; new `DiscreteRoot.h` (x^k = a mod p). Both stress-tested and mutation-checked. Book: 26 pages, 141pt left.
 - [x] Syntax highlighting (2026-12-03): VS Code Light+ with black variables (scheme 02 of `doc/highlighting-2026-11-15/`); `\kactlhighlighting` in `content/kactl.tex`.

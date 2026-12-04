@@ -25,11 +25,12 @@ so they can be turned back on in the `chapter.tex` of their directory.
 | graph | `CentroidDecomposition.h` | 35 |  |
 | graph | `DsuOnTree.h` | 43 |  |
 | number-theory | `PrimitiveRoot.h` | 30 |  |
+| number-theory | `DiscreteRoot.h` | 20 | 2026-12-04, new: x^k = a mod prime p via `primitiveRoot` + `modLog`; all roots in the description |
 | number-theory | `ExLucas.h` | 59 | binomial mod any m |
 | number-theory | `Lucy.h` | 37 | prime counting / prime sums for all n/i in O(n^(3/4)), generic in f(p) and the prefix sum g(v) |
 | number-theory | `DuSieve.h` | 56 | prefix sums of phi (128 bit) and mu for all n/i in O(n^(2/3)) |
 | combinatorial | `RadixConversion.h` | 67 | bijective base conversion of digit vectors (for communication problems), and the same with permutations as the target (`radixToPerm` / `permToRadix`, exact bijection between all digit sequences and all permutations, (length, lex) order to (size, lex) order); shared helper `mulAdd` |
-| numerical | `BostanMori.h` | 34 | n-th term of a linear recurrence in O(n log n log k), same interface as `linearRec` (NTT, mod 998244353) |
+| numerical | `BostanMori.h` | 27 | [x^n] P(x)/Q(x) in O(d log d log n) (NTT, mod 998244353); the description says how to get P and Q for a linear recurrence. General form since 2026-12-04 (teammate's request; it used to take `linearRec`'s arguments) |
 | numerical | `LagrangeInterpolation.h` | 34 |  |
 | numerical | `SolveLinearMod.h` | 43 |  |
 | numerical | `XorBasis.h` | 44 |  |
@@ -45,7 +46,7 @@ so they can be turned back on in the `chapter.tex` of their directory.
 | geometry | `CircleUnion.h` | 46 | 2026-12-03, new: area of a union of circles (Green's theorem) |
 | geometry | `PolygonUnion.h` | 47 | 2026-12-03; was in the repository and tested, but not printed (not in the original KACTL either) |
 | geometry | `Point3D.h`, `3dHull.h`, `PolyhedronVolume.h` | 41 + 62 + 14 | 2026-12-03, were cut; new *3D* section; new test against brute force |
-| | **37 files** | **1503** | |
+| | **38 files** | **1516** | |
 
 Also new in the book, as text notes (no code):
 
@@ -158,7 +159,7 @@ Gotchas for your own code with the define: `max(x, 0)` / `min(x, 1)` need `0LL` 
 `SolveLinearMod`, `Binomial`, `LagrangeInterpolation`, `PrimitiveRoot`, `LiChao`, `BlockCutTree`, `PalindromicTree`,
 `DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion` (2026-11-15, brute force or numeric integration),
 and for original KACTL files that had no test of the real header: `MatrixInverse`, `MatrixInverse-mod`, `Determinant`, `IntDeterminant`, `SolveLinear` (real header added to the old test), `Polynomial`, `PolyInterpolate`, `Integrate`, `HillClimbing`, `TernarySearch`, `BiconnectedComponents`, `CompressTree`, `GeneralMatching`, `Manacher`, `DivideAndConquerDP`, `IntervalCover`, `HashMap`, `OrderStatisticTree`, `Matrix`, `phiFunction`, `multinomial`, `linearTransformation`, `kdTree`, `Angle`, `3dHull` (with `Point3D` and `PolyhedronVolume`), `IntegrateAdaptive`, `Simplex` (not printed)
-(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 139/139 and `make test-compiles` 161/161, both also with `LLINT=1` (2026-12-03).
+(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 140/140 and `make test-compiles` 162/162, both also with `LLINT=1` (2026-12-04).
 
 ## Layout changes (2026-11-09)
 
