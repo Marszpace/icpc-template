@@ -96,6 +96,10 @@ Cleanup first (frees about 65 lines), then additions, cheapest and most useful f
     with `tools/apply21.py`. Note: in L, FenwickTree's indexing is only a code comment (the team rule says the description should state it).
 
 ## Blocked: needs the team or you (do not start these)
+- [ ] **Swap (noted 2026-12-06, not applied):** the team plans to cut `Polynomial`, `MatrixInverse` (doubles), `phiFunction`, `Integrate`,
+  `PushRelabel` (`GomoryHu` moves to `Dinic`), `Determinant` (doubles), `RadixConversion` and `IntPerm`. Preview with the additions this makes room
+  for (`FracBinarySearch`, `ContinuedFractions` or `MinMeanCycle`, `FloorDiv`, `TreeIsomorphism`, `HullWidth`, `Simplex`, `KShortestPath`, lens note):
+  `doc/swap-2026-12-06/` (`REPORT.md`, `preview-A.pdf`, `preview-B.pdf`, `swap.diff`). Waiting for the team to pick A or B.
 - [x] **Edit Fenwick Trees** (done 2026-11-12, team decision): `FenwickTree2d.h` and its test are removed entirely (they stay in git history); `FenwickTree.h` stays 0-indexed
   with `query(pos)` = sum of `[0, pos)` (the convention of the whole template: 0-based, half-open `[l, r)`), now stated in its description; its test checks `update` / `query`
   against prefix sums and `lower_bound` up to 300 elements (it used to test only `lower_bound` on up to 9; the 2D test was the only other user of `update` / `query`).
