@@ -47,6 +47,9 @@ The files stay in the repository; only the `\kactlimport` lines are commented ou
 
 Every new file has a stress test against brute force, run in both modes (`LLINT=1` too) and mutation-checked.
 
+Full suites on variant A (all new tests included): `make test` 145/145 and `make test-compiles` 167/167, both also with
+`LLINT=1`.
+
 | Item | Printed lines | What | Test |
 |---|---:|---|---|
 | `FracBinarySearch.h` (restored, Stern-Brocot) | 25 | smallest p/q with p, q <= N where a monotone predicate turns true | existing test (all n <= 300); description shortened |
