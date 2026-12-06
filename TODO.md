@@ -96,10 +96,6 @@ Cleanup first (frees about 65 lines), then additions, cheapest and most useful f
     with `tools/apply21.py`. Note: in L, FenwickTree's indexing is only a code comment (the team rule says the description should state it).
 
 ## Blocked: needs the team or you (do not start these)
-- [ ] **Swap (noted 2026-12-06, not applied):** the team plans to cut `Polynomial`, `MatrixInverse` (doubles), `phiFunction`, `Integrate`,
-  `PushRelabel` (`GomoryHu` moves to `Dinic`), `Determinant` (doubles), `RadixConversion` and `IntPerm`. Preview with the additions this makes room
-  for (`FracBinarySearch`, `ContinuedFractions` or `MinMeanCycle`, `FloorDiv`, `TreeIsomorphism`, `HullWidth`, `Simplex`, `KShortestPath`, lens note):
-  `doc/swap-2026-12-06/` (`REPORT.md`, `preview-A.pdf`, `preview-B.pdf`, `swap.diff`). `preview-C.pdf` has everything (MinMeanCycle after EulerWalk). Waiting for the team to pick A, B or C.
 - [x] **Edit Fenwick Trees** (done 2026-11-12, team decision): `FenwickTree2d.h` and its test are removed entirely (they stay in git history); `FenwickTree.h` stays 0-indexed
   with `query(pos)` = sum of `[0, pos)` (the convention of the whole template: 0-based, half-open `[l, r)`), now stated in its description; its test checks `update` / `query`
   against prefix sums and `lower_bound` up to 300 elements (it used to test only `lower_bound` on up to 9; the 2D test was the only other user of `update` / `query`).
@@ -133,5 +129,6 @@ Mo with updates, circle union area, minimum-area bounding rectangle, 3D formulas
 - [x] `make test` 104/104 and `make test-compiles` 152/152, with and without `#define int long long`.
 - [x] SOS DP note (Various).
 - [x] Additions (2026-12-03, team chose the no-Simplex version of `doc/additions-2026-11-15/`): `MatrixInverse-mod`, `IntegrateAdaptive`, `PolygonUnion`, 3D section, and the new `DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion`, each stress-tested. Book: 26 pages, at the limit.
+- [x] Swap (2026-12-06, team chose variant C of `doc/swap-2026-12-06/`): cut `Polynomial`, `MatrixInverse`, `Determinant`, `Integrate`, `phiFunction`, `PushRelabel` (`GomoryHu` -> `Dinic`), `IntPerm`, `RadixConversion`; added `FracBinarySearch`, `ContinuedFractions`, `Simplex`, `FloorDiv`, `TreeIsomorphism`, `HullWidth`, `KShortestPath`, `MinMeanCycle` (after `EulerWalk`), lens note. Book: 26 pages, 141pt left.
 - [x] 2026-12-04 (teammate requests): `BostanMori` is now the general `[x^n] P/Q` (any Q[0] != 0, safe when P becomes empty), the recurrence case is in its description; new `DiscreteRoot.h` (x^k = a mod p). Both stress-tested and mutation-checked. Book: 26 pages, 141pt left.
 - [x] Syntax highlighting (2026-12-03): VS Code Light+ with black variables (scheme 02 of `doc/highlighting-2026-11-15/`); `\kactlhighlighting` in `content/kactl.tex`.

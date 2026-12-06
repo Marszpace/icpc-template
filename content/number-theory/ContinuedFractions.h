@@ -3,13 +3,8 @@
  * Date: 2018-07-15
  * License: CC0
  * Source: Wikipedia
- * Description: Given $N$ and a real number $x \ge 0$, finds the closest rational approximation $p/q$ with $p, q \le N$.
- * It will obey $|p/q - x| \le 1/qN$.
- *
- * For consecutive convergents, $p_{k+1}q_k - q_{k+1}p_k = (-1)^k$.
- * ($p_k/q_k$ alternates between $>x$ and $<x$.)
- * If $x$ is rational, $y$ eventually becomes $\infty$;
- * if $x$ is the root of a degree $2$ polynomial the $a$'s eventually become cyclic.
+ * Description: Closest $p/q$ to real $x \ge 0$ with $p, q \le N$; $|p/q - x| \le 1/qN$. Convergents alternate
+ * around $x$ and $p_{k+1}q_k - q_{k+1}p_k = (-1)^k$; quadratic irrationals have periodic $a$'s.
  * Time: O(\log N)
  * Status: stress-tested for n <= 300
  */

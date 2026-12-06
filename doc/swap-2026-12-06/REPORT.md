@@ -1,5 +1,7 @@
 # Swap test (2026-12-06)
 
+**Applied 2026-12-06:** the team chose variant C (`preview-C.pdf`, `swap-C.diff`); it is in the book. The text below is the original proposal.
+
 Preview only: **the book (`content/`, `kactl.pdf`) is unchanged.** This folder shows the book with the team's noted cuts
 and the additions they make room for. Built in a separate git worktree. To apply, see *Files* below.
 

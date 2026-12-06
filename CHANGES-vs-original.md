@@ -29,7 +29,6 @@ so they can be turned back on in the `chapter.tex` of their directory.
 | number-theory | `ExLucas.h` | 59 | binomial mod any m |
 | number-theory | `Lucy.h` | 37 | prime counting / prime sums for all n/i in O(n^(3/4)), generic in f(p) and the prefix sum g(v) |
 | number-theory | `DuSieve.h` | 56 | prefix sums of phi (128 bit) and mu for all n/i in O(n^(2/3)) |
-| combinatorial | `RadixConversion.h` | 67 | bijective base conversion of digit vectors (for communication problems), and the same with permutations as the target (`radixToPerm` / `permToRadix`, exact bijection between all digit sequences and all permutations, (length, lex) order to (size, lex) order); shared helper `mulAdd` |
 | numerical | `BostanMori.h` | 27 | [x^n] P(x)/Q(x) in O(d log d log n) (NTT, mod 998244353); the description says how to get P and Q for a linear recurrence. General form since 2026-12-04 (teammate's request; it used to take `linearRec`'s arguments) |
 | numerical | `LagrangeInterpolation.h` | 34 |  |
 | numerical | `SolveLinearMod.h` | 43 |  |
@@ -46,7 +45,14 @@ so they can be turned back on in the `chapter.tex` of their directory.
 | geometry | `CircleUnion.h` | 46 | 2026-12-03, new: area of a union of circles (Green's theorem) |
 | geometry | `PolygonUnion.h` | 47 | 2026-12-03; was in the repository and tested, but not printed (not in the original KACTL either) |
 | geometry | `Point3D.h`, `3dHull.h`, `PolyhedronVolume.h` | 41 + 62 + 14 | 2026-12-03, were cut; new *3D* section; new test against brute force |
-| | **38 files** | **1516** | |
+| number-theory | `FracBinarySearch.h`, `ContinuedFractions.h` | 36 + 32 | 2026-12-06, were cut; Stern-Brocot search and best rational approximation; *Fractions* section printed again |
+| numerical | `Simplex.h` | 83 | 2026-12-06, was cut; stress-tested since 2026-11-15 |
+| number-theory | `FloorDiv.h` | 19 | 2026-12-06, new: `fdiv` / `cdiv` for any signs, exact `isqrt` |
+| graph | `TreeIsomorphism.h` | 32 | 2026-12-06, new: AHU ids (deterministic), `centers` |
+| geometry | `HullWidth.h` | 31 | 2026-12-06, new: rotating calipers, min width and min-area bounding rectangle |
+| graph | `KShortestPath.h` | 63 | 2026-12-06, new: Eppstein, k shortest walks, persistent leftist heaps; new *Shortest paths* section |
+| graph | `MinMeanCycle.h` | 30 | 2026-12-06, new: Karp, exact fraction |
+| | **46 files** | **1901** | |
 
 Also new in the book, as text notes (no code):
 
@@ -76,11 +82,8 @@ Also new in the book, as text notes (no code):
 | geometry | `sphericalDistance.h` | 23 |  |
 | graph | `EdmondsKarp.h` | 47 | replaced by `Dinic` |
 | graph | `EdgeColoring.h` | 46 |  |
-| number-theory | `ContinuedFractions.h` | 37 | niche number theory |
-| number-theory | `FracBinarySearch.h` | 38 | niche number theory |
 | numerical | `PolyRoots.h` | 35 |  |
 | numerical | `GoldenSectionSearch.h` | 33 |  |
-| numerical | `Simplex.h` | 83 | LP is rare; flows cover most uses. Team 2026-12-03: left out to stay at 26 pages (with it the book is 27). Description shortened and stress-tested since 2026-11-15 |
 | numerical | `Tridiagonal.h` | 61 |  |
 | strings | `SuffixTree.h` | 65 | replaced by `SuffixAutomaton` |
 | various | `IntervalContainer.h` | 34 | replaced by `IntervalMap` |
@@ -90,7 +93,15 @@ Also new in the book, as text notes (no code):
 | various | `SmallPtr.h` | 22 |  |
 | various | `BumpAllocatorSTL.h` | 25 |  |
 | various | `SIMD.h` | 57 |  |
-| | **19 files** | **821** | |
+| numerical | `Polynomial.h` | 25 | team 2026-12-06: its only user, `PolyRoots`, is cut |
+| numerical | `MatrixInverse.h` | 46 | team 2026-12-06: real inverses are rare (`MatrixInverse-mod` stays) |
+| numerical | `Determinant.h` | 26 | team 2026-12-06: `IntDeterminant` (mod p) is the one used |
+| numerical | `Integrate.h` | 17 | team 2026-12-06: `IntegrateAdaptive` does the same |
+| number-theory | `phiFunction.h` | 19 | team 2026-12-06: `LinearSieve` already fills `tot` |
+| graph | `PushRelabel.h` | 60 | team 2026-12-06: `Dinic` stays; `GomoryHu` now uses `Dinic` |
+| combinatorial | `IntPerm.h` | 29 | team 2026-12-06: `OrderStatisticTree` makes it a few lines |
+| combinatorial | `RadixConversion.h` | 58 | team 2026-12-06 (our own addition): use Python if it is needed |
+| | **27 files** | **994** | |
 
 Also in the repository but **not printed in the original KACTL either** (so they are not cuts): `UnionFind.h`,
 `DelaunayTriangulation.h`, `Euclid.java`, `Unrolling.h` (their imports are commented out in the original `chapter.tex`),
@@ -131,6 +142,7 @@ Still open (edit / merge / undecided): see `TODO.md`.
 | File | Change |
 |---|---|
 | `content/data-structures/Treap.h` | lazy range add and reverse with subtree sums (`go(t, l, r, f)`, `Node::app`, `push`); `val` is now `ll`; the old API (`split`, `merge`, `ins`, `each`, `move`) is unchanged and its test still passes |
+| `content/graph/GomoryHu.h` | uses `Dinic` instead of `PushRelabel` (2026-12-06, when `PushRelabel` was cut) |
 | `content/combinatorial/IntPerm.h` | `permToInt` is now the lexicographic rank (order preserving), widened to `ll` (the old `int` version overflowed from n = 13), exact for n <= 20, plus its exact inverse `intToPerm` |
 | `content/number-theory/ModularArithmetic.h` | replaced by the team's `mint` (prime `mod` below 2^30, Fermat inverse; no longer a template since 2026-11-11: it uses the global `const ll mod` that you declare; the old euclid-based `Mod` also inverted modulo composites); postfix `++` / `--` take `signed` so that it builds with `#define int long long` |
 | `content/data-structures/UnionFindRollback.h` | optional parity argument `join(a, b, w)` and `par(x)`; old calls behave as before (`DirectedMST` test passes) |
@@ -159,7 +171,7 @@ Gotchas for your own code with the define: `max(x, 0)` / `min(x, 1)` need `0LL` 
 `SolveLinearMod`, `Binomial`, `LagrangeInterpolation`, `PrimitiveRoot`, `LiChao`, `BlockCutTree`, `PalindromicTree`,
 `DominatorTree`, `ChromaticNumber`, `SubsetConvolution`, `CircleUnion` (2026-11-15, brute force or numeric integration),
 and for original KACTL files that had no test of the real header: `MatrixInverse`, `MatrixInverse-mod`, `Determinant`, `IntDeterminant`, `SolveLinear` (real header added to the old test), `Polynomial`, `PolyInterpolate`, `Integrate`, `HillClimbing`, `TernarySearch`, `BiconnectedComponents`, `CompressTree`, `GeneralMatching`, `Manacher`, `DivideAndConquerDP`, `IntervalCover`, `HashMap`, `OrderStatisticTree`, `Matrix`, `phiFunction`, `multinomial`, `linearTransformation`, `kdTree`, `Angle`, `3dHull` (with `Point3D` and `PolyhedronVolume`), `IntegrateAdaptive`, `Simplex` (not printed)
-(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 140/140 and `make test-compiles` 162/162, both also with `LLINT=1` (2026-12-04).
+(in `stress-tests/<chapter>/`). The whole suite passes: `make test` 145/145 and `make test-compiles` 167/167, both also with `LLINT=1` (2026-12-06).
 
 ## Layout changes (2026-11-09)
 

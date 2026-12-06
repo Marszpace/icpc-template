@@ -4,6 +4,7 @@
  * License: CC0
  * Source: Green's theorem over the uncovered arcs (folklore)
  * Description: Area of the union of circles (centre $c_i$, radius $r_i \ge 0$). Identical circles count once.
+ * Lens (two circles): $\pi r_1^2 + \pi r_2^2 - $ their union.
  * Time: O(N^2 \log N)
  * Status: stress-tested
  */
