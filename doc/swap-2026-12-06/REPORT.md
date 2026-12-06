@@ -11,11 +11,25 @@ and the additions they make room for. Built in a separate git worktree. To apply
 | Cuts only | 25 | 2262pt (4.1 columns) |
 | **`preview-A.pdf`**: cuts + every addition except `MinMeanCycle` | **26** | 314pt (0.56 columns) |
 | **`preview-B.pdf`**: cuts + every addition except `ContinuedFractions` | **26** | 314pt (0.56 columns) |
-| Everything (A + `MinMeanCycle`) | 27 | -16pt (two lines over) |
+| Everything (A + `MinMeanCycle`), `MinMeanCycle` under *Shortest paths* | 27 | -16pt (two lines over) |
+| **`preview-C.pdf`**: everything, `MinMeanCycle` after `EulerWalk` | **26** | 141pt (0.25 columns) |
 
-A and B: 0 overfull boxes, no orphan titles (`layout-check.py`). Everything does not fit by about two lines, and trimming
-my own new descriptions by three lines did not change that: the overflow moves in file-sized lumps. Fitting both needs a
-cut of a few lines in the last chapter (Various, which ends the body) or one more small file anywhere.
+A, B and C: 0 overfull boxes, no orphan titles (`layout-check.py`). Placed under *Shortest paths*, everything is two lines
+over, and trimming my own new descriptions (3 lines) or `isqrt` (5 lines) does not change that: the overflow moves in
+file-sized lumps. **Placed after `EulerWalk` (end of *DFS algorithms*), everything fits with no cut: variant C.** After
+`2sat`, after `ChromaticNumber` or at the end of the chapter also fits (141pt); after `DominatorTree`, `MinCostMaxFlow`,
+`GlobalMinCut` or `WeightedMatching` does not.
+
+If MinMeanCycle stays under *Shortest paths*, one more cut fits it (room left within 26 pages, with everything):
+
+| Cut | Room |
+|---|---:|
+| `kdTree` | 548pt |
+| `ExLucas` | 448pt |
+| `DsuOnTree` | 314pt |
+| `MaximalCliques`, `multinomial`, `linearTransformation` or `IntervalCover` | 141pt |
+| `MinRotation`, `TernarySearch` or `PolygonCenter` | 45pt |
+| `PolyInterpolate` or `SegmentTree` | still 27 pages |
 
 Measured by building A without each item (room left within 26 pages; A itself: 314pt):
 
@@ -84,7 +98,8 @@ asks for k shortest **simple** paths, this does not apply: that is Yen's algorit
 
 ## Files
 
-- `preview-A.pdf`, `preview-B.pdf`
+- `preview-A.pdf`, `preview-B.pdf`, `preview-C.pdf`
+- `swap-C.diff`: variant C (everything). `git apply doc/swap-2026-12-06/swap-C.diff`
 - `swap.diff`: variant A (the import of `MinMeanCycle.h` is there but commented out). Applies to the branch as it is now:
 
 ```bash
