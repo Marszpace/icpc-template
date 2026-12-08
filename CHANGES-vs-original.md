@@ -216,9 +216,10 @@ at 8pt as a last resort. The *Contents* title moved from -24pt to -12pt so it cl
 
 ## Cover pictures (2026-12-08)
 
-A row of three pictures (`content/tex/cover1.png` to `cover3.png`, 600x600, trimmed to squares) under the team
-members on the cover, each 3cm tall like the NTU crest, 1.5cm apart. `\coverimages{cover1,cover2,cover3}` in
-`content/kactl.tex`; remove that line for no pictures. Rendered cover: `doc/cover-2026-12-08.png`.
+Three pictures around the NTU crest on the cover (`content/tex/cover1.png` to `cover3.png`, 600x600, trimmed to
+squares), each 3cm tall like the crest: Endmin (`cover3`) above it, the two Gojos (`cover1`, `cover2`) left and
+right. `\coverimages{cover3}{cover1}{cover2}` (above, left, right) in `content/kactl.tex`; remove that line for the
+old cover. Rendered cover: `doc/cover-2026-12-08.png`.
 
 ## Things to know
 

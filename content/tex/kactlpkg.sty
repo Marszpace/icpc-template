@@ -298,26 +298,30 @@
 
 \pdfsuppresswarningpagegroup=1
 
-% Optional row of pictures on the cover, each as tall as the university crest: \coverimages{a,b,c}
+% Optional pictures around the crest on the cover, each as tall as the crest:
+% \coverimages{above}{left}{right}
 \def\@coverimages{}
-\newcommand{\coverimages}[1]{\def\@coverimages{#1}}
+\newcommand{\coverimages}[3]{\def\@coverimages{#1}\def\@coverleft{#2}\def\@coverright{#3}}
 \newcommand{\maketeampage}{
 	\pagestyle{empty}
 	\setcounter{page}{0}
 	\begin{center}
 		\strut % Magic
-		\vspace{3cm}\\
-		\includegraphics[width=3cm]{\@unilogo}\\
+		\ifx\@coverimages\@empty
+			\vspace{3cm}\\
+			\includegraphics[width=3cm]{\@unilogo}\\
+		\else
+			\vspace{1.5cm}\\
+			\includegraphics[height=3cm]{\@coverimages}\\[0.2cm]
+			\includegraphics[height=3cm]{\@coverleft}\hspace{1.2cm}%
+			\includegraphics[width=3cm]{\@unilogo}\hspace{1.2cm}%
+			\includegraphics[height=3cm]{\@coverright}\\
+		\fi
 		{\fontsize{25}{30}\selectfont \@unilong\\}
 		{\fontsize{60}{60}\selectfont \@teamname\\}
 		\vspace{0.5cm}
 		{\huge \@teammembers\\}
 		\vfill
-		\ifx\@coverimages\@empty\else
-			\@tempswafalse
-			\@for\kt@img:=\@coverimages\do{\if@tempswa\hspace{1.5cm}\fi\@tempswatrue\includegraphics[height=3cm]{\kt@img}}\\
-			\vfill
-		\fi
 		{\fontsize{21}{25}\selectfont \@contestname}\\
 		\vspace{0.5cm}
 		{\huge \@contestdate}\\
