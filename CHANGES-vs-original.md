@@ -203,6 +203,17 @@ turns it on; without that line the code prints in black as before.
   (every character of a listing has the same width).
 - The shell scripts (`stress.sh`, `interactive.sh`) use the existing bash keywords, so they are coloured as well.
 
+## Page headers (2026-12-08)
+
+Every page header reads `NTU` on the left, the page number on the right and, centred, the chapter(s) on the page in
+bold, each followed by the files that start on the page (`Data structures: RMQ MoQueries · Numerical: ...`).
+Chapters without code on the page are named too, and a page with no new file shows the chapter it is in. Page 1 (the
+table of contents) has a header now; the original left it empty and listed its files on page 2. The pages come from
+the `.aux` (each file title and chapter heading writes `\kactlhdrentry{page}{F|C}{name}` when its page is shipped out,
+like `\label`) instead of TeX marks, which can point past the page in multicols. 9pt, 8pt when too wide, two lines
+at 8pt as a last resort. The *Contents* title moved from -24pt to -12pt so it clears the header. Preview and details:
+`doc/headers-2026-12-08/`.
+
 ## Things to know
 
 - `FenwickTree2d.h` was **removed entirely** (file and test; team decision 2026-11-12, it needed `fakeUpdate` for every cell before `init`). `FenwickTree.h` stays 0-indexed:

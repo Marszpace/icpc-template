@@ -79,30 +79,65 @@
 }
 
 % Remove temp files from old failed runs
-\AtBeginDocument{\immediate\write18{rm -f \@builddir/header.tmp}}
-\AtEndDocument{\immediate\write18{rm -f \@builddir/header.tmp}\immediate\write18{rm -f \@builddir/header2.tmp}\immediate\write18{rm -f \@builddir/kactl.tmp}}
+\AtEndDocument{\immediate\write18{rm -f \@builddir/kactl.tmp}}
 
-% Include a list of source files at the top of every page. For the purpose
-% of recording those, we use eTeX marks. (We can't just append data directly to
-% the header, because TeX outputs pages asynchronously, noticeably so when
-% multicol is in use.) There is no command for getting all marks set on a page,
-% so we take only the last one and include all non-included files up until that
-% one. Most of the time \splitbotmark will give us the right mark, but in rare
-% cases things fall down and we try to make the best of things by falling back
-% to \botmark. Also, since LaTeX is terrible at string manipulation, we do all
-% actual processing in Python, stashing global state in header.tmp.
-\newmarks\hdrmark
+% Page header: the university on the left, then (centred) the chapter(s) on the page in bold, each followed
+% by the files that start on the page, and the page number on the right. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
+% to the .aux when its page is shipped out (like \label), so the page is always right, also in multicols;
+% the header uses what the previous LaTeX run recorded (make kactl runs LaTeX three times).
+% A page with no entries shows the chapter it is in.
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 \headheight 25pt
 \lhead{\@unishort}
-\chead{\immediate\write18{python3 content/tex/preprocessor.py --print-header "\splitbotmarks\hdrmark|\botmarks\hdrmark" -o \@builddir/header2.tmp}\immediate\input{\@builddir/header2.tmp}}
+\chead{\kactlhdr{\kt@hdrcontent}}
 \rhead{\thepage}
 %\lhead{}\chead{\thepage}\rhead{}
 \lfoot{}\cfoot{}\rfoot{}
 \fancyheadoffset{0pt}
 \fancyfootoffset{0pt}
 \setlength\headsep{5pt}
+% The table of contents page uses the plain style: give it the same header.
+\let\ps@plain\ps@fancy
+
+\def\kt@lastch{}
+\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter) or F (file), name
+	\@ifundefined{kt@hdr@#1}{%
+		\expandafter\gdef\csname kt@hdr@#1\endcsname{}%
+		\if#2F\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
+			\expandafter\xdef\csname kt@hdr@#1\endcsname{\noexpand\kactlhdrC{\unexpanded\expandafter{\kt@lastch}}}%
+		\fi\fi}{}%
+	\expandafter\xdef\csname kt@hdr@#1\endcsname{\unexpanded\expandafter\expandafter\expandafter{\csname kt@hdr@#1\endcsname}%
+		\expandafter\noexpand\csname kactlhdr#2\endcsname{\unexpanded{#3}}}%
+	\if#2C\gdef\kt@lastch{#3}\fi
+	\expandafter\xdef\csname kt@endch@#1\endcsname{\unexpanded\expandafter{\kt@lastch}}%
+}
+\newif\ifkt@first
+\newif\ifkt@colon
+\newcommand\kactlhdrC[1]{\ifkt@first\kt@firstfalse\else\kactlhdrsep\fi\mbox{\textbf{#1}}\kt@colontrue}
+\newcommand\kactlhdrF[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\kt@noext#1.\@nil}
+\def\kt@noext#1.#2\@nil{#1} % file name without its extension
+\newcommand\kactlhdrsep{\hspace{0.9em}$\cdot$\hspace{0.9em}}
+\newcommand\kt@hdrcontent{\kt@firsttrue\kt@colonfalse
+	\@ifundefined{kt@hdr@\thepage}{% no entries on this page: the chapter in effect
+		\@tempcnta=\value{page}\def\kt@found{}%
+		\loop\ifnum\@tempcnta>\z@
+			\advance\@tempcnta\m@ne
+			\@ifundefined{kt@endch@\the\@tempcnta}{}{\edef\kt@found{\csname kt@endch@\the\@tempcnta\endcsname}\@tempcnta\z@}%
+		\repeat
+		\ifx\kt@found\@empty\else\kactlhdrC{\kt@found}\fi
+	}{\csname kt@hdr@\thepage\endcsname}}
+% Up to 9pt on one line; if even 8pt is too wide, two lines at 8pt (headheight has room for that).
+\newsavebox\kt@hdrbox
+\newlength\kt@hdrw
+\newcommand\kactlhdr[1]{% centred: leave the same room on both sides for the university name and the page number
+	\settowidth\kt@hdrw{\@unishort}%
+	\setlength\kt@hdrw{\dimexpr\headwidth-2\kt@hdrw-3em\relax}%
+	\sbox\kt@hdrbox{\fontsize{9}{11}\selectfont #1}%
+	\ifdim\wd\kt@hdrbox>\kt@hdrw \sbox\kt@hdrbox{\fontsize{8}{10}\selectfont #1}\fi
+	\ifdim\wd\kt@hdrbox>\kt@hdrw
+		\parbox[b]{\kt@hdrw}{\centering\fontsize{8}{9.5}\selectfont #1}%
+	\else\usebox\kt@hdrbox\fi}
 
 \renewcommand\chapter{
 	\global\@topnum\z@
@@ -141,6 +176,7 @@
 	\ifnum \c@secnumdepth >\m@ne
 		{\LARGE\bfseries (\thechapter) \par\nobreak }
 	\fi
+	\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{C}{\unexpanded{#1}}}%
 	\startcontents[chapters]
 }
 
@@ -167,7 +203,7 @@
 
 % Styles for main toc
 \renewcommand{\chaptermark}[1]{\markboth{\emph{ #1}}{}}
-\renewcommand{\cftbeforetoctitleskip}{-24pt}
+\renewcommand{\cftbeforetoctitleskip}{-12pt}
 \renewcommand{\cftaftertoctitleskip}{10pt}
 \renewcommand{\cftbeforechapskip}{2pt}
 \renewcommand\cftchapfont{\normalsize\bfseries}
@@ -290,8 +326,8 @@
 		\else
 			\addcontentsline{ptc}{section}{\texttt{#1}\hspace{0.2em}}
 		\fi
+		\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{F}{\unexpanded{#1}}}%
 	}
-	\marks\hdrmark{#1}
 }
 
 % Like \needspace, except with flush bottoms.

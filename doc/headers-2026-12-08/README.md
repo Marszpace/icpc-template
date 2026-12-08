@@ -1,6 +1,6 @@
 # Page headers (2026-12-08)
 
-Preview only: **the book (`kactl.pdf`, `content/`) is unchanged.**
+**Applied 2026-12-08** (centred, with `NTU` on the left). The text below is the proposal.
 
 - `preview.pdf`: the whole book with the new headers
 - `headers.png`: the header strip of 9 pages (1, 4, 7, 10, 11, 18, 19, 22, 25)
