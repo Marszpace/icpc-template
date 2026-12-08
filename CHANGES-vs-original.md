@@ -214,6 +214,12 @@ like `\label`) instead of TeX marks, which can point past the page in multicols.
 at 8pt as a last resort. The *Contents* title moved from -24pt to -12pt so it clears the header. Preview and details:
 `doc/headers-2026-12-08/`.
 
+## Cover pictures (2026-12-08)
+
+A row of three pictures (`content/tex/cover1.png` to `cover3.png`, 600x600, trimmed to squares) under the team
+members on the cover, each 3cm tall like the NTU crest, 1.5cm apart. `\coverimages{cover1,cover2,cover3}` in
+`content/kactl.tex`; remove that line for no pictures. Rendered cover: `doc/cover-2026-12-08.png`.
+
 ## Things to know
 
 - `FenwickTree2d.h` was **removed entirely** (file and test; team decision 2026-11-12, it needed `fakeUpdate` for every cell before `init`). `FenwickTree.h` stays 0-indexed:

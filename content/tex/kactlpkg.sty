@@ -298,6 +298,9 @@
 
 \pdfsuppresswarningpagegroup=1
 
+% Optional row of pictures on the cover, each as tall as the university crest: \coverimages{a,b,c}
+\def\@coverimages{}
+\newcommand{\coverimages}[1]{\def\@coverimages{#1}}
 \newcommand{\maketeampage}{
 	\pagestyle{empty}
 	\setcounter{page}{0}
@@ -310,6 +313,11 @@
 		\vspace{0.5cm}
 		{\huge \@teammembers\\}
 		\vfill
+		\ifx\@coverimages\@empty\else
+			\@tempswafalse
+			\@for\kt@img:=\@coverimages\do{\if@tempswa\hspace{1.5cm}\fi\@tempswatrue\includegraphics[height=3cm]{\kt@img}}\\
+			\vfill
+		\fi
 		{\fontsize{21}{25}\selectfont \@contestname}\\
 		\vspace{0.5cm}
 		{\huge \@contestdate}\\
