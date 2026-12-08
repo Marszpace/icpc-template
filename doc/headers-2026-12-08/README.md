@@ -12,10 +12,11 @@ git apply doc/headers-2026-12-08/headers.diff
 
 ## What changes
 
-- **Chapter names.** Each header lists the chapter(s) on the page in bold, each followed by the files that start on
-  that page: `Data structures: RMQ MoQueries · Numerical: PolyInterpolate ...`. Chapters without code on the page
+- **Chapter names.** Each header lists, centred, the chapter(s) on the page in bold, each followed by the files that
+  start on that page: `Data structures: RMQ MoQueries · Numerical: PolyInterpolate ...`. Chapters without code on the page
   are named too (`Mathematics`, `Combinatorial`, `Techniques`), and a page with no new file shows the chapter it is
-  in. Files are regular weight now (they were bold); "NTU" on the left is gone. The techniques page shows only
+  in. Files are regular weight now (they were bold). "NTU" stays on the left and the page number on the right; the
+  centred line keeps the same room on both sides, so it never runs into them. The techniques page shows only
   `Techniques`.
 - **Page 1 has a header** (with its page number). Before, the table of contents page had none and its files
   (`macros hash stress interactive`) were listed on page 2.
