@@ -221,6 +221,13 @@ squares), each 3cm tall like the crest: Endmin (`cover3`) above it, the two Gojo
 right, 0.2cm from it. `\coverimages{cover3}{cover1}{cover2}` (above, left, right) in `content/kactl.tex`; remove that line for the
 old cover. Rendered cover: `doc/cover-2026-12-08.png`.
 
+## Dinic comment (2026-12-08)
+
+The scaling comment in `Dinic.h` now reads `often faster: L=30 only (no scaling)` (was `'int L=30' maybe faster for
+random data`). Measured in `doc/flow-bench-2026-12-08/`: without scaling Dinic is the fastest or close on 7 of 9
+graph families. The same benchmark is why `PushRelabel` stays cut: it is 10-20x slower than Dinic on grids and long
+chains (no global relabeling). Dinic's `dfs` is recursive: a 1e6-long augmenting path needs more than an 8 MB stack.
+
 ## Things to know
 
 - `FenwickTree2d.h` was **removed entirely** (file and test; team decision 2026-11-12, it needed `fakeUpdate` for every cell before `init`). `FenwickTree.h` stays 0-indexed:
