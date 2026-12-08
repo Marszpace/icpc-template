@@ -218,7 +218,7 @@ at 8pt as a last resort. The *Contents* title moved from -24pt to -12pt so it cl
 
 Three pictures around the NTU crest on the cover (`content/tex/cover1.png` to `cover3.png`, 600x600, trimmed to
 squares), each 3cm tall like the crest: Endmin (`cover3`) above it, the two Gojos (`cover1`, `cover2`) left and
-right. `\coverimages{cover3}{cover1}{cover2}` (above, left, right) in `content/kactl.tex`; remove that line for the
+right, 0.2cm from it. `\coverimages{cover3}{cover1}{cover2}` (above, left, right) in `content/kactl.tex`; remove that line for the
 old cover. Rendered cover: `doc/cover-2026-12-08.png`.
 
 ## Things to know
