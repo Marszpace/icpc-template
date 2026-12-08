@@ -251,3 +251,4 @@ blocks*. The page header also names text sections in italics (`\hsection{label}{
 - `make kactl` runs LaTeX three times: from an empty `build/` the table of contents needs a third pass to get the page numbers right.
 - The cover page (`content/kactl.tex`) now names the NTU team.
 - On GCC 16 or newer, add `#include <cassert>` to the contest template if you use `assert`.
+- **Print colours (2026-12-08):** a test print showed the VS Code Light+ token colours were too pale on paper (the function colour #795E26 was only about 6:1 contrast on white). Every highlighting colour keeps its hue, darkened to about 12:1: keyword 0000BD, control 5D0075, type 123B47, function 433415, number 043E29, string 6F0E0E, comment 004000.
