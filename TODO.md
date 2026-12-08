@@ -133,4 +133,6 @@ Mo with updates, circle union area, minimum-area bounding rectangle, 3D formulas
 - [x] 2026-12-04 (teammate requests): `BostanMori` is now the general `[x^n] P/Q` (any Q[0] != 0, safe when P becomes empty), the recurrence case is in its description; new `DiscreteRoot.h` (x^k = a mod p). Both stress-tested and mutation-checked. Book: 26 pages, 141pt left.
 - [x] Cover pictures (2026-12-08): three pictures around the crest (Endmin above, the Gojos left and right), as tall as the crest.
 - [x] Page headers (2026-12-08): centred chapter names with their files, `NTU` left, page number right; page 1 has a header; pages recorded through the `.aux`.
+- [x] Rearrangement (2026-12-08, `doc/rearrange-2026-12-08/`): new orders within sections, *Data structures* sections, *Combinatorial* restructured, *Shortest paths* moved after DFS algorithms (with `MinMeanCycle`), italic header labels for text sections. 26 pages, 17pt left.
+- [x] Flow benchmark (2026-12-08, `doc/flow-bench-2026-12-08/`): `PushRelabel` stays cut; Dinic's comment now says skipping scaling is often faster.
 - [x] Syntax highlighting (2026-12-03): VS Code Light+ with black variables (scheme 02 of `doc/highlighting-2026-11-15/`); `\kactlhighlighting` in `content/kactl.tex`.

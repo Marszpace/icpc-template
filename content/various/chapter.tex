@@ -13,13 +13,13 @@
 \section{Dynamic programming}
 	% \kactlimport{KnuthDP.h}
 	\kactlimport{DivideAndConquerDP.h}
-	\subsection{Slope trick}
+	\hsubsection{Slope trick}{Slope trick}
 		To keep a convex piecewise-linear $f(x)$ with integer slopes, store the points where the slope changes by 1: left ones in a max-heap $L$, right ones in a min-heap $R$, and the minimum value $m$.
 		Add $|x - a|$: push $a$ to both heaps, fix the order of the tops, and add the difference to $m$ if they cross.
 		Add $\max(0, x - a)$: push $a$ to $L$, move the top of $L$ to $R$.
 		Add $\max(0, a - x)$: push $a$ to $R$, move the top of $R$ to $L$.
 		Prefix minimum: clear $R$. Shift by $c$: lazy offsets for $L$ and $R$.
-	\subsection{Sum over subsets (SOS DP)}
+	\hsubsection{SOS DP}{Sum over subsets (SOS DP)}
 		Bits are numbered from 0 on the right. Let $S(x,i)$ be the set of submasks $y \subseteq x$ that equal $x$ on all bits $\ge i$ (only the lowest $i$ bits differ),
 		e.g.\ $S(1011010_2, 4)$ is the pattern $101?0?0$ with $?$ free: $1010000,1010010,1011000,1011010$.
 		Then $S(x,0) = \{x\}$, $S(x,n)$ is all submasks of $x$, and
@@ -30,7 +30,7 @@
 		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (Mobius): same loops with \verb@-=@.
 		Any other operation works too (max, min, \verb@|@), since the unions are disjoint.
 		Pairs with $y \mathbin{\&} z = 0$: $z$ is a submask of $\sim y$.
-\section{Debugging tricks}
+\hsection{Debugging}{Debugging tricks}
 	\begin{itemize}
 		\item \verb@signal(SIGSEGV, [](int) { _Exit(0); });@ converts segfaults into Wrong Answers.
 			Similarly one can catch SIGABRT (assertion failures) and SIGFPE (zero divisions).
@@ -59,13 +59,13 @@
 
 \section{Optimization tricks}
 	\verb@__builtin_ia32_ldmxcsr(40896);@ disables denormals (which make floats 20x slower near their minimum value).
-	\subsection{Bit hacks}
+	\hsubsection{Bit hacks}{Bit hacks}
 		\begin{itemize}
 			\item \verb@x & -x@ is the least bit in \texttt{x}.
 			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
 			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
 		\end{itemize}
-	\subsection{Pragmas}
+	\hsubsection{Pragmas}{Pragmas}
 		\begin{itemize}
 			\item \lstinline{#pragma GCC optimize ("Ofast")} will make GCC auto-vectorize loops and optimizes floating points better.
 			\item \lstinline{#pragma GCC target ("avx2")} can double performance of vectorized code, but causes crashes on old machines.
@@ -79,7 +79,7 @@
 	% \kactlimport{Unrolling.h}
 	% \kactlimport{SIMD.h}
 
-\section{Python}
+\hsection{Python}{Python}
 	% Checked on CPython 3.12.3 and PyPy 7.3.15 (Python 3.9.18), the two interpreters of the judge, by doc/note-checks/check_python.py
 	\begin{itemize}
 		\item Integers are unbounded, but \verb@int(s)@ and \verb@str(x)@ stop at 4300 digits with a \texttt{ValueError}: start with \verb@sys.set_int_max_str_digits(0)@ (a million digits take about 0.5 s).

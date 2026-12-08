@@ -1,6 +1,6 @@
 # Rearrangement (2026-12-08)
 
-Preview only: **the book (`content/`, `kactl.pdf`) is unchanged.** Built in a separate git worktree.
+**Applied 2026-12-08** with the *Data structures* section titles. The text below is the preview report.
 
 - `preview.pdf`: the whole book, rearranged
 - `headers.png`: the header strip of every page (1-25)

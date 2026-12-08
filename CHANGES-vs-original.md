@@ -4,7 +4,7 @@
 **printed in `kactl.pdf`**; cut files stay in the repository (only their `\kactlimport` line is commented out),
 so they can be turned back on in the `chapter.tex` of their directory.
 
-`LinearSieve.h` is printed again (team edit 2026-11-13; it was in the cut list before). The book is now **26 PDF pages (cover + 25)**, exactly the Danang limit, after the team cut *C++ pitfalls* and `Int128.h` (2026-11-09), changed the layout and shortened the descriptions (2026-11-11), and added 10 files on 2026-12-03 (below; `doc/additions-2026-11-15/`). About 1 column is free on the last body page; the techniques page is full. Since 2026-12-03 the code is printed with **syntax highlighting** (see *Syntax highlighting* below).
+`LinearSieve.h` is printed again (team edit 2026-11-13; it was in the cut list before). The book is now **26 PDF pages (cover + 25)**, exactly the Danang limit, after the team cut *C++ pitfalls* and `Int128.h` (2026-11-09), changed the layout and shortened the descriptions (2026-11-11), and added 10 files on 2026-12-03 (below; `doc/additions-2026-11-15/`). 17pt is free (after the 2026-12-08 rearrangement); the techniques page is full. Since 2026-12-03 the code is printed with **syntax highlighting** (see *Syntax highlighting* below).
 
 ## Added to the book
 
@@ -227,6 +227,16 @@ The scaling comment in `Dinic.h` now reads `often faster: L=30 only (no scaling)
 random data`). Measured in `doc/flow-bench-2026-12-08/`: without scaling Dinic is the fastest or close on 7 of 9
 graph families. The same benchmark is why `PushRelabel` stays cut: it is 10-20x slower than Dinic on grids and long
 chains (no global relabeling). Dinic's `dfs` is recursive: a 1e6-long augmenting path needs more than an 8 MB stack.
+
+## Rearrangement (2026-12-08)
+
+Applied from `doc/rearrange-2026-12-08/` (its README lists every move). Within each section: dependencies first, then how
+often it is used, then simpler first; families stay together. *Data structures* now has sections (Basics, Segment trees,
+Convex hull trick, Other). *Combinatorial* is Binomials, Permutations, Partitions, Classic counts, Generating functions,
+without the empty *Factorial* and *Radix conversion* headings. In Graph, *Shortest paths* (`KShortestPath`, `MinMeanCycle`)
+comes after *DFS algorithms*. In Number theory, *Primes* and *Estimates* follow *Primality* and *Mobius* comes before *Floor
+blocks*. The page header also names text sections in italics (`\hsection{label}{title}`, `\hsubsection{label}{title}` in
+`kactlpkg.sty`; 39 labels). Same content: 26 pages, 17pt left (the section titles took 124pt).
 
 ## Things to know
 

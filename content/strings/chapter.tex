@@ -1,17 +1,17 @@
 \chapter{Strings}
 
+\kactlimport{Hashing.h}
 \kactlimport{KMP.h}
 \kactlimport{Zfunc.h}
 \kactlimport{Manacher.h}
-\kactlimport{PalindromicTree.h}
 \kactlimport{MinRotation.h}
+\kactlimport{AhoCorasick.h}
 \kactlimport{SuffixArray.h}
 \kactlimport{SuffixAutomaton.h}
 % \kactlimport{SuffixTree.h}
-\kactlimport{Hashing.h}
-\kactlimport{AhoCorasick.h}
+\kactlimport{PalindromicTree.h}
 
-\section{Suffix array and automaton facts}
+\hsection{SA facts}{Suffix array and automaton facts}
 	% Checked by doc/note-checks/check_strings.cpp against SuffixArray.h and SuffixAutomaton.h
 	With \texttt{lcp[i] = lcp(sa[i], sa[i-1])}: the lcp of two suffixes with ranks $r_1 < r_2$ is $\min \texttt{lcp}[r_1+1 \ldots r_2]$ (a range minimum query).
 	Distinct substrings: $\sum_{i \ge 1} (n - \texttt{sa}[i] - \texttt{lcp}[i]) = n(n+1)/2 - \sum \texttt{lcp}$; suffix \texttt{sa[i]} adds the prefixes longer than \texttt{lcp[i]},

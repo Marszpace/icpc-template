@@ -82,7 +82,7 @@
 \AtEndDocument{\immediate\write18{rm -f \@builddir/kactl.tmp}}
 
 % Page header: the university on the left, then (centred) the chapter(s) on the page in bold, each followed
-% by the files that start on the page, and the page number on the right. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
+% by the files and labelled text sections (italics) that start on the page, and the page number on the right. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
 % to the .aux when its page is shipped out (like \label), so the page is always right, also in multicols;
 % the header uses what the previous LaTeX run recorded (make kactl runs LaTeX three times).
 % A page with no entries shows the chapter it is in.
@@ -101,10 +101,10 @@
 \let\ps@plain\ps@fancy
 
 \def\kt@lastch{}
-\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter) or F (file), name
+\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter), F (file) or T (text section), name
 	\@ifundefined{kt@hdr@#1}{%
 		\expandafter\gdef\csname kt@hdr@#1\endcsname{}%
-		\if#2F\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
+		\if#2C\else\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
 			\expandafter\xdef\csname kt@hdr@#1\endcsname{\noexpand\kactlhdrC{\unexpanded\expandafter{\kt@lastch}}}%
 		\fi\fi}{}%
 	\expandafter\xdef\csname kt@hdr@#1\endcsname{\unexpanded\expandafter\expandafter\expandafter{\csname kt@hdr@#1\endcsname}%
@@ -117,6 +117,13 @@
 \newcommand\kactlhdrC[1]{\ifkt@first\kt@firstfalse\else\kactlhdrsep\fi\mbox{\textbf{#1}}\kt@colontrue}
 \newcommand\kactlhdrF[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\kt@noext#1.\@nil}
 \def\kt@noext#1.#2\@nil{#1} % file name without its extension
+\newcommand\kactlhdrT[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\textit{#1}}
+% Text sections in the header: \hsection{label}{title} and \hsubsection{label}{title} are \section and \subsection whose
+% page header also shows the short label (in italics). The label is written from inside the heading, so it is on the
+% heading's page.
+\newcommand\kactlhdrlabel[1]{\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{T}{\unexpanded{#1}}}}
+\newcommand\hsection[2]{\section[#2]{#2\kactlhdrlabel{#1}}}
+\newcommand\hsubsection[2]{\subsection[#2]{#2\kactlhdrlabel{#1}}}
 \newcommand\kactlhdrsep{\hspace{0.9em}$\cdot$\hspace{0.9em}}
 \newcommand\kt@hdrcontent{\kt@firsttrue\kt@colonfalse
 	\@ifundefined{kt@hdr@\thepage}{% no entries on this page: the chapter in effect
