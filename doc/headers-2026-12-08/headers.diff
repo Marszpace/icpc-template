@@ -1,0 +1,185 @@
+diff --git a/content/tex/kactlpkg.sty b/content/tex/kactlpkg.sty
+index c170d94..407d7b0 100644
+--- a/content/tex/kactlpkg.sty
++++ b/content/tex/kactlpkg.sty
+@@ -79,30 +79,64 @@
+ }
+ 
+ % Remove temp files from old failed runs
+-\AtBeginDocument{\immediate\write18{rm -f \@builddir/header.tmp}}
+-\AtEndDocument{\immediate\write18{rm -f \@builddir/header.tmp}\immediate\write18{rm -f \@builddir/header2.tmp}\immediate\write18{rm -f \@builddir/kactl.tmp}}
+-
+-% Include a list of source files at the top of every page. For the purpose
+-% of recording those, we use eTeX marks. (We can't just append data directly to
+-% the header, because TeX outputs pages asynchronously, noticeably so when
+-% multicol is in use.) There is no command for getting all marks set on a page,
+-% so we take only the last one and include all non-included files up until that
+-% one. Most of the time \splitbotmark will give us the right mark, but in rare
+-% cases things fall down and we try to make the best of things by falling back
+-% to \botmark. Also, since LaTeX is terrible at string manipulation, we do all
+-% actual processing in Python, stashing global state in header.tmp.
+-\newmarks\hdrmark
++\AtEndDocument{\immediate\write18{rm -f \@builddir/kactl.tmp}}
++
++% Page header: the chapter(s) on the page in bold, each followed by the files that start on the page,
++% then the page number. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
++% to the .aux when its page is shipped out (like \label), so the page is always right, also in multicols;
++% the header uses what the previous LaTeX run recorded (make kactl runs LaTeX three times).
++% A page with no entries shows the chapter it is in.
+ \pagestyle{fancy}
+ \renewcommand{\headrulewidth}{0pt}
+ \headheight 25pt
+-\lhead{\@unishort}
+-\chead{\immediate\write18{python3 content/tex/preprocessor.py --print-header "\splitbotmarks\hdrmark|\botmarks\hdrmark" -o \@builddir/header2.tmp}\immediate\input{\@builddir/header2.tmp}}
++\lhead{\kactlhdr{\kt@hdrcontent}}
++\chead{}
+ \rhead{\thepage}
+ %\lhead{}\chead{\thepage}\rhead{}
+ \lfoot{}\cfoot{}\rfoot{}
+ \fancyheadoffset{0pt}
+ \fancyfootoffset{0pt}
+ \setlength\headsep{5pt}
++% The table of contents page uses the plain style: give it the same header.
++\let\ps@plain\ps@fancy
++
++\def\kt@lastch{}
++\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter) or F (file), name
++	\@ifundefined{kt@hdr@#1}{%
++		\expandafter\gdef\csname kt@hdr@#1\endcsname{}%
++		\if#2F\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
++			\expandafter\xdef\csname kt@hdr@#1\endcsname{\noexpand\kactlhdrC{\unexpanded\expandafter{\kt@lastch}}}%
++		\fi\fi}{}%
++	\expandafter\xdef\csname kt@hdr@#1\endcsname{\unexpanded\expandafter\expandafter\expandafter{\csname kt@hdr@#1\endcsname}%
++		\expandafter\noexpand\csname kactlhdr#2\endcsname{\unexpanded{#3}}}%
++	\if#2C\gdef\kt@lastch{#3}\fi
++	\expandafter\xdef\csname kt@endch@#1\endcsname{\unexpanded\expandafter{\kt@lastch}}%
++}
++\newif\ifkt@first
++\newif\ifkt@colon
++\newcommand\kactlhdrC[1]{\ifkt@first\kt@firstfalse\else\kactlhdrsep\fi\mbox{\textbf{#1}}\kt@colontrue}
++\newcommand\kactlhdrF[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\kt@noext#1.\@nil}
++\def\kt@noext#1.#2\@nil{#1} % file name without its extension
++\newcommand\kactlhdrsep{\hspace{0.9em}$\cdot$\hspace{0.9em}}
++\newcommand\kt@hdrcontent{\kt@firsttrue\kt@colonfalse
++	\@ifundefined{kt@hdr@\thepage}{% no entries on this page: the chapter in effect
++		\@tempcnta=\value{page}\def\kt@found{}%
++		\loop\ifnum\@tempcnta>\z@
++			\advance\@tempcnta\m@ne
++			\@ifundefined{kt@endch@\the\@tempcnta}{}{\edef\kt@found{\csname kt@endch@\the\@tempcnta\endcsname}\@tempcnta\z@}%
++		\repeat
++		\ifx\kt@found\@empty\else\kactlhdrC{\kt@found}\fi
++	}{\csname kt@hdr@\thepage\endcsname}}
++% Up to 9pt on one line; if even 8pt is too wide, two lines at 8pt (headheight has room for that).
++\newsavebox\kt@hdrbox
++\newlength\kt@hdrw
++\newcommand\kactlhdr[1]{%
++	\setlength\kt@hdrw{\dimexpr\headwidth-3em\relax}%
++	\sbox\kt@hdrbox{\fontsize{9}{11}\selectfont #1}%
++	\ifdim\wd\kt@hdrbox>\kt@hdrw \sbox\kt@hdrbox{\fontsize{8}{10}\selectfont #1}\fi
++	\ifdim\wd\kt@hdrbox>\kt@hdrw
++		\parbox[b]{\kt@hdrw}{\raggedright\fontsize{8}{9.5}\selectfont #1}%
++	\else\usebox\kt@hdrbox\fi}
+ 
+ \renewcommand\chapter{
+ 	\global\@topnum\z@
+@@ -141,6 +175,7 @@
+ 	\ifnum \c@secnumdepth >\m@ne
+ 		{\LARGE\bfseries (\thechapter) \par\nobreak }
+ 	\fi
++	\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{C}{\unexpanded{#1}}}%
+ 	\startcontents[chapters]
+ }
+ 
+@@ -167,7 +202,7 @@
+ 
+ % Styles for main toc
+ \renewcommand{\chaptermark}[1]{\markboth{\emph{ #1}}{}}
+-\renewcommand{\cftbeforetoctitleskip}{-24pt}
++\renewcommand{\cftbeforetoctitleskip}{-12pt}
+ \renewcommand{\cftaftertoctitleskip}{10pt}
+ \renewcommand{\cftbeforechapskip}{2pt}
+ \renewcommand\cftchapfont{\normalsize\bfseries}
+@@ -290,8 +325,8 @@
+ 		\else
+ 			\addcontentsline{ptc}{section}{\texttt{#1}\hspace{0.2em}}
+ 		\fi
++		\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{F}{\unexpanded{#1}}}%
+ 	}
+-	\marks\hdrmark{#1}
+ }
+ 
+ % Like \needspace, except with flush bottoms.
+diff --git a/content/tex/preprocessor.py b/content/tex/preprocessor.py
+index b6c081a..6eef38b 100755
+--- a/content/tex/preprocessor.py
++++ b/content/tex/preprocessor.py
+@@ -50,8 +50,6 @@ def ordoescape(input, esc=True):
+ def addref(caption, outstream):
+     caption = pathescape(caption).strip()
+     print(r"\kactlref{%s}" % caption, file=outstream)
+-    with open('header.tmp', 'a') as f:
+-        f.write(caption + "\n")
+ 
+ COMMENT_TYPES = [
+     ('/**', '*/'),
+@@ -253,39 +251,13 @@ def getlang(input):
+ def getfilename(input):
+     return input.rsplit('/',1)[-1]
+ 
+-def print_header(data, outstream):
+-    parts = data.split('|')
+-    until = parts[0].strip() or parts[1].strip()
+-    if not until:
+-        # Nothing on this page, skip it.
+-        return
+-    with open('header.tmp') as f:
+-        lines = [x.strip() for x in f.readlines()]
+-    if until not in lines:
+-        # Nothing new on the page.
+-        return
+-
+-    ind = lines.index(until) + 1
+-    header_length = len("".join(lines[:ind]))
+-    def adjust(name):
+-        return name if name.startswith('.') else name.split('.')[0]
+-    output = r"\enspace{}".join(map(adjust, lines[:ind]))
+-    font_size = max(5, min(10, 1200 // max(header_length, 1)))
+-    output = r"\hspace{3mm}\textbf{" + output + "}"
+-    output = "\\fontsize{%d}{%d}" % (font_size, font_size) + output
+-    print(output, file=outstream)
+-    with open('header.tmp', 'w') as f:
+-        for line in lines[ind:]:
+-            f.write(line + "\n")
+-
+ def main():
+     language = None
+     caption = None
+     instream = sys.stdin
+     outstream = sys.stdout
+-    print_header_value = None
+     try:
+-        opts, args = getopt.getopt(sys.argv[1:], "ho:i:l:c:", ["help", "output=", "input=", "language=", "caption=", "print-header="])
++        opts, args = getopt.getopt(sys.argv[1:], "ho:i:l:c:", ["help", "output=", "input=", "language=", "caption="])
+         for option, value in opts:
+             if option in ("-h", "--help"):
+                 print("This is the help section for this program")
+@@ -295,7 +267,6 @@ def main():
+                 print("\t -h --help")
+                 print("\t -i --input")
+                 print("\t -l --language")
+-                print("\t --print-header")
+                 return
+             if option in ("-o", "--output"):
+                 outstream = open(value, "w")
+@@ -309,11 +280,6 @@ def main():
+                 language = value
+             if option in ("-c", "--caption"):
+                 caption = value
+-            if option == "--print-header":
+-                print_header_value = value
+-        if print_header_value is not None:
+-            print_header(print_header_value, outstream)
+-            return
+         print(" * \x1b[1m{}\x1b[0m".format(caption))
+         if language in ["cpp", "cc", "c", "h", "hpp"]:
+             processwithcomments(caption, instream, outstream, 'C++')
