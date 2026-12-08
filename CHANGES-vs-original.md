@@ -251,7 +251,7 @@ blocks*. The page header also names text sections in italics (`\hsection{label}{
 - `make kactl` runs LaTeX three times: from an empty `build/` the table of contents needs a third pass to get the page numbers right.
 - The cover page (`content/kactl.tex`) now names the NTU team.
 - On GCC 16 or newer, add `#include <cassert>` to the contest template if you use `assert`.
-- **Print colours (2026-12-08):** a test print showed the VS Code Light+ token colours were too pale on paper (the function colour #795E26 was only about 6:1 contrast on white). Every highlighting colour keeps its hue, darkened to about 12:1: keyword 0000BD, control 5D0075, type 123B47, function 433415, number 043E29, string 6F0E0E, comment 004000.
+- **Print colours (2026-12-08):** a test print showed the function-call colour (#795E26, about 6:1 contrast on white) was hard to read on paper; it is now #433415 (about 12:1). The other colours were briefly darkened too, then restored to VS Code Light+ at the team's request (only the function colour was a problem).
 - **Final check fixes (2026-12-08)** (review and patch in `doc/final-check-2026-12-08/`; every fix was reproduced first, all suites pass in both modes, still 26 pages with 17pt free):
   - Bugs: TOC chapter page numbers (entry now written from inside the heading); `HalfPlane` lost a line at large coordinates (lines now passed to `lineInter` in one order);
     `CircleUnion` gave wrong totals for near-coincident circles (exact containment with index tie-break, no eps); `ModSqrt` includes `ModMulLL.h` (the printed

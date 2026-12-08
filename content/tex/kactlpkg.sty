@@ -250,7 +250,7 @@
   \endgroup
 }
 
-\definecolor{mygreen}{HTML}{004000}
+\definecolor{mygreen}{HTML}{007000}
 \definecolor{myblue}{HTML}{0000dd}
 
 % Configure source code listings
@@ -290,14 +290,13 @@
 \lstset{keywordstyle=\hlKey, keywordstyle=[2]\hlCtrl, emphstyle=\hlFunc, emphstyle=[2]\hlType,
 	commentstyle=\hlCom, stringstyle=\hlStr, directivestyle=\hlDir}
 \newcommand{\kactlhighlighting}{
-	% darkened for print: every token colour has >= 12:1 contrast on white
-	\definecolor{hlkey}{HTML}{0000BD}  % int, const, struct, #define
-	\definecolor{hlctrl}{HTML}{5D0075} % if, for, return
-	\definecolor{hltype}{HTML}{123B47} % vector, ll, struct names
-	\definecolor{hlfunc}{HTML}{433415} % functions and macros called with ()
-	\definecolor{hlnum}{HTML}{043E29}
-	\definecolor{hlstr}{HTML}{6F0E0E}
-	\definecolor{hlcom}{HTML}{004000}
+	\definecolor{hlkey}{HTML}{0000FF}  % int, const, struct, #define
+	\definecolor{hlctrl}{HTML}{AF00DB} % if, for, return
+	\definecolor{hltype}{HTML}{267F99} % vector, ll, struct names
+	\definecolor{hlfunc}{HTML}{433415} % functions and macros called with () (darkened for print)
+	\definecolor{hlnum}{HTML}{098658}
+	\definecolor{hlstr}{HTML}{A31515}
+	\definecolor{hlcom}{HTML}{008000}
 	\renewcommand\hlKey{\color{hlkey}}\renewcommand\hlCtrl{\color{hlctrl}}
 	\renewcommand\hlType{\color{hltype}}\renewcommand\hlFunc{\color{hlfunc}}
 	\renewcommand\hlNum{\color{hlnum}}\renewcommand\hlStr{\color{hlstr}}
