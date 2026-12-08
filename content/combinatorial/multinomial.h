@@ -2,7 +2,7 @@
  * Author: Mattias de Zalenski, Fredrik Niemelä, Per Austrin, Simon Lindholm
  * Date: 2002-09-26
  * Source: Max Bennedich
- * Description: Exact while it fits in \texttt{ll}.
+ * Description: Exact while result $\times$ (sum of $k$) $< 2^{63}$.
  * Status: Tested on kattis:lexicography; stress-tested
  */
 #pragma once

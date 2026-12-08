@@ -24,7 +24,7 @@ ll linearRec(Poly S, Poly tr, ll k) { // k-th term, 0-indexed
 		return res;
 	};
 
-	Poly pol(n + 1), e(pol);
+	Poly pol(n + 2), e(pol);
 	pol[0] = e[1] = 1;
 
 	for (++k; k; k /= 2) {

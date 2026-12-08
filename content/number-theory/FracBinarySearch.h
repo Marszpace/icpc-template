@@ -4,7 +4,7 @@
  * License: CC0
  * Description: Smallest $p/q \in [0, 1]$ with $p, q \le N$ and $f(p/q)$ true, for monotone $f$ (Stern-Brocot walk
  * with galloping). Throw from $f$ on an exact hit, then $N$ can go.
- * Usage: fracBS([](Frac f) { return f.p>=3*f.q; }, 10); // {1,3}
+ * Usage: fracBS([](Frac f) { return 3*f.p>=f.q; }, 10); // {1,3}
  * Time: O(\log(N))
  * Status: stress-tested for n <= 300
  */

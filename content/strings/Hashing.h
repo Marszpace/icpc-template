@@ -13,7 +13,7 @@
 // ABBA... and BAAB... of length 2^10 hash the same mod 2^64).
 // "typedef ull H;" instead if you think test data is random,
 // or work mod 10^9+7 if the Birthday paradox is not a problem.
-typedef uint64_t ull;
+typedef unsigned long long ull;
 struct H {
 	ull x; H(ull x=0) : x(x) {}
 	H operator+(H o) { return x + o.x + (x + o.x < x); }
@@ -24,7 +24,7 @@ struct H {
 	bool operator==(H o) const { return get() == o.get(); }
 	bool operator<(H o) const { return get() < o.get(); }
 };
-static const H C = (ll)1e11+3; // (order ~ 3e9; random also ok)
+static const H C = rnd(1e10, 1e18); // random; order <= 1.7e10
 
 struct HashInterval {
 	vector<H> ha, pw;

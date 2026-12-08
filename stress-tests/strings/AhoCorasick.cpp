@@ -8,7 +8,7 @@ void gen(string& s, int at, int alpha, F f) {
 	if (at == sz(s)) f();
 	else {
 		rep(i,0,alpha) {
-			s[at] = (char)('A' + i);
+			s[at] = (char)('a' + i);
 			gen(s, at+1, alpha, f);
 		}
 	}
@@ -18,7 +18,7 @@ void test(const string& s) {
 	vector<string> pats;
 	string cur;
 	rep(i,0,sz(s)) {
-		if (s[i] == 'A') {
+		if (s[i] == 'a') {
 			pats.push_back(cur);
 			cur = "";
 		}

@@ -1,6 +1,9 @@
 #include "../utilities/template.h"
 
+// the header uses the contest file's rnd, which template.h renames
+#define rnd macros_rnd
 #include "../../content/strings/Hashing.h"
+#undef rnd
 
 #include <sys/time.h>
 signed main() {

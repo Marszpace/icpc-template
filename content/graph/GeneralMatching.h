@@ -13,7 +13,7 @@
 
 vector<pii> generalMatching(int N, vector<pii>& ed) {
 	vector<vector<ll>> mat(N, vector<ll>(N)), A;
-	for (pii pa : ed) {
+	for (pii pa : ed) if (pa.first != pa.second) {
 		ll a = pa.first, b = pa.second, r = rnd(0, mod - 1);
 		mat[a][b] = r, mat[b][a] = (mod - r) % mod;
 	}

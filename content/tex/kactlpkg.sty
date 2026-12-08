@@ -158,10 +158,13 @@
 \newboolean{appendixmode}
 \setboolean{appendixmode}{false}
 \let\Oldaddtoc\addcontentsline
+% Chapter entries are written from inside the chapter heading (\@makechapterhead), so they get the page the heading
+% is printed on; \chapter's own entry is written before the heading and is wrong when the heading starts a new page.
+\newboolean{ktchtoc}
 \renewcommand{\addcontentsline}[3]{
 	\ifthenelse{
 		\boolean{appendixmode}\and\equal{#1}{toc}
-	}{}{\Oldaddtoc{#1}{#2}{#3}}
+	}{}{\ifthenelse{\equal{#1}{toc}\and\equal{#2}{chapter}\and\not\boolean{ktchtoc}}{}{\Oldaddtoc{#1}{#2}{#3}}}
 }
 
 % Redefine appendix
@@ -181,7 +184,8 @@
 		\interlinepenalty\@M
 	{\underline{\LARGE \bfseries #1} }
 	\ifnum \c@secnumdepth >\m@ne
-		{\LARGE\bfseries (\thechapter) \par\nobreak }
+		{\LARGE\bfseries (\thechapter)\phantomsection\setboolean{ktchtoc}{true}%
+			\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}\setboolean{ktchtoc}{false}\par\nobreak }
 	\fi
 	\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{C}{\unexpanded{#1}}}%
 	\startcontents[chapters]

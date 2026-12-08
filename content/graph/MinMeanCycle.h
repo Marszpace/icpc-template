@@ -5,7 +5,7 @@
  * Source: Karp, A characterization of the minimum cycle mean in a digraph
  * Description: Minimum mean weight of a directed cycle as $p/q$ (not reduced); $1/0$ if acyclic. Edges $\{u, v, w\}$.
  * $d_k(v)$ = lightest walk with $k$ edges to $v$; answer $\min_v \max_k \frac{d_n(v) - d_k(v)}{n - k}$.
- * Time: O(VE)
+ * Time: O(VE), memory O(V^2)
  * Status: stress-tested
  */
 #pragma once

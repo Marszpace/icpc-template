@@ -9,7 +9,7 @@
  */
 #pragma once
 
-#include "ModPow.h"
+#include "ModMulLL.h"
 
 ll sqrt(ll a, ll p) { // x^2 = a (p); asserts if none
 	a %= p; if (a < 0) a += p;

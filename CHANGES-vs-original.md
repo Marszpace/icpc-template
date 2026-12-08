@@ -252,3 +252,15 @@ blocks*. The page header also names text sections in italics (`\hsection{label}{
 - The cover page (`content/kactl.tex`) now names the NTU team.
 - On GCC 16 or newer, add `#include <cassert>` to the contest template if you use `assert`.
 - **Print colours (2026-12-08):** a test print showed the VS Code Light+ token colours were too pale on paper (the function colour #795E26 was only about 6:1 contrast on white). Every highlighting colour keeps its hue, darkened to about 12:1: keyword 0000BD, control 5D0075, type 123B47, function 433415, number 043E29, string 6F0E0E, comment 004000.
+- **Final check fixes (2026-12-08)** (review and patch in `doc/final-check-2026-12-08/`; every fix was reproduced first, all suites pass in both modes, still 26 pages with 17pt free):
+  - Bugs: TOC chapter page numbers (entry now written from inside the heading); `HalfPlane` lost a line at large coordinates (lines now passed to `lineInter` in one order);
+    `CircleUnion` gave wrong totals for near-coincident circles (exact containment with index tie-break, no eps); `ModSqrt` includes `ModMulLL.h` (the printed
+    `ModPow.h` has a 2-argument `modpow`); `Hashing` uses `unsigned long long` (clashed with `ModMulLL` and others) and a random base `rnd(1e10, 1e18)`;
+    `SubsetConvolution` 552 MB at n = 20 down to 208 MB (32-bit storage, product in place); `fdiv`/`cdiv` renamed `floordiv`/`ceildiv` (ambiguous with glibc's `fdiv`);
+    NTT bound `< 2^k`; Stirling list and Bernoulli sum (`i^m`) typos; slope trick now updates `m`; Garner pseudo-code reduces mod `m[i]`; `FracBinarySearch` and
+    `PersistentSegmentTree` Usage lines; `GeneralMatching` skips self-loops; `GlobalMinCut` and `SegmentTree` sentinels via `numeric_limits`; `LazySegTree` n = 0;
+    `LinearRecurrence` empty `tr`; `AhoCorasick` default alphabet `'a'`.
+  - About 40 descriptions clarified (sizes of `x` in SolveLinear*, euclid sign, ModLog range, memory figures, beats complexity, ...), two include lines fixed
+    (`CirclePolygonIntersection`, `InsidePolygon`), a duplicate law-of-tangents line removed, headings in sentence case, Möbius spelled one way.
+  - Stress tests updated: `FloorDiv`, `AhoCorasick` (lowercase), `Hashing` (`rnd`), `ModSqrt` (uses the printed include).
+  - Coverage of ~300 past Vietnamese problems (2018-2026) was checked; the team chose to add nothing (parity on the rollback DSU, the one wanted item, was already there).

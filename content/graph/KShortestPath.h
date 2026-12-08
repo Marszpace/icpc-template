@@ -4,7 +4,7 @@
  * License: CC0
  * Source: Eppstein, Finding the k shortest paths; persistent leftist heaps
  * Description: Lengths of the $k$ shortest $s$--$t$ walks (vertices may repeat), weights $\ge 0$, directed;
- * fewer if there are fewer walks. A walk = shortest-path tree to $t$ + sorted ``sidetrack'' edges.
+ * fewer if fewer exist; $s = t$: empty walk first. A walk = shortest-path tree to $t$ + sorted ``sidetrack'' edges.
  * Time: O((m + k) \log m)
  * Status: stress-tested
  */

@@ -22,8 +22,8 @@ signed main() {
 	vector<ll> sp = {0, 1, -1, 2, -2, 3, -3, 7, -7, LLONG_MAX, LLONG_MIN + 1, LLONG_MAX - 1, 1LL << 62, -(1LL << 62)};
 	auto check = [&](ll a, ll b) {
 		if (!b) return;
-		assert(fdiv(a, b) == flo(a, b));
-		assert(cdiv(a, b) == cei(a, b));
+		assert(floordiv(a, b) == flo(a, b));
+		assert(ceildiv(a, b) == cei(a, b));
 	};
 	for (ll a : sp) for (ll b : sp) check(a, b);
 	rep(a,-60,61) rep(b,-60,61) check(a, b);

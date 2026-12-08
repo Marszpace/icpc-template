@@ -16,8 +16,7 @@
 	\hsubsection{Slope trick}{Slope trick}
 		To keep a convex piecewise-linear $f(x)$ with integer slopes, store the points where the slope changes by 1: left ones in a max-heap $L$, right ones in a min-heap $R$, and the minimum value $m$.
 		Add $|x - a|$: push $a$ to both heaps, fix the order of the tops, and add the difference to $m$ if they cross.
-		Add $\max(0, x - a)$: push $a$ to $L$, move the top of $L$ to $R$.
-		Add $\max(0, a - x)$: push $a$ to $R$, move the top of $R$ to $L$.
+		Add $\max(0, x - a)$: $m \mathrel{+}= \max(0, \mathrm{top}(L) - a)$, push $a$ to $L$, move the top of $L$ to $R$ (mirror for $\max(0, a - x)$).
 		Prefix minimum: clear $R$. Shift by $c$: lazy offsets for $L$ and $R$.
 	\hsubsection{SOS DP}{Sum over subsets (SOS DP)}
 		Bits are numbered from 0 on the right. Let $S(x,i)$ be the set of submasks $y \subseteq x$ that equal $x$ on all bits $\ge i$ (only the lowest $i$ bits differ),
@@ -27,7 +26,7 @@
 		So $dp[x][i] = \sum_{y \in S(x,i)} a[y]$ has $dp[x][0] = a[x]$ and $dp[x][i+1] = dp[x][i] + [x_i = 1]\, dp[x \oplus 2^i][i]$.
 		Layer $i$ only reads entries with bit $i$ clear, which it does not change, so one array is enough: $O(n 2^n)$ time, $O(2^n)$ memory.
 		\\ \verb@rep(i,0,n) rep(x,0,1<<n)@ \\ \verb@  if (x >> i & 1) f[x] += f[x ^ 1 << i];@ \\
-		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (Mobius): same loops with \verb@-=@.
+		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (M\"obius): same loops with \verb@-=@.
 		Any other operation works too (max, min, \verb@|@), since the unions are disjoint.
 		Pairs with $y \mathbin{\&} z = 0$: $z$ is a submask of $\sim y$.
 \hsection{Debugging}{Debugging tricks}

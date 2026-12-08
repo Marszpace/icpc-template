@@ -5,7 +5,7 @@
  * Source: folklore
  * Description: Sums over positions $[0, n)$. \texttt{upd} adds $x$ at $p$ and returns the new root;
  * \texttt{query(v, l, r)} sums $[l, r)$.
- * Usage: PST t(n); r[i+1] = t.upd(r[i], p, 1); t.kth(r[l], r[r], k);
+ * Usage: PST t(n); rt[i+1] = t.upd(rt[i], p, 1); t.kth(rt[l], rt[r], k);
  * Time: O(\log N) per operation, O(\log N) memory per update
  * Status: stress-tested
  */

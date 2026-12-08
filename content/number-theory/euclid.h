@@ -2,7 +2,7 @@
  * Author: Unknown
  * Date: 2002-09-15
  * Source: predates tinyKACTL
- * Description: Returns $\gcd(a, b)$; if coprime, $x = a^{-1} \bmod b$.
+ * Description: Returns $\gcd(a, b)$; if coprime, $x \equiv a^{-1} \pmod b$.
  */
 #pragma once
 

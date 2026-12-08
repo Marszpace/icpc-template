@@ -6,7 +6,7 @@
  * Description: Prefix sums $\Phi$ (128-bit) and $M$ of $\phi$ and $\mu$ at any $v = \lfloor n/i \rfloor$ or $v \le n^{2/3}$.
  * Any $f$ with $f * g = h$ and known prefix sums $G$, $H$: $S_f(v) = (H(v) - \sum_{d \ge 2} g(d) S_f(\lfloor v/d \rfloor))/g(1)$.
  * Usage: Du D(n); D.phi(n); D.mu(n); // also D.phi(n / 3)
- * Time: O(n^{2/3}), about 0.3 s for $n = 10^{10}$
+ * Time: O(n^{2/3}), 0.3 s, 110 MB at $n = 10^{10}$
  * Status: stress-tested
  */
 #pragma once

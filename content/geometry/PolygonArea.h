@@ -3,7 +3,7 @@
  * Date: 2009-03-21
  * License: CC0
  * Source: tinyKACTL
- * Description: Twice the signed area.
+ * Description: Twice the signed area (ccw $> 0$).
  * Status: Stress-tested and tested on kattis:polygonarea
  */
 #pragma once

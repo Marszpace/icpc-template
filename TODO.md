@@ -1,5 +1,7 @@
 # TODO (from the team review, `entries - nx_entries.csv`, and the coverage audit)
 
+**State (2026-12-08): ready to print.** The final check (`doc/final-check-2026-12-08/`) is applied, the print colours are darkened, and the book is 26 pages with 17pt free. Its open notes (recursion depth, name clashes, smaller nits) are in `report.html` there.
+
 State (2026-11-11): the book is **25 PDF pages (cover + 24)**; the Danang limit is 26, so there is **one page of room** (about 2.2 columns free on the last body page,
 the techniques page is full). Done since 2026-11-09: items 16-19, the new layout, the shorter descriptions (level H, the team's working copy) and the
 wild techniques list. `doc/overnight-2026-11-09/` and `doc/overnight-2026-11-10/` are kept for reference (reports, patches, previews, scripts).

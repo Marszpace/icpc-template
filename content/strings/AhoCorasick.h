@@ -5,14 +5,13 @@
  * Source: marian's (TC) code
  * Description: Patterns non-empty (duplicates allowed); alphabet: \texttt{alpha}, \texttt{first}.
  * \texttt{findAll(pat, word)}: all patterns starting at each position, shortest first.
- * Time: construction takes $O(26N)$, where $N =$ sum of length of patterns.
- * find(x) is $O(N)$, where N = length of x. findAll is $O(NM)$.
+ * Time: build O(\alpha N); find(x) O(|x|); findAll O(|x| M)
  * Status: stress-tested
  */
 #pragma once
 
 struct AhoCorasick {
-	enum {alpha = 26, first = 'A'}; // change this!
+	enum {alpha = 26, first = 'a'}; // change this!
 	struct Node {
 		// (nmatches is optional)
 		int back, next[alpha], start = -1, end = -1, nmatches = 0;

@@ -9,8 +9,8 @@
  */
 #pragma once
 
-ll fdiv(ll a, ll b) { return a / b - ((a ^ b) < 0 && a % b); }
-ll cdiv(ll a, ll b) { return a / b + ((a ^ b) > 0 && a % b); }
+ll floordiv(ll a, ll b) { return a / b - ((a ^ b) < 0 && a % b); }
+ll ceildiv(ll a, ll b) { return a / b + ((a ^ b) > 0 && a % b); }
 ll isqrt(ll n) {
 	ll r = (ll)sqrtl((long double)n);
 	while (r * r > n) r--;

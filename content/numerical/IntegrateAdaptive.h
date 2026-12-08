@@ -3,7 +3,7 @@
  * Date: 2015-02-11
  * License: CC0
  * Source: Wikipedia
- * Description: Adaptive Simpson. Use it instead of \texttt{Integrate} when $f$ has kinks or steep parts.
+ * Description: Adaptive Simpson, absolute \texttt{eps}; handles kinks.
  * Usage:
 	double sphereVolume = quad(-1, 1, [](double x) {
 	return quad(-1, 1, [\&](double y) {

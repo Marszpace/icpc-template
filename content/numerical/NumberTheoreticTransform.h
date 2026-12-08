@@ -3,7 +3,7 @@
  * Date: 2019-04-16
  * License: CC0
  * Source: based on KACTL's FFT
- * Description: Convolution mod \texttt{mod}, a prime $c \cdot 2^k + 1$ such as 998244353, result size $\le 2^k$ (any modulus: FFTMod). Inputs in $[0, mod)$.
+ * Description: Convolution mod \texttt{mod}, a prime $c \cdot 2^k + 1$ such as 998244353, result size $< 2^k$ (any modulus: FFTMod). Inputs in $[0, mod)$.
  * By hand: NTT, multiply, divide by $n$, reverse(start+1, end), NTT back.
  * Time: O(N \log N)
  * Status: stress-tested

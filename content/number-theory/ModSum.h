@@ -4,7 +4,7 @@
  * License: CC0
  * Source: own work
  * Description: \texttt{modsum(to, c, k, m)}: sum over $i < to$; \texttt{divsum}: the same with $\lfloor (ki + c)/m \rfloor$.
- * Time: $\log(m)$, with a large constant.
+ * Time: O(\log m), with a large constant.
  * Status: Tested for all |k|,|c|,to,m <= 50, and on kattis:aladin
  */
 #pragma once

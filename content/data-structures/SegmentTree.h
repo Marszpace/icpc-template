@@ -3,7 +3,7 @@
  * Date: 2017-10-31
  * License: CC0
  * Source: folklore
- * Description: 0-indexed point update. Max by default: change \texttt{T}, \texttt{f}, \texttt{unit}.
+ * Description: \texttt{update} sets; \texttt{query} $[b, e)$. Max by default: change \texttt{T}, \texttt{f}, \texttt{unit}.
  * Time: O(\log N)
  * Status: stress-tested
  */
@@ -11,7 +11,7 @@
 
 struct Tree {
 	typedef int T;
-	static constexpr T unit = INT_MIN;
+	static constexpr T unit = numeric_limits<T>::min();
 	T f(T a, T b) { return max(a, b); } // (any associative fn)
 	vector<T> s; int n;
 	Tree(int n = 0, T def = unit) : s(2*n, def), n(n) {}

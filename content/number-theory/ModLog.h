@@ -3,7 +3,7 @@
  * Date: 2020-06-03
  * License: CC0
  * Source: own work
- * Description: $a^x \equiv b \pmod m$ for any $m$. \texttt{modLog(a, 1, m)} is the order of $a$.
+ * Description: Least $x > 0$, $a^x \equiv b \pmod m$, $m < 3e9$. \texttt{modLog(a, 1, m)} is the order of $a$.
  * Time: $O(\sqrt m)$
  * Status: tested for all 0 <= a,x < 500 and 0 < m < 500.
  * Details: This algorithm uses the baby-step giant-step method to

@@ -3,7 +3,7 @@
  * Date: 2019-05-22
  * License: CC0
  * Description: $0 \le x < \mathrm{lcm}$ if $|a| < m$, $|b| < n$; asserts if none. Needs $mn < 2^{62}$.
- * Time: $\log(n)$
+ * Time: O(\log n)
  * Status: Works
  */
 #pragma once

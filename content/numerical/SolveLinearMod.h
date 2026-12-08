@@ -11,7 +11,7 @@
 #include "../number-theory/ModPow.h"
 
 typedef vector<ll> vl;
-int solveLinearMod(vector<vl>& A, vl& b, vl& x) {
+int solveLinearMod(vector<vl>& A, vl& b, vl& x) { // sz(x) = m
 	int n = sz(A), m = sz(x), rank = 0;
 	vi col(m); iota(all(col), 0);
 	rep(i,0,n) {

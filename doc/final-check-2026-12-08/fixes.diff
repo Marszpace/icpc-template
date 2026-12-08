@@ -1,0 +1,805 @@
+diff --git a/content/combinatorial/chapter.tex b/content/combinatorial/chapter.tex
+index f48af07..1855ebc 100644
+--- a/content/combinatorial/chapter.tex
++++ b/content/combinatorial/chapter.tex
+@@ -1,7 +1,7 @@
+ \chapter{Combinatorial}
+ 
+ \section{Binomials}
+-	\hsubsection{Lucas}{Lucas' Theorem}
++	\hsubsection{Lucas}{Lucas' theorem}
+ 		Let $n,m$ be non-negative integers and $p$ a prime. Write $n=n_kp^k+...+n_1p+n_0$ and $m=m_kp^k+...+m_1p+m_0$. Then $\binom{n}{m} \equiv \prod_{i=0}^k\binom{n_i}{m_i} \pmod{p}$.
+ 
+ 		Corollaries: $p \nmid \binom{n}{m} \iff m_i \le n_i\ \forall i$. In particular, $\binom{n}{m}$ is odd $\iff$ \texttt{(m \& n) == m}.
+@@ -28,7 +28,7 @@
+ 			&c(n,k) = c(n-1,k-1) + (n-1) c(n-1,k),\ c(0,0) = 1 \\
+ 			&\textstyle \sum_{k=0}^n c(n,k)x^k = x(x+1) \dots (x+n-1)
+ 		\end{align*}
+-		$c(8,k) = 8, 0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1$ \\
++		$c(8,k) = 0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1$ \\
+ 		$c(n,2) = 0, 0, 1, 3, 11, 50, 274, 1764, 13068, 109584, \dots$
+ 
+ 	\hsubsection{Eulerian}{Eulerian numbers}
+@@ -68,8 +68,8 @@
+ 		${C_n = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796, 58786, \dots}$
+ 		\begin{itemize}[noitemsep]
+ 			\item sub-diagonal monotone paths in an $n\times n$ grid.
+-			\item strings with $n$ pairs of parenthesis, correctly nested.
+-			\item binary trees with with $n+1$ leaves (0 or 2 children).
++			\item strings with $n$ pairs of parentheses, correctly nested.
++			\item binary trees with $n+1$ leaves (0 or 2 children).
+ 			\item ordered trees with $n+1$ vertices.
+ 			\item ways a convex polygon with $n+2$ sides can be cut into triangles by connecting vertices with straight lines.
+ 			\item permutations of $[n]$ with no 3-term increasing subseq.
+@@ -121,8 +121,8 @@
+ 		Unlabeled, $F$ the OGF with $f_k$ objects of size $k$: sequence $\frac1{1-F}$; multiset $\prod_k (1-x^k)^{-f_k} = \exp \sum_{j \ge 1} F(x^j)/j$ (Euler transform);
+ 		set $\prod_k (1+x^k)^{f_k} = \exp \sum_{j \ge 1} (-1)^{j+1} F(x^j)/j$; rooted trees $T = x \exp \sum_{j \ge 1} T(x^j)/j$ ($1, 1, 2, 4, 9, 20, 48, \dots$).
+ 
+-	\hsubsection{Lagrange}{Computing}
+-		$P/Q$ with $Q(0) = 1$: $a_n = \sum_i c_i a_{n-i}$ for $Q = 1 - \sum_i c_i x^i$ (see \texttt{BostanMori}, \texttt{BerlekampMassey}); partial fractions give closed forms.
++	\hsubsection{GF computing}{Computing}
++		$P/Q$ with $Q(0) = 1$: $a_n = \sum_i c_i a_{n-i}$ ($n > \deg P$) for $Q = 1 - \sum_i c_i x^i$ (see \texttt{BostanMori}, \texttt{BerlekampMassey}); partial fractions give closed forms.
+ 
+ 		Lagrange inversion: if $f = x \varphi(f)$ with $\varphi(0) \ne 0$, then $[x^n] f^k = \frac kn [x^{n-k}] \varphi^n$ and $[x^n] H(f) = \frac1n [x^{n-1}] H'\varphi^n$.
+ 
+@@ -136,7 +136,7 @@
+ 
+ 		Sums of powers:
+ 		\small
+-		\[ \sum_{i=1}^n n^m = \frac{1}{m+1} \sum_{k=0}^m \binom{m+1}{k} B_k \cdot (n+1)^{m+1-k} \]
++		\[ \sum_{i=1}^n i^m = \frac{1}{m+1} \sum_{k=0}^m \binom{m+1}{k} B_k \cdot (n+1)^{m+1-k} \]
+ 		\normalsize
+ 
+ 		Euler-Maclaurin formula for infinite sums:
+diff --git a/content/combinatorial/multinomial.h b/content/combinatorial/multinomial.h
+index 95dbdea..65270da 100644
+--- a/content/combinatorial/multinomial.h
++++ b/content/combinatorial/multinomial.h
+@@ -2,7 +2,7 @@
+  * Author: Mattias de Zalenski, Fredrik Niemelä, Per Austrin, Simon Lindholm
+  * Date: 2002-09-26
+  * Source: Max Bennedich
+- * Description: Exact while it fits in \texttt{ll}.
++ * Description: Exact while result $\times$ (sum of $k$) $< 2^{63}$.
+  * Status: Tested on kattis:lexicography; stress-tested
+  */
+ #pragma once
+diff --git a/content/data-structures/LazySegTree.h b/content/data-structures/LazySegTree.h
+index b866e8a..efcf000 100644
+--- a/content/data-structures/LazySegTree.h
++++ b/content/data-structures/LazySegTree.h
+@@ -7,14 +7,14 @@
+  * \texttt{comp(x, y)} = $y$ first, then $x$. Ranges $[l, r)$. \texttt{maxRight(l, f)}: largest $r$ with \texttt{f(query(l, r))}, for monotone $f$ with \texttt{f(e())} true.
+  * Usage: vector<S> v(n); LazySeg t(v); t.upd(l, r, {5, 0}); t.query(l, r).sum;
+  * t.maxRight(l, [\&](S s) { return s.mx < x; }); // first index >= l with value >= x
+- * Time: O(\log N)
++ * Time: O(\log N); beats O(\log^2 N) amort.
+  * Status: stress-tested
+  */
+ #pragma once
+ 
+ struct LazySeg {
+ 	int n; vector<S> t; vector<L> z;
+-	LazySeg(vector<S> v) : n(sz(v)), t(4*n), z(4*n, id()) { build(v, 1, 0, n); }
++	LazySeg(vector<S> v) : n(sz(v)), t(4*n), z(4*n, id()) { if (n) build(v, 1, 0, n); }
+ 	void build(vector<S>& v, int o, int lo, int hi) {
+ 		if (hi - lo == 1) { t[o] = v[lo]; return; }
+ 		int m = (lo + hi) / 2;
+diff --git a/content/data-structures/PersistentSegmentTree.h b/content/data-structures/PersistentSegmentTree.h
+index 2cb9546..bc53d71 100644
+--- a/content/data-structures/PersistentSegmentTree.h
++++ b/content/data-structures/PersistentSegmentTree.h
+@@ -5,7 +5,7 @@
+  * Source: folklore
+  * Description: Sums over positions $[0, n)$. \texttt{upd} adds $x$ at $p$ and returns the new root;
+  * \texttt{query(v, l, r)} sums $[l, r)$.
+- * Usage: PST t(n); r[i+1] = t.upd(r[i], p, 1); t.kth(r[l], r[r], k);
++ * Usage: PST t(n); rt[i+1] = t.upd(rt[i], p, 1); t.kth(rt[l], rt[r], k);
+  * Time: O(\log N) per operation, O(\log N) memory per update
+  * Status: stress-tested
+  */
+diff --git a/content/data-structures/SegmentTree.h b/content/data-structures/SegmentTree.h
+index 71ec682..ce78a83 100644
+--- a/content/data-structures/SegmentTree.h
++++ b/content/data-structures/SegmentTree.h
+@@ -3,7 +3,7 @@
+  * Date: 2017-10-31
+  * License: CC0
+  * Source: folklore
+- * Description: 0-indexed point update. Max by default: change \texttt{T}, \texttt{f}, \texttt{unit}.
++ * Description: \texttt{update} sets; \texttt{query} $[b, e)$. Max by default: change \texttt{T}, \texttt{f}, \texttt{unit}.
+  * Time: O(\log N)
+  * Status: stress-tested
+  */
+@@ -11,7 +11,7 @@
+ 
+ struct Tree {
+ 	typedef int T;
+-	static constexpr T unit = INT_MIN;
++	static constexpr T unit = numeric_limits<T>::min();
+ 	T f(T a, T b) { return max(a, b); } // (any associative fn)
+ 	vector<T> s; int n;
+ 	Tree(int n = 0, T def = unit) : s(2*n, def), n(n) {}
+diff --git a/content/geometry/3dHull.h b/content/geometry/3dHull.h
+index f725fc6..fa15596 100644
+--- a/content/geometry/3dHull.h
++++ b/content/geometry/3dHull.h
+@@ -4,7 +4,7 @@
+  * Source: derived from https://gist.github.com/msg555/4963794 by Mark Gordon
+  * Description: All faces of the 3D convex hull. \textbf{No four points coplanar} (else perturb them).
+  * \texttt{q} is an outward normal; $a, b, c$ are ccw seen from outside.
+- * Time: O(n^2)
++ * Time: O(n^2), memory O(n^2)
+  * Status: stress-tested, tested on SPOJ CH3D
+  */
+ #pragma once
+diff --git a/content/geometry/CirclePolygonIntersection.h b/content/geometry/CirclePolygonIntersection.h
+index ac0294c..d611648 100644
+--- a/content/geometry/CirclePolygonIntersection.h
++++ b/content/geometry/CirclePolygonIntersection.h
+@@ -9,7 +9,7 @@
+  */
+ #pragma once
+ 
+-#include "../../content/geometry/Point.h"
++#include "Point.h"
+ 
+ typedef Point<double> P;
+ #define arg(p, q) atan2(p.cross(q), p.dot(q))
+diff --git a/content/geometry/CircleUnion.h b/content/geometry/CircleUnion.h
+index cd1092f..15a3216 100644
+--- a/content/geometry/CircleUnion.h
++++ b/content/geometry/CircleUnion.h
+@@ -14,16 +14,16 @@
+ 
+ typedef Point<double> P;
+ double circleUnion(vector<P>& c, vector<double>& r) {
+-	int n = sz(c); double res = 0, e = 1e-9, pi = M_PI;
++	int n = sz(c); double res = 0, pi = M_PI;
+ 	rep(i,0,n) {
+ 		P o = c[i]; double R = r[i]; bool in = 0;
+ 		vector<pair<double, double>> s; // covered arcs
+ 		rep(j,0,n) if (j != i) {
+ 			double d = (c[j] - o).dist(), q = r[j];
+-			if (d + R < q + e && (j < i || R + e < d + q)) {
++			if (d + R <= q && (R < q || j < i)) {
+ 				in = 1; break; // inside j; equal circles: keep first
+ 			}
+-			if (d >= R + q || d + q < R + e) continue;
++			if (d >= R + q || d + q <= R) continue;
+ 			double a = (c[j] - o).angle(), w = acos(max(-1.0,
+ 				min(1.0, (R * R + d * d - q * q) / (2 * R * d))));
+ 			double lo = a - w, hi = a + w;
+diff --git a/content/geometry/HalfPlane.h b/content/geometry/HalfPlane.h
+index 767959b..1e258e5 100644
+--- a/content/geometry/HalfPlane.h
++++ b/content/geometry/HalfPlane.h
+@@ -5,7 +5,7 @@
+  * Source: https://cp-algorithms.com/geometry/halfplane-intersection.html
+  * Description: Half-plane $(s, e)$ = left of $s \to e$. Returns the intersection in ccw order, empty if empty (or degenerate).
+  * Use doubles; add a big bounding box if it may be unbounded.
+- * Usage: vector<pair<P,P>> h = {{s1, e1}, {s2, e2}, ...};
++ * Usage: vector<P> poly = halfPlanes({{s1, e1}, {s2, e2}, ...});
+  * Time: O(n \log n)
+  * Status: stress-tested
+  */
+@@ -24,7 +24,7 @@ template<class P> vector<P> halfPlanes(vector<pair<P, P>> h) {
+ 	vector<H> q(sz(h));
+ 	int a = 0, b = 0;
+ 	for (H& l : h) {
+-		for (; b - a > 1 && out(l, inter(q[b-1], q[b-2])); b--);
++		for (; b - a > 1 && out(l, inter(q[b-2], q[b-1])); b--);
+ 		for (; b - a > 1 && out(l, inter(q[a], q[a+1])); a++);
+ 		if (b > a && fabs(dir(l).cross(dir(q[b-1]))) < eps) {
+ 			if (dir(l).dot(dir(q[b-1])) < 0) return {};
+@@ -33,7 +33,7 @@ template<class P> vector<P> halfPlanes(vector<pair<P, P>> h) {
+ 		}
+ 		q[b++] = l;
+ 	}
+-	for (; b - a > 2 && out(q[a], inter(q[b-1], q[b-2])); b--);
++	for (; b - a > 2 && out(q[a], inter(q[b-2], q[b-1])); b--);
+ 	for (; b - a > 2 && out(q[b-1], inter(q[a], q[a+1])); a++);
+ 	if (b - a < 3) return {};
+ 	rep(i,a,b) // bounded: turns left by < pi at each corner
+diff --git a/content/geometry/InsidePolygon.h b/content/geometry/InsidePolygon.h
+index f3220f7..2f01ae8 100644
+--- a/content/geometry/InsidePolygon.h
++++ b/content/geometry/InsidePolygon.h
+@@ -14,7 +14,6 @@
+ 
+ #include "Point.h"
+ #include "OnSegment.h"
+-#include "SegmentDistance.h"
+ 
+ template<class P>
+ bool inPolygon(vector<P> &p, P a, bool strict = true) {
+diff --git a/content/geometry/ManhattanMST.h b/content/geometry/ManhattanMST.h
+index 49ea699..1d81f13 100644
+--- a/content/geometry/ManhattanMST.h
++++ b/content/geometry/ManhattanMST.h
+@@ -10,7 +10,7 @@
+ #pragma once
+ #include "Point.h"
+ 
+-typedef Point<int> P;
++typedef Point<int> P; // coords span > 1e9: use ll
+ vector<array<int, 3>> manhattanMST(vector<P> ps) {
+ 	vi id(sz(ps));
+ 	iota(all(id), 0);
+diff --git a/content/geometry/PolygonArea.h b/content/geometry/PolygonArea.h
+index 9bade6f..87ed4bf 100644
+--- a/content/geometry/PolygonArea.h
++++ b/content/geometry/PolygonArea.h
+@@ -3,7 +3,7 @@
+  * Date: 2009-03-21
+  * License: CC0
+  * Source: tinyKACTL
+- * Description: Twice the signed area.
++ * Description: Twice the signed area (ccw $> 0$).
+  * Status: Stress-tested and tested on kattis:polygonarea
+  */
+ #pragma once
+diff --git a/content/geometry/chapter.tex b/content/geometry/chapter.tex
+index e32c1f7..2dc251e 100644
+--- a/content/geometry/chapter.tex
++++ b/content/geometry/chapter.tex
+@@ -35,7 +35,7 @@
+ 	\kactlimport{HalfPlane.h}
+ 	\kactlimport{PolygonUnion.h}
+ 
+-\section{Misc. Point Set Problems}
++\section{Misc. point set problems}
+ 	\kactlimport{ClosestPair.h}
+ 	\kactlimport{RectangleUnion.h}
+ 	\kactlimport{ManhattanMST.h}
+diff --git a/content/graph/GeneralMatching.h b/content/graph/GeneralMatching.h
+index 5d297c7..d0a0b11 100644
+--- a/content/graph/GeneralMatching.h
++++ b/content/graph/GeneralMatching.h
+@@ -13,7 +13,7 @@
+ 
+ vector<pii> generalMatching(int N, vector<pii>& ed) {
+ 	vector<vector<ll>> mat(N, vector<ll>(N)), A;
+-	for (pii pa : ed) {
++	for (pii pa : ed) if (pa.first != pa.second) {
+ 		ll a = pa.first, b = pa.second, r = rnd(0, mod - 1);
+ 		mat[a][b] = r, mat[b][a] = (mod - r) % mod;
+ 	}
+diff --git a/content/graph/GlobalMinCut.h b/content/graph/GlobalMinCut.h
+index e1df3e6..0798b83 100644
+--- a/content/graph/GlobalMinCut.h
++++ b/content/graph/GlobalMinCut.h
+@@ -10,7 +10,7 @@
+ #pragma once
+ 
+ pair<int, vi> globalMinCut(vector<vi> mat) { // (weight, side)
+-	pair<int, vi> best = {INT_MAX, {}};
++	pair<int, vi> best = {numeric_limits<int>::max(), {}};
+ 	int n = sz(mat);
+ 	vector<vi> co(n);
+ 	rep(i,0,n) co[i] = {i};
+@@ -18,7 +18,7 @@ pair<int, vi> globalMinCut(vector<vi> mat) { // (weight, side)
+ 		vi w = mat[0];
+ 		size_t s = 0, t = 0;
+ 		rep(it,0,n-ph) { // O(V^2) -> O(E log V) with prio. queue
+-			w[t] = INT_MIN;
++			w[t] = numeric_limits<int>::min();
+ 			s = t, t = max_element(all(w)) - w.begin();
+ 			rep(i,0,n) w[i] += mat[t][i];
+ 		}
+@@ -26,7 +26,7 @@ pair<int, vi> globalMinCut(vector<vi> mat) { // (weight, side)
+ 		co[s].insert(co[s].end(), all(co[t]));
+ 		rep(i,0,n) mat[s][i] += mat[t][i];
+ 		rep(i,0,n) mat[i][s] = mat[s][i];
+-		mat[0][t] = INT_MIN;
++		mat[0][t] = numeric_limits<int>::min();
+ 	}
+ 	return best;
+ }
+diff --git a/content/graph/KShortestPath.h b/content/graph/KShortestPath.h
+index fc415e4..78b755e 100644
+--- a/content/graph/KShortestPath.h
++++ b/content/graph/KShortestPath.h
+@@ -4,7 +4,7 @@
+  * License: CC0
+  * Source: Eppstein, Finding the k shortest paths; persistent leftist heaps
+  * Description: Lengths of the $k$ shortest $s$--$t$ walks (vertices may repeat), weights $\ge 0$, directed;
+- * fewer if there are fewer walks. A walk = shortest-path tree to $t$ + sorted ``sidetrack'' edges.
++ * fewer if fewer exist; $s = t$: empty walk first. A walk = shortest-path tree to $t$ + sorted ``sidetrack'' edges.
+  * Time: O((m + k) \log m)
+  * Status: stress-tested
+  */
+diff --git a/content/graph/MinMeanCycle.h b/content/graph/MinMeanCycle.h
+index ffdc649..4604268 100644
+--- a/content/graph/MinMeanCycle.h
++++ b/content/graph/MinMeanCycle.h
+@@ -5,7 +5,7 @@
+  * Source: Karp, A characterization of the minimum cycle mean in a digraph
+  * Description: Minimum mean weight of a directed cycle as $p/q$ (not reduced); $1/0$ if acyclic. Edges $\{u, v, w\}$.
+  * $d_k(v)$ = lightest walk with $k$ edges to $v$; answer $\min_v \max_k \frac{d_n(v) - d_k(v)}{n - k}$.
+- * Time: O(VE)
++ * Time: O(VE), memory O(V^2)
+  * Status: stress-tested
+  */
+ #pragma once
+diff --git a/content/math/chapter.tex b/content/math/chapter.tex
+index 8f5edc4..ffacdab 100644
+--- a/content/math/chapter.tex
++++ b/content/math/chapter.tex
+@@ -13,8 +13,6 @@
+ \sin v+\sin w&{}=2\sin\dfrac{v+w}{2}\cos\dfrac{v-w}{2}\\
+ \cos v+\cos w&{}=2\cos\dfrac{v+w}{2}\cos\dfrac{v-w}{2}
+ \end{align*}
+-\[ (V+W)\tan(v-w)/2{}=(V-W)\tan(v+w)/2 \]
+-where $V, W$ are lengths of sides opposite angles $v, w$.
+ \begin{align*}
+ 	a\cos x+b\sin x&=r\cos(x-\phi)\\
+ 	a\sin x+b\cos x&=r\sin(x+\phi)
+@@ -48,7 +46,7 @@ $ef = ac + bd$, and $A = \sqrt{(p-a)(p-b)(p-c)(p-d)}$.
+ Pick's theorem: a simple polygon with integer vertices has area $A = I + B/2 - 1$, where $I$, $B$ count the interior and boundary lattice points.
+ The segment from $(x_1,y_1)$ to $(x_2,y_2)$ contains $\gcd(|x_2 - x_1|, |y_2 - y_1|) + 1$ lattice points.
+ 
+-\hsection{Formulae}{Useful Formulae}
++\hsection{Formulae}{Useful formulae}
+ \begin{align*}
+ 	\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1-x^2}} &&& \dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1-x^2}} \\
+ 	\dfrac{d}{dx}\tan x = 1+\tan^2 x &&& \dfrac{d}{dx}\arctan x = \dfrac{1}{1+x^2} \\
+diff --git a/content/number-theory/CRT.h b/content/number-theory/CRT.h
+index 2fe5c0a..1bb08e2 100644
+--- a/content/number-theory/CRT.h
++++ b/content/number-theory/CRT.h
+@@ -3,7 +3,7 @@
+  * Date: 2019-05-22
+  * License: CC0
+  * Description: $0 \le x < \mathrm{lcm}$ if $|a| < m$, $|b| < n$; asserts if none. Needs $mn < 2^{62}$.
+- * Time: $\log(n)$
++ * Time: O(\log n)
+  * Status: Works
+  */
+ #pragma once
+diff --git a/content/number-theory/DuSieve.h b/content/number-theory/DuSieve.h
+index 0663518..6671826 100644
+--- a/content/number-theory/DuSieve.h
++++ b/content/number-theory/DuSieve.h
+@@ -6,7 +6,7 @@
+  * Description: Prefix sums $\Phi$ (128-bit) and $M$ of $\phi$ and $\mu$ at any $v = \lfloor n/i \rfloor$ or $v \le n^{2/3}$.
+  * Any $f$ with $f * g = h$ and known prefix sums $G$, $H$: $S_f(v) = (H(v) - \sum_{d \ge 2} g(d) S_f(\lfloor v/d \rfloor))/g(1)$.
+  * Usage: Du D(n); D.phi(n); D.mu(n); // also D.phi(n / 3)
+- * Time: O(n^{2/3}), about 0.3 s for $n = 10^{10}$
++ * Time: O(n^{2/3}), 0.3 s, 110 MB at $n = 10^{10}$
+  * Status: stress-tested
+  */
+ #pragma once
+diff --git a/content/number-theory/FastEratosthenes.h b/content/number-theory/FastEratosthenes.h
+index 4d2c80f..c9365c5 100644
+--- a/content/number-theory/FastEratosthenes.h
++++ b/content/number-theory/FastEratosthenes.h
+@@ -2,8 +2,8 @@
+  * Author: Jakob Kogler, chilli, pajenegod
+  * Date: 2020-04-12
+  * License: CC0
+- * Description: Primes below LIM; also fills \texttt{isPrime}.
+- * Time: LIM=1e9 $\approx$ 1.5s
++ * Description: Primes $<$ LIM; fills \texttt{isPrime}.
++ * Time: LIM=1e9 $\approx$ 1.5s, 330 MB
+  * Status: Stress-tested
+  * Details: Despite its n log log n complexity, segmented sieve is still faster
+  * than other options, including bitset sieves and linear sieves. This is
+diff --git a/content/number-theory/FloorDiv.h b/content/number-theory/FloorDiv.h
+index d429fdc..5695439 100644
+--- a/content/number-theory/FloorDiv.h
++++ b/content/number-theory/FloorDiv.h
+@@ -9,8 +9,8 @@
+  */
+ #pragma once
+ 
+-ll fdiv(ll a, ll b) { return a / b - ((a ^ b) < 0 && a % b); }
+-ll cdiv(ll a, ll b) { return a / b + ((a ^ b) > 0 && a % b); }
++ll floordiv(ll a, ll b) { return a / b - ((a ^ b) < 0 && a % b); }
++ll ceildiv(ll a, ll b) { return a / b + ((a ^ b) > 0 && a % b); }
+ ll isqrt(ll n) {
+ 	ll r = (ll)sqrtl((long double)n);
+ 	while (r * r > n) r--;
+diff --git a/content/number-theory/FracBinarySearch.h b/content/number-theory/FracBinarySearch.h
+index 2fbe541..a1151b6 100644
+--- a/content/number-theory/FracBinarySearch.h
++++ b/content/number-theory/FracBinarySearch.h
+@@ -4,7 +4,7 @@
+  * License: CC0
+  * Description: Smallest $p/q \in [0, 1]$ with $p, q \le N$ and $f(p/q)$ true, for monotone $f$ (Stern-Brocot walk
+  * with galloping). Throw from $f$ on an exact hit, then $N$ can go.
+- * Usage: fracBS([](Frac f) { return f.p>=3*f.q; }, 10); // {1,3}
++ * Usage: fracBS([](Frac f) { return 3*f.p>=f.q; }, 10); // {1,3}
+  * Time: O(\log(N))
+  * Status: stress-tested for n <= 300
+  */
+diff --git a/content/number-theory/ModLog.h b/content/number-theory/ModLog.h
+index 38d6cae..9e0349e 100644
+--- a/content/number-theory/ModLog.h
++++ b/content/number-theory/ModLog.h
+@@ -3,7 +3,7 @@
+  * Date: 2020-06-03
+  * License: CC0
+  * Source: own work
+- * Description: $a^x \equiv b \pmod m$ for any $m$. \texttt{modLog(a, 1, m)} is the order of $a$.
++ * Description: Least $x > 0$, $a^x \equiv b \pmod m$, $m < 3e9$. \texttt{modLog(a, 1, m)} is the order of $a$.
+  * Time: $O(\sqrt m)$
+  * Status: tested for all 0 <= a,x < 500 and 0 < m < 500.
+  * Details: This algorithm uses the baby-step giant-step method to
+diff --git a/content/number-theory/ModSqrt.h b/content/number-theory/ModSqrt.h
+index 198cd6b..87c5336 100644
+--- a/content/number-theory/ModSqrt.h
++++ b/content/number-theory/ModSqrt.h
+@@ -9,7 +9,7 @@
+  */
+ #pragma once
+ 
+-#include "ModPow.h"
++#include "ModMulLL.h"
+ 
+ ll sqrt(ll a, ll p) { // x^2 = a (p); asserts if none
+ 	a %= p; if (a < 0) a += p;
+diff --git a/content/number-theory/ModSum.h b/content/number-theory/ModSum.h
+index 440a81b..0d548ef 100644
+--- a/content/number-theory/ModSum.h
++++ b/content/number-theory/ModSum.h
+@@ -4,7 +4,7 @@
+  * License: CC0
+  * Source: own work
+  * Description: \texttt{modsum(to, c, k, m)}: sum over $i < to$; \texttt{divsum}: the same with $\lfloor (ki + c)/m \rfloor$.
+- * Time: $\log(m)$, with a large constant.
++ * Time: O(\log m), with a large constant.
+  * Status: Tested for all |k|,|c|,to,m <= 50, and on kattis:aladin
+  */
+ #pragma once
+diff --git a/content/number-theory/chapter.tex b/content/number-theory/chapter.tex
+index 557ec04..17c18c2 100644
+--- a/content/number-theory/chapter.tex
++++ b/content/number-theory/chapter.tex
+@@ -50,8 +50,8 @@
+ 		% Checked by doc/note-checks/check_numbertheory.py
+ 		CRT for pairwise coprime $m_0, \dots, m_{k-1}$ (for two moduli see \texttt{crt}): write $x = x_0 + x_1 m_0 + x_2 m_0 m_1 + \dots + x_{k-1} m_0 \cdots m_{k-2}$ with $0 \le x_i < m_i$. Then
+ 		$x_i = \bigl(a_i - x_0 - x_1 m_0 - \dots - x_{i-1} m_0 \cdots m_{i-2}\bigr)(m_0 \cdots m_{i-1})^{-1} \bmod m_i$, in $O(k^2)$ with the inverses $m_j^{-1} \bmod m_i$ precomputed:\\
+-		\verb@for i: t = a[i];@\\
+-		\verb@  for j < i: t = (t-x[j])@\\
++		\verb@for i: t = a[i] % m[i];@\\
++		\verb@  for j < i: t = (t-x[j]%m[i]+m[i])@\\
+ 		\verb@    * inv(m[j], m[i]) % m[i];@\\
+ 		\verb@  x[i] = t;@\\
+ 		Then $x \bmod M$ for any $M$ by Horner (e.g.\ a convolution result mod $M$ from three NTT primes):\\
+@@ -67,11 +67,11 @@
+ 	\kactlimport{ExLucas.h}
+ 	% \kactlimport{phiFunction.h}
+ 
+-\hsection{Mobius}{Mobius Function}
++\hsection{M\"obius}{M\"obius function}
+ \[
+ 	\mu(n) = \begin{cases} 0 & n \textrm{ is not square free}\\ 1 & n \textrm{ has even number of prime factors}\\ -1 & n \textrm{ has odd number of prime factors}\\\end{cases}
+ \]
+-  Mobius Inversion:
++  M\"obius inversion:
+   \[ g(n) = \sum_{d|n} f(d) \Leftrightarrow f(n) = \sum_{d|n} \mu(d)g(n/d) \]
+   Other useful formulas/forms:
+ 
+@@ -94,7 +94,7 @@
+ 	\kactlimport{ContinuedFractions.h}
+ 	\kactlimport{FracBinarySearch.h}
+ 
+-\hsection{Pythagorean}{Pythagorean Triples}
++\hsection{Pythagorean}{Pythagorean triples}
+  The Pythagorean triples are uniquely generated by
+  \[ a=k\cdot (m^{2}-n^{2}),\ \,b=k\cdot (2mn),\ \,c=k\cdot (m^{2}+n^{2}), \]
+  with $m > n > 0$, $k > 0$, $m \bot n$, and either $m$ or $n$ even.
+diff --git a/content/number-theory/euclid.h b/content/number-theory/euclid.h
+index 058ae7b..722c72f 100644
+--- a/content/number-theory/euclid.h
++++ b/content/number-theory/euclid.h
+@@ -2,7 +2,7 @@
+  * Author: Unknown
+  * Date: 2002-09-15
+  * Source: predates tinyKACTL
+- * Description: Returns $\gcd(a, b)$; if coprime, $x = a^{-1} \bmod b$.
++ * Description: Returns $\gcd(a, b)$; if coprime, $x \equiv a^{-1} \pmod b$.
+  */
+ #pragma once
+ 
+diff --git a/content/numerical/IntegrateAdaptive.h b/content/numerical/IntegrateAdaptive.h
+index 4bceed0..413496b 100644
+--- a/content/numerical/IntegrateAdaptive.h
++++ b/content/numerical/IntegrateAdaptive.h
+@@ -3,7 +3,7 @@
+  * Date: 2015-02-11
+  * License: CC0
+  * Source: Wikipedia
+- * Description: Adaptive Simpson. Use it instead of \texttt{Integrate} when $f$ has kinks or steep parts.
++ * Description: Adaptive Simpson, absolute \texttt{eps}; handles kinks.
+  * Usage:
+ 	double sphereVolume = quad(-1, 1, [](double x) {
+ 	return quad(-1, 1, [\&](double y) {
+diff --git a/content/numerical/LagrangeInterpolation.h b/content/numerical/LagrangeInterpolation.h
+index c393b3c..13e5fc6 100644
+--- a/content/numerical/LagrangeInterpolation.h
++++ b/content/numerical/LagrangeInterpolation.h
+@@ -3,7 +3,7 @@
+  * Date: 2026-10-29
+  * License: CC0
+  * Source: folklore
+- * Description: $f(x) \bmod p$ from $y_i = f(i)$, $i < n$, $\deg f < n$, $p$ prime $> n$.
++ * Description: $f(x) \bmod p$ from $y_i = f(i)$, $i < n$, $\deg f < n$, $p$ = \texttt{mod} $> n \ge 1$.
+  * Sums of powers: $\sum_{i \le x} i^k$ has degree $k+1$, so give it $k+2$ prefix sums.
+  * Time: O(n)
+  * Status: stress-tested
+diff --git a/content/numerical/LinearRecurrence.h b/content/numerical/LinearRecurrence.h
+index 9a5c7ae..4d957bf 100644
+--- a/content/numerical/LinearRecurrence.h
++++ b/content/numerical/LinearRecurrence.h
+@@ -24,7 +24,7 @@ ll linearRec(Poly S, Poly tr, ll k) { // k-th term, 0-indexed
+ 		return res;
+ 	};
+ 
+-	Poly pol(n + 1), e(pol);
++	Poly pol(n + 2), e(pol);
+ 	pol[0] = e[1] = 1;
+ 
+ 	for (++k; k; k /= 2) {
+diff --git a/content/numerical/NumberTheoreticTransform.h b/content/numerical/NumberTheoreticTransform.h
+index 9fc0dac..a5f931e 100644
+--- a/content/numerical/NumberTheoreticTransform.h
++++ b/content/numerical/NumberTheoreticTransform.h
+@@ -3,7 +3,7 @@
+  * Date: 2019-04-16
+  * License: CC0
+  * Source: based on KACTL's FFT
+- * Description: Convolution mod \texttt{mod}, a prime $c \cdot 2^k + 1$ such as 998244353, result size $\le 2^k$ (any modulus: FFTMod). Inputs in $[0, mod)$.
++ * Description: Convolution mod \texttt{mod}, a prime $c \cdot 2^k + 1$ such as 998244353, result size $< 2^k$ (any modulus: FFTMod). Inputs in $[0, mod)$.
+  * By hand: NTT, multiply, divide by $n$, reverse(start+1, end), NTT back.
+  * Time: O(N \log N)
+  * Status: stress-tested
+diff --git a/content/numerical/SolveLinear.h b/content/numerical/SolveLinear.h
+index 01d27f5..2513d49 100644
+--- a/content/numerical/SolveLinear.h
++++ b/content/numerical/SolveLinear.h
+@@ -11,7 +11,7 @@
+ typedef vector<double> vd;
+ const double eps = 1e-12;
+ 
+-int solveLinear(vector<vd>& A, vd& b, vd& x) {
++int solveLinear(vector<vd>& A, vd& b, vd& x) { // sz(x) = m
+ 	int n = sz(A), m = sz(x), rank = 0, br, bc;
+ 	if (n) assert(sz(A[0]) == m);
+ 	vi col(m); iota(all(col), 0);
+diff --git a/content/numerical/SolveLinearMod.h b/content/numerical/SolveLinearMod.h
+index 89f2e14..0210e6f 100644
+--- a/content/numerical/SolveLinearMod.h
++++ b/content/numerical/SolveLinearMod.h
+@@ -11,7 +11,7 @@
+ #include "../number-theory/ModPow.h"
+ 
+ typedef vector<ll> vl;
+-int solveLinearMod(vector<vl>& A, vl& b, vl& x) {
++int solveLinearMod(vector<vl>& A, vl& b, vl& x) { // sz(x) = m
+ 	int n = sz(A), m = sz(x), rank = 0;
+ 	vi col(m); iota(all(col), 0);
+ 	rep(i,0,n) {
+diff --git a/content/numerical/SubsetConvolution.h b/content/numerical/SubsetConvolution.h
+index ea5067c..43a4869 100644
+--- a/content/numerical/SubsetConvolution.h
++++ b/content/numerical/SubsetConvolution.h
+@@ -3,7 +3,7 @@
+  * Date: 2026-11-15
+  * License: CC0
+  * Source: ranked zeta transform (folklore)
+- * Description: $c[S] = \sum_{T \subseteq S} a[T] \, b[S \setminus T]$ modulo \texttt{mod}.
++ * Description: $c[S] = \sum_{T \subseteq S} a[T] \, b[S \setminus T]$ modulo \texttt{mod} $< 2^{32}$ ($n = 20$: 200 MB).
+  * Sizes $2^n$, values in $[0, mod)$.
+  * Time: O(2^N N^2)
+  * Status: stress-tested
+@@ -12,17 +12,18 @@
+ 
+ vector<ll> subsetConv(vector<ll> a, vector<ll> b) {
+ 	int N = sz(a), n = __builtin_ctzll(N);
+-	vector<vector<ll>> A(n + 1, vector<ll>(N)), B = A, C = A;
++	vector<vector<unsigned>> A(n + 1, vector<unsigned>(N)), B = A;
+ 	auto pc = [](int m) { return __builtin_popcountll(m); };
+-	auto zeta = [&](vector<ll>& f, ll s) { // s = -1: inverse
++	auto zeta = [&](vector<unsigned>& f, ll s) { // s = mod-1: inverse
+ 		rep(i,0,n) rep(m,0,N) if (m >> i & 1)
+ 			f[m] = (f[m] + s * f[m ^ 1 << i]) % mod;
+ 	};
+ 	rep(m,0,N) A[pc(m)][m] = a[m], B[pc(m)][m] = b[m];
+ 	rep(k,0,n+1) zeta(A[k], 1), zeta(B[k], 1);
+-	rep(k,0,n+1) rep(i,0,k+1) rep(m,0,N)
+-		C[k][m] = (C[k][m] + A[i][m] * B[k - i][m]) % mod;
+-	rep(k,0,n+1) zeta(C[k], mod - 1);
+-	rep(m,0,N) a[m] = C[pc(m)][m];
++	rep(m,0,N) for (int k = n; k >= 0; k--) { // A[k] = sum A[i] B[k-i]
++		ll c = 0; rep(i,0,k+1) c = (c + (ll)A[i][m] * B[k - i][m]) % mod;
++		A[k][m] = c; }
++	rep(k,0,n+1) zeta(A[k], mod - 1);
++	rep(m,0,N) a[m] = A[pc(m)][m];
+ 	return a;
+ }
+diff --git a/content/strings/AhoCorasick.h b/content/strings/AhoCorasick.h
+index 35c713f..e606812 100644
+--- a/content/strings/AhoCorasick.h
++++ b/content/strings/AhoCorasick.h
+@@ -5,14 +5,13 @@
+  * Source: marian's (TC) code
+  * Description: Patterns non-empty (duplicates allowed); alphabet: \texttt{alpha}, \texttt{first}.
+  * \texttt{findAll(pat, word)}: all patterns starting at each position, shortest first.
+- * Time: construction takes $O(26N)$, where $N =$ sum of length of patterns.
+- * find(x) is $O(N)$, where N = length of x. findAll is $O(NM)$.
++ * Time: build O(\alpha N); find(x) O(|x|); findAll O(|x| M)
+  * Status: stress-tested
+  */
+ #pragma once
+ 
+ struct AhoCorasick {
+-	enum {alpha = 26, first = 'A'}; // change this!
++	enum {alpha = 26, first = 'a'}; // change this!
+ 	struct Node {
+ 		// (nmatches is optional)
+ 		int back, next[alpha], start = -1, end = -1, nmatches = 0;
+diff --git a/content/strings/Hashing.h b/content/strings/Hashing.h
+index 1774704..0025025 100644
+--- a/content/strings/Hashing.h
++++ b/content/strings/Hashing.h
+@@ -13,7 +13,7 @@
+ // ABBA... and BAAB... of length 2^10 hash the same mod 2^64).
+ // "typedef ull H;" instead if you think test data is random,
+ // or work mod 10^9+7 if the Birthday paradox is not a problem.
+-typedef uint64_t ull;
++typedef unsigned long long ull;
+ struct H {
+ 	ull x; H(ull x=0) : x(x) {}
+ 	H operator+(H o) { return x + o.x + (x + o.x < x); }
+@@ -24,7 +24,7 @@ struct H {
+ 	bool operator==(H o) const { return get() == o.get(); }
+ 	bool operator<(H o) const { return get() < o.get(); }
+ };
+-static const H C = (ll)1e11+3; // (order ~ 3e9; random also ok)
++static const H C = rnd(1e10, 1e18); // random; order <= 1.7e10
+ 
+ struct HashInterval {
+ 	vector<H> ha, pw;
+diff --git a/content/strings/SuffixArray.h b/content/strings/SuffixArray.h
+index d53e942..b51ecae 100644
+--- a/content/strings/SuffixArray.h
++++ b/content/strings/SuffixArray.h
+@@ -4,7 +4,7 @@
+  * License: Unknown
+  * Source: Suffix array - a powerful tool for dealing with strings
+  * (Chinese IOI National team training paper, 2009)
+- * Description: \texttt{sa} has size $n+1$ (\texttt{sa[0] = n}); \texttt{lcp[i] = lcp(sa[i], sa[i-1])}. No nul chars in the input.
++ * Description: \texttt{sa} has size $n+1$ (\texttt{sa[0] = n}); \texttt{lcp[i] = lcp(sa[i], sa[i-1])}. Chars in $[1, lim)$.
+  * Time: O(n \log n)
+  * Status: stress-tested
+  */
+diff --git a/content/tex/kactlpkg.sty b/content/tex/kactlpkg.sty
+index 02a2278..eccfd9e 100644
+--- a/content/tex/kactlpkg.sty
++++ b/content/tex/kactlpkg.sty
+@@ -158,10 +158,13 @@
+ \newboolean{appendixmode}
+ \setboolean{appendixmode}{false}
+ \let\Oldaddtoc\addcontentsline
++% Chapter entries are written from inside the chapter heading (\@makechapterhead), so they get the page the heading
++% is printed on; \chapter's own entry is written before the heading and is wrong when the heading starts a new page.
++\newboolean{ktchtoc}
+ \renewcommand{\addcontentsline}[3]{
+ 	\ifthenelse{
+ 		\boolean{appendixmode}\and\equal{#1}{toc}
+-	}{}{\Oldaddtoc{#1}{#2}{#3}}
++	}{}{\ifthenelse{\equal{#1}{toc}\and\equal{#2}{chapter}\and\not\boolean{ktchtoc}}{}{\Oldaddtoc{#1}{#2}{#3}}}
+ }
+ 
+ % Redefine appendix
+@@ -181,7 +184,8 @@
+ 		\interlinepenalty\@M
+ 	{\underline{\LARGE \bfseries #1} }
+ 	\ifnum \c@secnumdepth >\m@ne
+-		{\LARGE\bfseries (\thechapter) \par\nobreak }
++		{\LARGE\bfseries (\thechapter)\phantomsection\setboolean{ktchtoc}{true}%
++			\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}\setboolean{ktchtoc}{false}\par\nobreak }
+ 	\fi
+ 	\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{C}{\unexpanded{#1}}}%
+ 	\startcontents[chapters]
+diff --git a/content/various/chapter.tex b/content/various/chapter.tex
+index d0f3ab1..200de57 100644
+--- a/content/various/chapter.tex
++++ b/content/various/chapter.tex
+@@ -16,8 +16,7 @@
+ 	\hsubsection{Slope trick}{Slope trick}
+ 		To keep a convex piecewise-linear $f(x)$ with integer slopes, store the points where the slope changes by 1: left ones in a max-heap $L$, right ones in a min-heap $R$, and the minimum value $m$.
+ 		Add $|x - a|$: push $a$ to both heaps, fix the order of the tops, and add the difference to $m$ if they cross.
+-		Add $\max(0, x - a)$: push $a$ to $L$, move the top of $L$ to $R$.
+-		Add $\max(0, a - x)$: push $a$ to $R$, move the top of $R$ to $L$.
++		Add $\max(0, x - a)$: $m \mathrel{+}= \max(0, \mathrm{top}(L) - a)$, push $a$ to $L$, move the top of $L$ to $R$ (mirror for $\max(0, a - x)$).
+ 		Prefix minimum: clear $R$. Shift by $c$: lazy offsets for $L$ and $R$.
+ 	\hsubsection{SOS DP}{Sum over subsets (SOS DP)}
+ 		Bits are numbered from 0 on the right. Let $S(x,i)$ be the set of submasks $y \subseteq x$ that equal $x$ on all bits $\ge i$ (only the lowest $i$ bits differ),
+@@ -27,7 +26,7 @@
+ 		So $dp[x][i] = \sum_{y \in S(x,i)} a[y]$ has $dp[x][0] = a[x]$ and $dp[x][i+1] = dp[x][i] + [x_i = 1]\, dp[x \oplus 2^i][i]$.
+ 		Layer $i$ only reads entries with bit $i$ clear, which it does not change, so one array is enough: $O(n 2^n)$ time, $O(2^n)$ memory.
+ 		\\ \verb@rep(i,0,n) rep(x,0,1<<n)@ \\ \verb@  if (x >> i & 1) f[x] += f[x ^ 1 << i];@ \\
+-		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (Mobius): same loops with \verb@-=@.
++		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (M\"obius): same loops with \verb@-=@.
+ 		Any other operation works too (max, min, \verb@|@), since the unions are disjoint.
+ 		Pairs with $y \mathbin{\&} z = 0$: $z$ is a submask of $\sim y$.
+ \hsection{Debugging}{Debugging tricks}
+diff --git a/stress-tests/number-theory/FloorDiv.cpp b/stress-tests/number-theory/FloorDiv.cpp
+index 5b3d8e0..da43174 100644
+--- a/stress-tests/number-theory/FloorDiv.cpp
++++ b/stress-tests/number-theory/FloorDiv.cpp
+@@ -22,8 +22,8 @@ signed main() {
+ 	vector<ll> sp = {0, 1, -1, 2, -2, 3, -3, 7, -7, LLONG_MAX, LLONG_MIN + 1, LLONG_MAX - 1, 1LL << 62, -(1LL << 62)};
+ 	auto check = [&](ll a, ll b) {
+ 		if (!b) return;
+-		assert(fdiv(a, b) == flo(a, b));
+-		assert(cdiv(a, b) == cei(a, b));
++		assert(floordiv(a, b) == flo(a, b));
++		assert(ceildiv(a, b) == cei(a, b));
+ 	};
+ 	for (ll a : sp) for (ll b : sp) check(a, b);
+ 	rep(a,-60,61) rep(b,-60,61) check(a, b);
+diff --git a/stress-tests/number-theory/ModSqrt.cpp b/stress-tests/number-theory/ModSqrt.cpp
+index b16fabc..c050f60 100644
+--- a/stress-tests/number-theory/ModSqrt.cpp
++++ b/stress-tests/number-theory/ModSqrt.cpp
+@@ -1,18 +1,13 @@
+ #include "../utilities/template.h"
+ 
+-ll modpow(ll a, ll e, ll mod) {
+-	if (e == 0) return 1;
+-	ll x = modpow(a * a % mod, e >> 1, mod);
+-	return e & 1 ? x * a % mod : x;
+-}
+-
++// uses the printed include (ModMulLL.h modpow)
+ #include "../../content/number-theory/ModSqrt.h"
+ 
+ signed main() {
+ 	rep(p,2,10000) {
+ 		rep(i,2,p) if (p % i == 0) goto next;
+ 		rep(a,0,p) {
+-			if (p != 2 && modpow(a, (p-1)/2, p) == p-1) continue;
++			if (p != 2 && modpow(a, (p-1)/2, p) == (ull)p-1) continue;
+ 			ll x = sqrt(a, p);
+ 			assert(0 <= x && x < p);
+ 			assert(x * x % p == a);
+diff --git a/stress-tests/strings/AhoCorasick.cpp b/stress-tests/strings/AhoCorasick.cpp
+index 414accc..8c540e3 100644
+--- a/stress-tests/strings/AhoCorasick.cpp
++++ b/stress-tests/strings/AhoCorasick.cpp
+@@ -8,7 +8,7 @@ void gen(string& s, int at, int alpha, F f) {
+ 	if (at == sz(s)) f();
+ 	else {
+ 		rep(i,0,alpha) {
+-			s[at] = (char)('A' + i);
++			s[at] = (char)('a' + i);
+ 			gen(s, at+1, alpha, f);
+ 		}
+ 	}
+@@ -18,7 +18,7 @@ void test(const string& s) {
+ 	vector<string> pats;
+ 	string cur;
+ 	rep(i,0,sz(s)) {
+-		if (s[i] == 'A') {
++		if (s[i] == 'a') {
+ 			pats.push_back(cur);
+ 			cur = "";
+ 		}
+diff --git a/stress-tests/strings/Hashing.cpp b/stress-tests/strings/Hashing.cpp
+index d3e892a..869b448 100644
+--- a/stress-tests/strings/Hashing.cpp
++++ b/stress-tests/strings/Hashing.cpp
+@@ -1,6 +1,9 @@
+ #include "../utilities/template.h"
+ 
++// the header uses the contest file's rnd, which template.h renames
++#define rnd macros_rnd
+ #include "../../content/strings/Hashing.h"
++#undef rnd
+ 
+ #include <sys/time.h>
+ signed main() {

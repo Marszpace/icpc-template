@@ -5,7 +5,7 @@
  * Source: https://cp-algorithms.com/geometry/halfplane-intersection.html
  * Description: Half-plane $(s, e)$ = left of $s \to e$. Returns the intersection in ccw order, empty if empty (or degenerate).
  * Use doubles; add a big bounding box if it may be unbounded.
- * Usage: vector<pair<P,P>> h = {{s1, e1}, {s2, e2}, ...};
+ * Usage: vector<P> poly = halfPlanes({{s1, e1}, {s2, e2}, ...});
  * Time: O(n \log n)
  * Status: stress-tested
  */
@@ -24,7 +24,7 @@ template<class P> vector<P> halfPlanes(vector<pair<P, P>> h) {
 	vector<H> q(sz(h));
 	int a = 0, b = 0;
 	for (H& l : h) {
-		for (; b - a > 1 && out(l, inter(q[b-1], q[b-2])); b--);
+		for (; b - a > 1 && out(l, inter(q[b-2], q[b-1])); b--);
 		for (; b - a > 1 && out(l, inter(q[a], q[a+1])); a++);
 		if (b > a && fabs(dir(l).cross(dir(q[b-1]))) < eps) {
 			if (dir(l).dot(dir(q[b-1])) < 0) return {};
@@ -33,7 +33,7 @@ template<class P> vector<P> halfPlanes(vector<pair<P, P>> h) {
 		}
 		q[b++] = l;
 	}
-	for (; b - a > 2 && out(q[a], inter(q[b-1], q[b-2])); b--);
+	for (; b - a > 2 && out(q[a], inter(q[b-2], q[b-1])); b--);
 	for (; b - a > 2 && out(q[b-1], inter(q[a], q[a+1])); a++);
 	if (b - a < 3) return {};
 	rep(i,a,b) // bounded: turns left by < pi at each corner

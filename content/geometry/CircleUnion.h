@@ -14,16 +14,16 @@
 
 typedef Point<double> P;
 double circleUnion(vector<P>& c, vector<double>& r) {
-	int n = sz(c); double res = 0, e = 1e-9, pi = M_PI;
+	int n = sz(c); double res = 0, pi = M_PI;
 	rep(i,0,n) {
 		P o = c[i]; double R = r[i]; bool in = 0;
 		vector<pair<double, double>> s; // covered arcs
 		rep(j,0,n) if (j != i) {
 			double d = (c[j] - o).dist(), q = r[j];
-			if (d + R < q + e && (j < i || R + e < d + q)) {
+			if (d + R <= q && (R < q || j < i)) {
 				in = 1; break; // inside j; equal circles: keep first
 			}
-			if (d >= R + q || d + q < R + e) continue;
+			if (d >= R + q || d + q <= R) continue;
 			double a = (c[j] - o).angle(), w = acos(max(-1.0,
 				min(1.0, (R * R + d * d - q * q) / (2 * R * d))));
 			double lo = a - w, hi = a + w;

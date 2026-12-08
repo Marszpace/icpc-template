@@ -1,0 +1,197 @@
+<title>Contest Book Final Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review read by a five-person team before printing
+   IDEA a planning-office review sheet: ruled tables, verdicts in the margin
+   PICTURE stacked bars: how ~300 past Vietnamese problems map onto the book
+   COLOUR stone ground, black ink, brick accent, white panels
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: verdict left, coverage picture right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141414,#ece8e2);--mute:light-dark(#55514b,#aaa39a);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--in:light-dark(#1d1d1d,#e9e4dc);--ad:light-dark(#6f6a63,#9b948a);--rem:light-dark(#a9a39a,#6a645c);--nn:light-dark(#d6d1c9,#3b3631);--gap:var(--brick)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:60ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:18px 0}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs b{display:block;font-size:30px;line-height:1.1;font-weight:800;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot{border-color:var(--brick)}
+.ask{border-left:4px solid var(--brick);padding:10px 14px;background:var(--panel);margin-top:14px}
+.bars{display:grid;gap:16px}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+.bar .lab b{font-weight:700}
+.track{display:flex;height:34px;border:1px solid var(--rule)}
+.track i{display:block;height:100%}
+.track i+i{border-left:1px solid var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key s{display:inline-block;width:14px;height:14px;text-decoration:none}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;border-bottom:2px solid var(--ink);font-size:14px}
+td code,p code,li code{font-size:14px;overflow-wrap:anywhere}
+td:first-child{white-space:nowrap;font-weight:700}
+.v{color:var(--brick);font-weight:700;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+ul{margin:0;padding-left:20px}
+li{margin:0 0 6px}
+.band.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.alt table{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border:1px solid currentColor;margin-left:6px;white-space:nowrap}
+.tag.yes{color:var(--brick)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute);flex:none}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Contest book final check</h1>
+    <p class="lede">The book is printable after one patch. Five reviewers read every printed file and about 300 past Vietnamese problems. They found 19 real bugs or wrong statements and roughly 40 unclear descriptions. The fixes still fit in 26 pages and every stress test passes. The team approved the patch, and it is now in the book.</p>
+    <div class="figs">
+      <div class="hot"><b>19</b><span>bugs and wrong facts fixed</span></div>
+      <div><b>~40</b><span>descriptions clarified</span></div>
+      <div><b>26 pp</b><span>17pt still free</span></div>
+      <div><b>312/312</b><span>tests pass, both modes</span></div>
+    </div>
+    <div class="ask"><b>Applied.</b> Every fix below is in the book (<code>doc/final-check-2026-12-08/fixes.diff</code>). The team chose to add none of the gaps. Parity on the rollback DSU was the only one wanted, and <code>UnionFindRollback.h</code> already has it.</div>
+  </div>
+  <div class="panel">
+    <h2>How past Vietnamese sets map onto the book</h2>
+    <p class="note" style="margin-top:0">Every problem read in full and classified by what it needs. Most hard problems turn on insight, not missing code.</p>
+    <div class="bars" id="bars"></div>
+    <div class="key" id="key"></div>
+    <p class="note">Only 2016–2019 sets have editorials, so most labels are the reviewers' own analysis. Counts are approximate.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Bugs and wrong facts, all fixed</h2>
+  <p>Each was reproduced before it was fixed, and each fix was re-run against the same reproduction.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>File</th><th>What goes wrong now</th><th>Fix</th></tr></thead>
+    <tbody id="bugs"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Clarifications</h2>
+  <p>These are wording changes that stop a likely misuse. Most are a few words, and a few moved into code comments to save lines.</p>
+  <div class="cols">
+    <ul id="clar1"></ul>
+    <ul id="clar2"></ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Gaps the past sets point to</h2>
+  <p>These are ranked by how often and how recently they came up, weighted by how few teams solved them. The team chose to add none of them. They are kept here for reference.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gap</th><th>Seen in</th><th>Cost</th><th>Suggestion</th></tr></thead>
+    <tbody id="gaps"></tbody>
+  </table></div>
+  <h3>One-line facts that were missing</h3>
+  <p>These would fit in <code>techniques.txt</code> if dead lines are removed there.</p>
+  <ul id="facts"></ul>
+  <h3>Already in the book and decisive</h3>
+  <p>Min flow with lower bounds won 2026 Central K, which nobody solved. polyExp won 2022 Regional H (0 solves), the linear-recurrence tools won 2024 National F and 2024 Northern K, and Aho–Corasick, persistent segment tree, IntervalMap and Factor each won at least one set. No problem looked flow-TL-critical, so the Dinic decision stands.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Where room could come from</h2>
+    <p>17pt is free now. These are the cut candidates, roughly in order of how safe they are to cut.</p>
+    <ul id="cuts"></ul>
+  </div>
+  <div>
+    <h2>Left for the team to decide</h2>
+    <ul id="open"></ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>How this was checked</h2>
+  <p>Parallel reviewers each took one area: data structures and numerical, number theory and combinatorics, graphs, strings and various, geometry, API and Usage lines (every Usage line was compiled and run), visual layout, and “what is missing”. Separately, three coverage passes went through every problem in 24 contests: regionals 2018–2025, nationals and the Northern, Central and Southern provincials 2023–2026. After the patch, <code>make test</code> and <code>make test-compiles</code> pass with and without <code>LLINT=1</code>, the book builds to 26 pages, and the layout check shows no new problems.</p>
+  <details><summary>Smaller notes not in the patch</summary>
+    <ul id="nits" style="margin-top:10px"></ul>
+  </details>
+</div></section>
+
+<script>
+{
+const seg=[["IN BOOK","--in"],["Adapt a file","--ad"],["Reminder only","--rem"],["Gap","--gap"],["Not needed","--nn"]];
+const sets=[
+ ["Regionals 2018–2021, 2023 nat/prov",[16,11,8,5,62]],
+ ["Regionals 2022–2025, 2024 nat/prov",[15,14,10,2,61]],
+ ["Nationals and provincials 2025–2026",[9,17,6,7,62]]];
+document.getElementById('bars').innerHTML=sets.map(([n,v])=>{const t=v.reduce((a,b)=>a+b,0);return `<div class="bar"><div class="lab"><b>${n}</b><span>${t} problems · ${v[3]} gaps</span></div><div class="track">${v.map((x,i)=>`<i style="width:${x/t*100}%;background:var(${seg[i][1]})" title="${seg[i][0]}: ${x}"></i>`).join('')}</div></div>`}).join('');
+document.getElementById('key').innerHTML=seg.map(([n,c],i)=>`<span><s style="background:var(${c})"></s>${n} (${sets.reduce((a,s)=>a+s[1][i],0)})</span>`).join('');
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const bugs=[
+ ["Table of contents","Chapter pages are off by one when a chapter heading starts a new page: Combinatorial is listed as 10 (really 11), Geometry as 17 (really 18).","Write the TOC entry from inside the heading, so it gets the page the heading is printed on."],
+ ["HalfPlane.h","Wrong area with large coordinates when three lines meet in a point: 47 of 100k scaled tests at 1e6, 114 at 1e7. Box ±1e9 plus x ≥ y gave the whole box.","Pass lines to lineInter in one fixed order. Now 0 and 2 failures."],
+ ["CircleUnion.h","Nearly coincident circles (centres 1e-9 apart) give badly wrong totals, even 0 instead of π: 771 of 20k wrong.","Exact containment tests with index tie-break, no eps. Now 0 of 20k."],
+ ["ModSqrt.h","Fails to compile as printed: its include ModPow.h has a 2-argument modpow.","Include ModMulLL.h."],
+ ["Hashing.h","Its typedef of ull conflicts with ModMulLL, MillerRabin, Factor and XorBasis, so using both fails to compile. The fixed base can be attacked.","unsigned long long, and a random base."],
+ ["SubsetConvolution.h","At n = 20 it needs 552 MB, a certain MLE.","In place, 32-bit storage: 208 MB and faster (2.1 s vs 2.5 s)."],
+ ["FloorDiv.h","fdiv(int, int) is ambiguous with glibc's fdiv and fails to compile.","Renamed to floordiv / ceildiv."],
+ ["NumberTheoreticTransform.h","The size condition was stated as ≤ 2^k; it must be < 2^k.","Text fixed."],
+ ["Combinatorial chapter","The Stirling list has a stray “8,”. The power-sum formula uses n^m where it needs i^m. Two typos.","Corrected."],
+ ["Slope trick note","Adding max(0, x − a) never updated the minimum value m, so answers are too small.","m += max(0, top(L) − a), and the mirror case."],
+ ["Garner pseudo-code","The printed pseudo-code never reduces mod m[i], so t can go negative or out of range.","Reduce a[i] and x[j] mod m[i]."],
+ ["FracBinarySearch.h","The Usage predicate is never true, so the assert fires.","3·p ≥ q, which returns 1/3."],
+ ["PersistentSegmentTree.h","The Usage line does not compile: r is both the roots and an index.","Roots renamed rt."],
+ ["GeneralMatching.h","A self-loop in the edge list puts a non-zero on the Tutte matrix diagonal, so the answer can be wrong.","Self-loops skipped."],
+ ["GlobalMinCut.h","INT_MAX / INT_MIN sentinels are too small under #define int long long.","numeric_limits<int>."],
+ ["SegmentTree.h","The unit for max was fixed at int's minimum even when T is ll.","numeric_limits<T>::min()."],
+ ["LazySegTree.h","Crashes on n = 0. Time said O(log N), but the default beats block is amortized O(log² N).","Guard, and corrected Time."],
+ ["LinearRecurrence.h","Out-of-bounds write when tr is empty.","One extra slot."],
+ ["AhoCorasick.h","The default alphabet was uppercase A–Z, while most inputs are lowercase.","Default 'a'; stress test updated."]];
+document.getElementById('bugs').innerHTML=bugs.map(b=>`<tr><td data-l="File">${esc(b[0])}</td><td data-l="Now">${esc(b[1])}</td><td data-l="Fix">${esc(b[2])}</td></tr>`).join('');
+
+const clar=["SolveLinear / SolveLinearMod: x must already have size m; with an empty x it silently answers “no solution”","euclid: x is the inverse only up to sign (≡, may be negative)","ModLog: least x > 0, modulus below 3e9","KShortestPath: s = t returns the empty walk first","SegmentTree: update assigns, query is [b, e)","PolygonArea: ccw is positive","HalfPlane: the Usage now shows the actual call","multinomial: exact only while result × Σk < 2^63","IntegrateAdaptive: eps is absolute (Integrate.h is not printed)","ManhattanMST: int overflows when coordinates span more than 1e9","Memory now stated: MinMeanCycle O(V²), 3dHull O(n²), FastEratosthenes 330 MB at 1e9, DuSieve 110 MB at 1e10","SuffixArray: characters must be in [1, lim), so bytes ≥ 128 need unsigned char","AhoCorasick: Time line rewritten in one line","LagrangeInterpolation: uses the global mod, needs n ≥ 1","Generating functions: the recurrence holds for n > deg P; header label “GF computing”","CRT / ModSum: Time printed as big-O","CirclePolygonIntersection and InsidePolygon: include lines fixed (saves 2 lines and a typedef clash)","Headings: Möbius spelled one way, sentence case throughout","Math chapter: a duplicated and misleading law-of-tangents line removed"];
+const h=Math.ceil(clar.length/2);
+document.getElementById('clar1').innerHTML=clar.slice(0,h).map(c=>`<li>${esc(c)}</li>`).join('');
+document.getElementById('clar2').innerHTML=clar.slice(h).map(c=>`<li>${esc(c)}</li>`).join('');
+
+const gaps=[
+ ["Factoring above 7.2e18, multiplicative order","2024 Central D, 0 solves. That contest was hosted at the Danang site.","~3 lines","Highest value per line: a modmul comment “M > 7.2e18: (__uint128_t)a*b%M” plus ord(a, n) by stripping prime factors from φ."],
+ ["Planar graph faces (half-edge walk, dual graph)","2026 National B, 2024 National E, both 0 solves.","~22 lines","Strong candidate: twice in the last three nationals."],
+ ["Sum of two squares (Cornacchia, Gaussian integers)","2026 National F, 1 solve","~15 lines","Factor.h and ModSqrt.h are already printed; this is the missing glue."],
+ ["Link-cut tree with path aggregates","2021 Regional A, 1 solve","~18 lines","Replace the connectivity-only LinkCutTree rather than add one."],
+ ["Parity on the rollback DSU","2025 Regional B, 2024 National B","0 lines","Already in the book: RollbackUF has par(x) and join(a, b, w)."],
+ ["(min,+) matrix segment-tree node, “dynamic DP”","2024 National C, 2022 Regional B, 2024 Central H","~12 lines","Only a reminder is printed today."],
+ ["Kruskal reconstruction tree code","2024 Regional J, 2026 Central E","~12 lines","Only a reminder is printed today."],
+ ["Base-3 xor transform, Moore's Nim","2023 Northern I","~16 lines","Low priority."],
+ ["Online (relaxed) convolution","2025 Northern H, 0 solves","~20 lines","Low priority."],
+ ["Unprinted repo files that would have helped","TopoSort.h, HashMap.h, IntPerm.h, DFSMatching.h","15–25 each","Print only if a cut frees the room."]];
+document.getElementById('gaps').innerHTML=gaps.map(g=>`<tr><td data-l="Gap">${esc(g[0])}</td><td data-l="Seen">${esc(g[1])}</td><td data-l="Cost" style="white-space:nowrap">${esc(g[2])}</td><td data-l="Do">${esc(g[3])}</td></tr>`).join('');
+
+const facts=["A tournament always has a Hamiltonian path: merge sort with the match result as comparator (2026 National J)","Potential function: if E[ΔΦ] = −1 per step, the expected time is Φ(start) − Φ(end) (2026 National C)","Pisano period: π(p) divides p − 1 or 2(p + 1); π of a product is the lcm (2018 F)","Water-filling (KKT): with a separable convex cost and Σx = t, x_i(λ) is a clamp; binary search λ (2019 F)","Coin-turning games: Mock Turtles gives odious numbers, Ruler gives the lowbit (2024 National L)","Numerical semigroup: genus (a−1)(b−1)/2; a symmetric semigroup has genus (F+1)/2 (2024 Regional I)","Σ i^K R^i = R^n G(n) − c with deg G = K: find G by finite differences, then Lagrange (2023 Southern J)","Directed Chinese postman: min-cost flow on the degree imbalance (2026 Southern H)","Pre-period of 1/d is max(v2, v5) of d; the period is ord_{d'}(10) (2024 Central D)","Parking functions: (K+1−N)(K+1)^(N−1) (2025 Northern B)"];
+document.getElementById('facts').innerHTML=facts.map(f=>`<li>${esc(f)}</li>`).join('');
+
+const cuts=["About 25 dead lines in techniques.txt (finger tree, skip list, PQ tree, Lovász toggle, “Dynamic graphs”, …)","9 geometry code lines that wrap at print width (HalfPlane 4, RectangleUnion 3, MinkowskiSum 2); reflowing them is free","Useful formulae / Bernoulli numbers","PolyInterpolate, SolveLinear2, linearTransformation","Eulerian numbers, ContinuedFractions","IntervalCover, MaximalCliques","kdTree, LineHullIntersection"];
+document.getElementById('cuts').innerHTML=cuts.map(c=>`<li>${esc(c)}</li>`).join('');
+
+const open=["<b>Recursion depth.</b> Most recursive DFS files (SCC, BCC, HLD, LCA, DominatorTree, TreeIsomorphism) overflow an 8 MB stack near 5e4–1e5 deep. 2026 Southern G needed about 6e6 nodes. Suggest checking <code>ulimit -s</code> in the test session and adding a one-line note.","<b>Print colours: done.</b> Following the team's test print, every highlighting colour was darkened to about 12:1 contrast on white, with the same hues. This is already in the book (separate from the patch).","<b>Name clashes</b> when two files share one program: Node, INF, Time, dfs, C, T, eps, the S / cmp / arg macros. A one-line warning in the intro would cover them.","<b>LinkCutTree</b> has no path aggregates; see the gaps table.","<b>Python notes.</b> The PyPy claims were not re-verified on the contest judge."];
+document.getElementById('open').innerHTML=open.map(c=>`<li>${c}</li>`).join('');
+
+const nits=["HalfPlane: eps is absolute, so tiny inputs (about 1e-5) return empty; zero-area results may repeat vertices","SegmentIntersection with doubles: touching segments are often missed (onSegment is exact)","Angle.h: angleDiff and + overflow int beyond about 4e4","CircleLine needs Point<double> and intersects a line, not a segment; CircleIntersection asserts on identical circles","LineHullIntersection lost upstream's corner sentence; OnSegment never says what it does","Brahmagupta's p (semiperimeter) is undefined; Point3D calls the polar angle “latitude”","ChromaticNumber uses 16·2^N bytes; kdTree, HillClimbing and Matrix have no Time line","EulerWalk: for a path, src must be the odd vertex; LCA's commented dist uses an undefined depth","SolveLinearBinary, MaximalCliques and MaximumClique have fixed bitset caps; PolygonArea and others need an lvalue vector","DivideAndConquerDP's store stub keeps pii, which truncates an ll cost","stress.sh and interactive.sh need bash, not sh","Agents added icpcvn.github.io, codeforces.com, oj.vnoi.info and a few other hosts to the cloud environment's allowlist; remove them in settings if unwanted"];
+document.getElementById('nits').innerHTML=nits.map(c=>`<li>${esc(c)}</li>`).join('');
+}
+</script>

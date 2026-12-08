@@ -4,7 +4,7 @@
  * Source: derived from https://gist.github.com/msg555/4963794 by Mark Gordon
  * Description: All faces of the 3D convex hull. \textbf{No four points coplanar} (else perturb them).
  * \texttt{q} is an outward normal; $a, b, c$ are ccw seen from outside.
- * Time: O(n^2)
+ * Time: O(n^2), memory O(n^2)
  * Status: stress-tested, tested on SPOJ CH3D
  */
 #pragma once

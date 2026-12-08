@@ -3,7 +3,7 @@
  * Date: 2026-10-29
  * License: CC0
  * Source: folklore
- * Description: $f(x) \bmod p$ from $y_i = f(i)$, $i < n$, $\deg f < n$, $p$ prime $> n$.
+ * Description: $f(x) \bmod p$ from $y_i = f(i)$, $i < n$, $\deg f < n$, $p$ = \texttt{mod} $> n \ge 1$.
  * Sums of powers: $\sum_{i \le x} i^k$ has degree $k+1$, so give it $k+2$ prefix sums.
  * Time: O(n)
  * Status: stress-tested

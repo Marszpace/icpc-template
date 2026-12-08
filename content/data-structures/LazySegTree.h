@@ -7,14 +7,14 @@
  * \texttt{comp(x, y)} = $y$ first, then $x$. Ranges $[l, r)$. \texttt{maxRight(l, f)}: largest $r$ with \texttt{f(query(l, r))}, for monotone $f$ with \texttt{f(e())} true.
  * Usage: vector<S> v(n); LazySeg t(v); t.upd(l, r, {5, 0}); t.query(l, r).sum;
  * t.maxRight(l, [\&](S s) { return s.mx < x; }); // first index >= l with value >= x
- * Time: O(\log N)
+ * Time: O(\log N); beats O(\log^2 N) amort.
  * Status: stress-tested
  */
 #pragma once
 
 struct LazySeg {
 	int n; vector<S> t; vector<L> z;
-	LazySeg(vector<S> v) : n(sz(v)), t(4*n), z(4*n, id()) { build(v, 1, 0, n); }
+	LazySeg(vector<S> v) : n(sz(v)), t(4*n), z(4*n, id()) { if (n) build(v, 1, 0, n); }
 	void build(vector<S>& v, int o, int lo, int hi) {
 		if (hi - lo == 1) { t[o] = v[lo]; return; }
 		int m = (lo + hi) / 2;
