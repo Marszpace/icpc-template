@@ -1,0 +1,730 @@
+diff --git a/content/combinatorial/chapter.tex b/content/combinatorial/chapter.tex
+index ca4d099..f48af07 100644
+--- a/content/combinatorial/chapter.tex
++++ b/content/combinatorial/chapter.tex
+@@ -1,69 +1,28 @@
+ \chapter{Combinatorial}
+ 
+-\section{Permutations}
+-	\subsection{Factorial}
+-		% \import{factorial.tex}
+-		% \kactlimport{IntPerm.h}
+-
+-	\subsection{Cycles}
+-		Let $g_S(n)$ be the number of $n$-permutations whose cycle lengths all belong to the set $S$. Then
+-		$$\sum_{n=0} ^\infty g_S(n) \frac{x^n}{n!} = \exp\left(\sum_{n\in S} \frac{x^n} {n} \right)$$
+-
+-	\subsection{Derangements}
+-		Permutations of a set such that none of the elements appear in their original position.
+-		\[ \mkern-2mu D(n) = (n-1)(D(n-1)+D(n-2)) = n D(n-1)+(-1)^n = \left\lfloor\frac{n!}{e}\right\rceil \]
+-
+-	\subsection{Burnside's lemma}
+-		Given a group $G$ of symmetries and a set $X$, the number of elements of $X$ \emph{up to symmetry} equals
+-		 \[ {\frac {1}{|G|}}\sum _{{g\in G}}|X^{g}|, \]
+-		 where $X^{g}$ are the elements fixed by $g$ ($g.x = x$).
+-
+-		 If $f(n)$ counts ``configurations'' (of some sort) of length $n$, we can ignore rotational symmetry using $G = \mathbb Z_n$ to get
+-		 \[ g(n) = \frac 1 n \sum_{k=0}^{n-1}{f(\text{gcd}(n, k))} = \frac 1 n \sum_{k|n}{f(k)\phi(n/k)}. \]
+-
+-\section{Partitions and subsets}
+-	\subsection{Partition function}
+-		Number of ways of writing $n$ as a sum of positive integers, disregarding the order of the summands.
+-		\[ p(0) = 1,\ p(n) = \sum_{k \in \mathbb Z \setminus \{0\}}{(-1)^{k+1} p(n - k(3k-1) / 2)} \]
+-		\[ p(n) \sim 0.145 / n \cdot \exp(2.56 \sqrt{n}) \]
+-
+-		\begin{center}
+-		\begin{tabular}{c|c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c}
+-			$n$    & 0 & 1 & 2 & 3 & 4 & 5 & 6  & 7  & 8  & 9  & 20  & 50  & 100 \\ \hline
+-			$p(n)$ & 1 & 1 & 2 & 3 & 5 & 7 & 11 & 15 & 22 & 30 & 627 & $\mathtt{\sim}$2e5 & $\mathtt{\sim}$2e8 \\
+-		\end{tabular}
+-		\end{center}
+-
+-	\subsection{Lucas' Theorem}
++\section{Binomials}
++	\hsubsection{Lucas}{Lucas' Theorem}
+ 		Let $n,m$ be non-negative integers and $p$ a prime. Write $n=n_kp^k+...+n_1p+n_0$ and $m=m_kp^k+...+m_1p+m_0$. Then $\binom{n}{m} \equiv \prod_{i=0}^k\binom{n_i}{m_i} \pmod{p}$.
+ 
+ 		Corollaries: $p \nmid \binom{n}{m} \iff m_i \le n_i\ \forall i$. In particular, $\binom{n}{m}$ is odd $\iff$ \texttt{(m \& n) == m}.
+ 		The number of $m \in [0,n]$ with $p \nmid \binom{n}{m}$ is $\prod_i (n_i+1)$ ($= 2^{\text{popcount}(n)}$ for $p=2$).
+ 
+-	\subsection{Binomials}
+-		\kactlimport{multinomial.h}
+-		% \kactlimport{Binomial.h}
+-
+-	\subsection{Radix conversion}
+-		% \kactlimport{RadixConversion.h}
++	\kactlimport{multinomial.h}
++	% \kactlimport{Binomial.h}
++	% \import{factorial.tex}
++	% \kactlimport{IntPerm.h}
++	% \kactlimport{RadixConversion.h}
+ 
+-\section{General purpose numbers}
+-	\subsection{Bernoulli numbers}
+-		EGF of Bernoulli numbers is $B(t)=\frac{t}{e^t-1}$ (FFT-able).
+-		$B[0,\ldots] = [1, -\frac{1}{2}, \frac{1}{6}, 0, -\frac{1}{30}, 0, \frac{1}{42}, \ldots]$
+-
+-		Sums of powers:
+-		\small
+-		\[ \sum_{i=1}^n n^m = \frac{1}{m+1} \sum_{k=0}^m \binom{m+1}{k} B_k \cdot (n+1)^{m+1-k} \]
+-		\normalsize
++\section{Permutations}
++	\hsubsection{Derangements}{Derangements}
++		Permutations of a set such that none of the elements appear in their original position.
++		\[ \mkern-2mu D(n) = (n-1)(D(n-1)+D(n-2)) = n D(n-1)+(-1)^n = \left\lfloor\frac{n!}{e}\right\rceil \]
+ 
+-		Euler-Maclaurin formula for infinite sums:
+-		\small
+-		\[ \sum_{i=m}^{\infty} f(i) = \int_m^\infty f(x) dx - \sum_{k=1}^\infty \frac{B_k}{k!}f^{(k-1)}(m) \]
+-		\[ \approx \int_{m}^\infty f(x)dx + \frac{f(m)}{2} - \frac{f'(m)}{12} + \frac{f'''(m)}{720} + O(f^{(5)}(m)) \]
+-		\normalsize
++	\hsubsection{Cycles}{Cycles}
++		Let $g_S(n)$ be the number of $n$-permutations whose cycle lengths all belong to the set $S$. Then
++		$$\sum_{n=0} ^\infty g_S(n) \frac{x^n}{n!} = \exp\left(\sum_{n\in S} \frac{x^n} {n} \right)$$
+ 
+-	\subsection{Stirling numbers of the first kind}
++	\hsubsection{Stirling 1st}{Stirling numbers of the first kind}
+ 		Number of permutations on $n$ items with $k$ cycles.
+ 		\begin{align*}
+ 			&c(n,k) = c(n-1,k-1) + (n-1) c(n-1,k),\ c(0,0) = 1 \\
+@@ -72,29 +31,38 @@
+ 		$c(8,k) = 8, 0, 5040, 13068, 13132, 6769, 1960, 322, 28, 1$ \\
+ 		$c(n,2) = 0, 0, 1, 3, 11, 50, 274, 1764, 13068, 109584, \dots$
+ 
+-	\subsection{Eulerian numbers}
++	\hsubsection{Eulerian}{Eulerian numbers}
+ 		Number of permutations $\pi \in S_n$ in which exactly $k$ elements are greater than the previous element. $k$ $j$:s s.t. $\pi(j)>\pi(j+1)$, $k+1$ $j$:s s.t. $\pi(j)\geq j$, $k$ $j$:s s.t. $\pi(j)>j$.
+ 		$$E(n,k) = (n-k)E(n-1,k-1) + (k+1)E(n-1,k)$$
+ 		$$E(n,0) = E(n,n-1) = 1$$
+ 		$$E(n,k) = \sum_{j=0}^k(-1)^j\binom{n+1}{j}(k+1-j)^n$$
+ 
+-	\subsection{Stirling numbers of the second kind}
++\section{Partitions}
++	\hsubsection{Stirling 2nd}{Stirling numbers of the second kind}
+ 		Partitions of $n$ distinct elements into exactly $k$ groups.
+ 		$$S(n,k) = S(n-1,k-1) + k S(n-1,k)$$
+ 		$$S(n,1) = S(n,n) = 1$$
+ 		$$S(n,k) = \frac{1}{k!}\sum_{j=0}^k (-1)^{k-j}\binom{k}{j}j^n$$
+ 
+-	\subsection{Bell numbers}
++	\hsubsection{Bell}{Bell numbers}
+ 		Total number of partitions of $n$ distinct elements. $B(n) =$
+ 		$1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147, \dots$. For $p$ prime,
+ 		\[ B(p^m+n)\equiv mB(n)+B(n+1) \pmod{p} \]
+ 
+-	\subsection{Labeled unrooted trees}
+-		\# on $n$ vertices: $n^{n-2}$ \\
+-		\# on $k$ existing trees of size $n_i$: $n_1n_2\cdots n_k n^{k-2}$ \\
+-		\# with degrees $d_i$: $(n-2)! / ((d_1-1)! \cdots (d_n-1)!)$
++	\hsubsection{p(n)}{Partition function}
++		Number of ways of writing $n$ as a sum of positive integers, disregarding the order of the summands.
++		\[ p(0) = 1,\ p(n) = \sum_{k \in \mathbb Z \setminus \{0\}}{(-1)^{k+1} p(n - k(3k-1) / 2)} \]
++		\[ p(n) \sim 0.145 / n \cdot \exp(2.56 \sqrt{n}) \]
+ 
+-	\subsection{Catalan numbers}
++		\begin{center}
++		\begin{tabular}{c|c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c}
++			$n$    & 0 & 1 & 2 & 3 & 4 & 5 & 6  & 7  & 8  & 9  & 20  & 50  & 100 \\ \hline
++			$p(n)$ & 1 & 1 & 2 & 3 & 5 & 7 & 11 & 15 & 22 & 30 & 627 & $\mathtt{\sim}$2e5 & $\mathtt{\sim}$2e8 \\
++		\end{tabular}
++		\end{center}
++
++\section{Classic counts}
++	\hsubsection{Catalan}{Catalan numbers}
+ 		\[ C_n=\frac{1}{n+1}\binom{2n}{n}= \binom{2n}{n}-\binom{2n}{n+1} = \frac{(2n)!}{(n+1)!n!} \]
+ 		\[ C_0=1,\ C_{n+1} = \frac{2(2n+1)}{n+2}C_n,\ C_{n+1}=\sum C_iC_{n-i} \]
+ 		${C_n = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796, 58786, \dots}$
+@@ -107,9 +75,23 @@
+ 			\item permutations of $[n]$ with no 3-term increasing subseq.
+ 		\end{itemize}
+ 
++	\hsubsection{Cayley}{Labeled unrooted trees}
++		\# on $n$ vertices: $n^{n-2}$ \\
++		\# on $k$ existing trees of size $n_i$: $n_1n_2\cdots n_k n^{k-2}$ \\
++		\# with degrees $d_i$: $(n-2)! / ((d_1-1)! \cdots (d_n-1)!)$
++
++	\hsubsection{Burnside}{Burnside's lemma}
++		Given a group $G$ of symmetries and a set $X$, the number of elements of $X$ \emph{up to symmetry} equals
++		 \[ {\frac {1}{|G|}}\sum _{{g\in G}}|X^{g}|, \]
++		 where $X^{g}$ are the elements fixed by $g$ ($g.x = x$).
++
++		 If $f(n)$ counts ``configurations'' (of some sort) of length $n$, we can ignore rotational symmetry using $G = \mathbb Z_n$ to get
++		 \[ g(n) = \frac 1 n \sum_{k=0}^{n-1}{f(\text{gcd}(n, k))} = \frac 1 n \sum_{k|n}{f(k)\phi(n/k)}. \]
++
+ \section{Generating functions}
+ 	% Every identity is checked by doc/note-checks/check_gf.py
+-	\subsection{Dictionary}
++
++	\hsubsection{Gen. functions}{Dictionary}
+ 		OGF $A(x) = \sum_n a_n x^n$; EGF $\hat A(x) = \sum_n a_n x^n / n!$ (labeled objects), so $a_n = n!\,[x^n] \hat A$.
+ 		\begin{center}
+ 		\begin{tabular}{l|l|l}
+@@ -139,7 +121,7 @@
+ 		Unlabeled, $F$ the OGF with $f_k$ objects of size $k$: sequence $\frac1{1-F}$; multiset $\prod_k (1-x^k)^{-f_k} = \exp \sum_{j \ge 1} F(x^j)/j$ (Euler transform);
+ 		set $\prod_k (1+x^k)^{f_k} = \exp \sum_{j \ge 1} (-1)^{j+1} F(x^j)/j$; rooted trees $T = x \exp \sum_{j \ge 1} T(x^j)/j$ ($1, 1, 2, 4, 9, 20, 48, \dots$).
+ 
+-	\subsection{Computing}
++	\hsubsection{Lagrange}{Computing}
+ 		$P/Q$ with $Q(0) = 1$: $a_n = \sum_i c_i a_{n-i}$ for $Q = 1 - \sum_i c_i x^i$ (see \texttt{BostanMori}, \texttt{BerlekampMassey}); partial fractions give closed forms.
+ 
+ 		Lagrange inversion: if $f = x \varphi(f)$ with $\varphi(0) \ne 0$, then $[x^n] f^k = \frac kn [x^{n-k}] \varphi^n$ and $[x^n] H(f) = \frac1n [x^{n-1}] H'\varphi^n$.
+@@ -147,3 +129,18 @@
+ 		$b = e^F$ with $F(0) = 0$: $n b_n = \sum_{k=1}^n k f_k b_{n-k}$ in $O(n^2)$; in $O(n \log n)$ with \texttt{polyExp} (also \texttt{polyLog}, \texttt{polyInv}).
+ 
+ 		Store EGF coefficients as $a_n/n!$ and a product is a plain \texttt{conv}; converting to the sequence $a_n$ multiplies coefficient $n$ by $n!$.
++
++	\hsubsection{Bernoulli}{Bernoulli numbers}
++		EGF of Bernoulli numbers is $B(t)=\frac{t}{e^t-1}$ (FFT-able).
++		$B[0,\ldots] = [1, -\frac{1}{2}, \frac{1}{6}, 0, -\frac{1}{30}, 0, \frac{1}{42}, \ldots]$
++
++		Sums of powers:
++		\small
++		\[ \sum_{i=1}^n n^m = \frac{1}{m+1} \sum_{k=0}^m \binom{m+1}{k} B_k \cdot (n+1)^{m+1-k} \]
++		\normalsize
++
++		Euler-Maclaurin formula for infinite sums:
++		\small
++		\[ \sum_{i=m}^{\infty} f(i) = \int_m^\infty f(x) dx - \sum_{k=1}^\infty \frac{B_k}{k!}f^{(k-1)}(m) \]
++		\[ \approx \int_{m}^\infty f(x)dx + \frac{f(m)}{2} - \frac{f'(m)}{12} + \frac{f'''(m)}{720} + O(f^{(5)}(m)) \]
++		\normalsize
+diff --git a/content/data-structures/chapter.tex b/content/data-structures/chapter.tex
+index 8140d44..9c48b87 100644
+--- a/content/data-structures/chapter.tex
++++ b/content/data-structures/chapter.tex
+@@ -1,19 +1,26 @@
+ \chapter{Data structures}
+ 
++\section{Basics}
+ \kactlimport{OrderStatisticTree.h}
+ % \kactlimport{HashMap.h}
++\kactlimport{FenwickTree.h}
++\kactlimport{RMQ.h}
++% \kactlimport{UnionFind.h}
++\kactlimport{UnionFindRollback.h}
++
++\section{Segment trees}
+ \kactlimport{SegmentTree.h}
+ \kactlimport{LazySegTreeBlock.h}
+ \kactlimport{LazySegTree.h}
+ \kactlimport{PersistentSegmentTree.h}
+-% \kactlimport{UnionFind.h}
+-\kactlimport{UnionFindRollback.h}
+-\kactlimport{DynCon.h}
+-% \kactlimport{SubMatrix.h}
+-\kactlimport{Matrix.h}
++
++\section{Convex hull trick}
+ \kactlimport{LineContainer.h}
+ \kactlimport{LiChao.h}
++
++\section{Other}
+ \kactlimport{Treap.h}
+-\kactlimport{FenwickTree.h}
+-\kactlimport{RMQ.h}
++\kactlimport{DynCon.h}
+ \kactlimport{MoQueries.h}
++% \kactlimport{SubMatrix.h}
++\kactlimport{Matrix.h}
+diff --git a/content/geometry/chapter.tex b/content/geometry/chapter.tex
+index 909f34e..e32c1f7 100644
+--- a/content/geometry/chapter.tex
++++ b/content/geometry/chapter.tex
+@@ -2,43 +2,43 @@
+ 
+ \section{Geometric primitives}
+ 	\kactlimport{Point.h}
+-	\kactlimport{lineDistance.h}
+-	\kactlimport{SegmentDistance.h}
+-	\kactlimport{SegmentIntersection.h}
+-	\kactlimport{lineIntersection.h}
+ 	\kactlimport{sideOf.h}
+ 	\kactlimport{OnSegment.h}
+-	\kactlimport{linearTransformation.h}
++	\kactlimport{lineIntersection.h}
++	\kactlimport{SegmentIntersection.h}
++	\kactlimport{lineDistance.h}
++	\kactlimport{SegmentDistance.h}
+ 	\kactlimport{LineProjectionReflection.h}
+ 	\kactlimport{Angle.h}
++	\kactlimport{linearTransformation.h}
+ 
+ \section{Circles}
++	\kactlimport{circumcircle.h}
++	\kactlimport{MinimumEnclosingCircle.h}
+ 	\kactlimport{CircleIntersection.h}
+-	\kactlimport{CircleTangents.h}
+ 	\kactlimport{CircleLine.h}
++	\kactlimport{CircleTangents.h}
+ 	\kactlimport{CirclePolygonIntersection.h}
+-	\kactlimport{circumcircle.h}
+-	\kactlimport{MinimumEnclosingCircle.h}
+ 	\kactlimport{CircleUnion.h}
+ 
+ \section{Polygons}
+-	\kactlimport{InsidePolygon.h}
+ 	\kactlimport{PolygonArea.h}
++	\kactlimport{InsidePolygon.h}
+ 	\kactlimport{PolygonCenter.h}
+ 	\kactlimport{PolygonCut.h}
+-	\kactlimport{HalfPlane.h}
+-	\kactlimport{PolygonUnion.h}
+ 	\kactlimport{ConvexHull.h}
++	\kactlimport{PointInsideHull.h}
+ 	\kactlimport{HullDiameter.h}
+ 	\kactlimport{HullWidth.h}
+-	\kactlimport{PointInsideHull.h}
+ 	\kactlimport{LineHullIntersection.h}
+ 	\kactlimport{MinkowskiSum.h}
++	\kactlimport{HalfPlane.h}
++	\kactlimport{PolygonUnion.h}
+ 
+ \section{Misc. Point Set Problems}
+ 	\kactlimport{ClosestPair.h}
+-	\kactlimport{ManhattanMST.h}
+ 	\kactlimport{RectangleUnion.h}
++	\kactlimport{ManhattanMST.h}
+ 	\kactlimport{kdTree.h}
+ 	% \kactlimport{DelaunayTriangulation.h}
+ 	% \kactlimport{FastDelaunay.h}
+diff --git a/content/graph/chapter.tex b/content/graph/chapter.tex
+index 5392abb..eb67fd5 100644
+--- a/content/graph/chapter.tex
++++ b/content/graph/chapter.tex
+@@ -5,17 +5,14 @@
+ 	% \kactlimport{FloydWarshall.h}
+ 	% \kactlimport{TopoSort.h}
+ 
+-\section{Shortest paths}
+-	\kactlimport{KShortestPath.h}
+-
+ \section{Network flow}
+-	% \kactlimport{PushRelabel.h}
+-	\kactlimport{MinCostMaxFlow.h}
+-	% \kactlimport{EdmondsKarp.h}
+ 	\kactlimport{Dinic.h}
+ 	\kactlimport{MinCut.h}
+-	\kactlimport{GlobalMinCut.h}
++	\kactlimport{MinCostMaxFlow.h}
++	% \kactlimport{PushRelabel.h}
++	% \kactlimport{EdmondsKarp.h}
+ 	\kactlimport{GomoryHu.h}
++	\kactlimport{GlobalMinCut.h}
+ 
+ \section{Matching}
+ 	\kactlimport{HopcroftKarp.h}
+@@ -26,11 +23,14 @@
+ 
+ \section{DFS algorithms}
+ 	\kactlimport{SCC.h}
++	\kactlimport{2sat.h}
+ 	\kactlimport{BiconnectedComponents.h}
+ 	\kactlimport{BlockCutTree.h}
+-	\kactlimport{DominatorTree.h}
+-	\kactlimport{2sat.h}
+ 	\kactlimport{EulerWalk.h}
++	\kactlimport{DominatorTree.h}
++
++\section{Shortest paths}
++	\kactlimport{KShortestPath.h}
+ 	\kactlimport{MinMeanCycle.h}
+ 
+ % \section{Coloring}
+@@ -47,14 +47,14 @@
+ 	\kactlimport{LCA.h}
+ 	\kactlimport{CompressTree.h}
+ 	\kactlimport{HLD.h}
+-	\kactlimport{TreeIsomorphism.h}
+ 	\kactlimport{CentroidDecomposition.h}
+ 	\kactlimport{DsuOnTree.h}
++	\kactlimport{TreeIsomorphism.h}
+ 	\kactlimport{LinkCutTree.h}
+ 	\kactlimport{DirectedMST.h}
+ 
+ \section{Math}
+-	\subsection{Spanning trees, Euler circuits, disjoint paths}
++	\hsubsection{Matrix-tree}{Spanning trees, Euler circuits, disjoint paths}
+ 		% Matrix-tree (Kirchhoff), BEST and Lindstr\"om--Gessel--Viennot (LGV).
+ 		% Checked by doc/note-checks/check_graph.py; test: stress-tests/graph/matrix-tree.cpp
+ 		Laplacian $L = D - A$, where $A_{ij}$ is the number of edges $i \to j$ (or $i - j$), $D$ the degrees (loops ignored); weights multiply.
+@@ -68,7 +68,7 @@
+ 		LGV lemma: in a DAG with sources $a_1, \dots, a_k$, sinks $b_1, \dots, b_k$ and $M_{ij}$ the number (or weighted sum) of paths $a_i \to b_j$,
+ 		$\det M = \sum \mathrm{sgn}(\sigma) \prod w$ over the systems of vertex-disjoint paths $a_i \to b_{\sigma(i)}$; if only $\sigma = \mathrm{id}$ can occur it counts them.
+ 
+-	\subsection{Flows with lower bounds}
++	\hsubsection{Lower bounds}{Flows with lower bounds}
+ 		% Used in ICPC 2026 Central, problem K (min flow on a DAG with edge and node bounds).
+ 		Edge $u \to v$ with bounds $[l, c]$: give it capacity $c - l$ and set $\mathrm{ex}[v] \mathrel{+}= l$, $\mathrm{ex}[u] \mathrel{-}= l$.
+ 		A node bounded by $[A, B]$ is split into $v_{in} \to v_{out}$ with bounds $[A, B]$.
+@@ -79,7 +79,7 @@
+ 		Paths covering a DAG's vertices: bound every vertex by $[1, \infty]$, connect $s$ to all sources and all sinks to $t$, take the min flow.
+ 		Convex edge costs (e.g.\ $x^2$) in min-cost flow: use parallel unit edges with costs $1, 3, 5, \dots$
+ 
+-	\subsection{Min cut models}
++	\hsubsection{Min cut models}{Min cut models}
+ 		Max-weight closure (choose items, each needs its prerequisites): $s \to i$ with capacity $w_i$ if $w_i > 0$, $i \to t$ with $-w_i$ if $w_i < 0$,
+ 		$i \to j$ with $\infty$ if $i$ needs $j$; answer $= \sum_{w_i > 0} w_i - \mathrm{mincut}$ (chosen items are on the $s$ side).
+ 		Bipartite graph: max matching = min vertex cover (K\"onig), max independent set $= V -$ matching.
+@@ -89,13 +89,13 @@
+ 		Edge-disjoint paths: unit capacities; vertex-disjoint: split $v$ into $v_{in} \to v_{out}$ of capacity 1.
+ 		Two labels per item with pairwise penalties: $s$ side / $t$ side is the label; penalty edges between neighbours (needs submodular costs).
+ 
+-	\subsection{Segment tree graph}
++	\hsubsection{Segment tree graph}{Segment tree graph}
+ 		% Used in ICPC 2026 South, problems G and I.
+ 		To add edges $v \to [l, r]$ cheaply, build a segment tree whose nodes are graph vertices, with edges parent $\to$ child (cost 0), and connect $v$ to the $O(\log N)$ nodes covering $[l, r]$.
+ 		For $[l, r] \to v$ use a second tree with the same leaves and edges child $\to$ parent.
+ 		This gives $O(N + M \log N)$ edges for Dijkstra, SCC, topological sort or BFS.
+ 
+-	\subsection{Erdős–Gallai theorem}
++	\hsubsection{Erdős–Gallai}{Erdős–Gallai theorem}
+ 		% Source: https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Gallai_theorem
+ 		% Test: stress-tests/graph/erdos-gallai.cpp
+ 		A simple graph with node degrees $d_1 \ge \dots \ge d_n$ exists iff $d_1 + \dots + d_n$ is even and for every $k = 1\dots n$,
+diff --git a/content/math/chapter.tex b/content/math/chapter.tex
+index 4e51cc9..8f5edc4 100644
+--- a/content/math/chapter.tex
++++ b/content/math/chapter.tex
+@@ -3,7 +3,7 @@
+ 
+ \chapter{Mathematics}
+ 
+-\section{Trigonometry}
++\hsection{Trigonometry}{Trigonometry}
+ \begin{align*}
+ \sin(v+w)&{}=\sin v\cos w+\cos v\sin w\\
+ \cos(v+w)&{}=\cos v\cos w-\sin v\sin w
+@@ -23,7 +23,7 @@ where $r=\sqrt{a^2+b^2}, \phi=\operatorname{atan2}(b,a)$.
+ 
+ \section{Geometry}
+ 
+-\subsection{Triangles}
++\hsubsection{Triangles}{Triangles}
+ Side lengths: $a,b,c$\\
+ Semiperimeter: $p=\dfrac{a+b+c}{2}$\\
+ Area: $A=\sqrt{p(p-a)(p-b)(p-c)}$\\
+@@ -35,7 +35,7 @@ Law of sines: $\dfrac{\sin\alpha}{a}=\dfrac{\sin\beta}{b}=\dfrac{\sin\gamma}{c}=
+ Law of cosines: $a^2=b^2+c^2-2bc\cos\alpha$\\
+ Law of tangents: $\dfrac{a+b}{a-b}=\dfrac{\tan\dfrac{\alpha+\beta}{2}}{\tan\dfrac{\alpha-\beta}{2}}$\\
+ 
+-\subsection{Quadrilaterals}
++\hsubsection{Quadrilaterals}{Quadrilaterals}
+ With side lengths $a,b,c,d$, diagonals $e, f$, diagonals angle $\theta$, area $A$ and
+ magic flux $F=b^2+d^2-a^2-c^2$:
+ 
+@@ -44,11 +44,11 @@ magic flux $F=b^2+d^2-a^2-c^2$:
+  For cyclic quadrilaterals the sum of opposite angles is $180^\circ$,
+ $ef = ac + bd$, and $A = \sqrt{(p-a)(p-b)(p-c)(p-d)}$.
+ 
+-\subsection{Lattice polygons}
++\hsubsection{Lattice polygons}{Lattice polygons}
+ Pick's theorem: a simple polygon with integer vertices has area $A = I + B/2 - 1$, where $I$, $B$ count the interior and boundary lattice points.
+ The segment from $(x_1,y_1)$ to $(x_2,y_2)$ contains $\gcd(|x_2 - x_1|, |y_2 - y_1|) + 1$ lattice points.
+ 
+-\section{Useful Formulae}
++\hsection{Formulae}{Useful Formulae}
+ \begin{align*}
+ 	\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1-x^2}} &&& \dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1-x^2}} \\
+ 	\dfrac{d}{dx}\tan x = 1+\tan^2 x &&& \dfrac{d}{dx}\arctan x = \dfrac{1}{1+x^2} \\
+diff --git a/content/number-theory/chapter.tex b/content/number-theory/chapter.tex
+index 0e4ed54..557ec04 100644
+--- a/content/number-theory/chapter.tex
++++ b/content/number-theory/chapter.tex
+@@ -1,30 +1,41 @@
+ \chapter{Number theory}
+ 
+ \section{Modular arithmetic}
+-	\kactlimport{ModularArithmetic.h}
+-	\kactlimport{ModInverse.h}
+ 	\kactlimport{ModPow.h}
+-	\kactlimport{ModLog.h}
+-	\kactlimport{ModSum.h}
++	\kactlimport{ModInverse.h}
++	\kactlimport{ModularArithmetic.h}
+ 	\kactlimport{ModMulLL.h}
+ 	\kactlimport{ModSqrt.h}
++	\kactlimport{ModLog.h}
+ 	\kactlimport{PrimitiveRoot.h}
+ 	\kactlimport{DiscreteRoot.h}
++	\kactlimport{ModSum.h}
+ 
+ \section{Primality}
+-	\kactlimport{FastEratosthenes.h}
+ 	\kactlimport{LinearSieve.h}
++	\kactlimport{FastEratosthenes.h}
+ 	\kactlimport{MillerRabin.h}
+ 	\kactlimport{Factor.h}
+ 
++\hsection{Primes}{Primes}
++	$p=962592769$ is such that $2^{21} \mid p-1$, which may be useful. For hashing
++	use 970592641 (31-bit number), 31443539979727 (45-bit), 3006703054056749
++	(52-bit). There are 78498 primes less than 1\,000\,000.
++
++	Primitive roots exist modulo any prime power $p^a$, except for $p = 2, a > 2$, and there are $\phi(\phi(p^a))$ many.
++	For $p = 2, a > 2$, the group $\mathbb Z_{2^a}^\times$ is instead isomorphic to $\mathbb Z_2 \times \mathbb Z_{2^{a-2}}$.
++
++\hsection{Estimates}{Estimates}
++	$\sum_{d|n} d = O(n \log \log n)$.
++
++	The number of divisors of $n$ is at most around 100 for $n < 5e4$, 500 for $n < 1e7$, 2000 for $n < 1e10$, 200\,000 for $n < 1e19$.
++
+ \section{Divisibility}
+-	\kactlimport{euclid.h}
+ 	\kactlimport{FloorDiv.h}
++	\kactlimport{euclid.h}
+ 	% \kactlimport{Euclid.java}
+-	\kactlimport{CRT.h}
+-	\kactlimport{ExLucas.h}
+ 
+-	\subsection{Bézout's identity}
++	\hsubsection{Bézout}{Bézout's identity}
+ 	For $a \neq 0$, $b \neq 0$, then $d=gcd(a,b)$ is the smallest positive integer for which there are integer solutions to
+ 	$$ax+by=d$$
+ 	If $(x,y)$ is one solution, then all solutions are given by
+@@ -33,9 +44,9 @@
+ 	For $a, b > 0$, $x \in [L, R]$ means $t \in [\lceil (L-x_0)g/b \rceil, \lfloor (R-x_0)g/b \rfloor]$ and $y \in [L', R']$ means $t \in [\lceil (y_0-R')g/a \rceil, \lfloor (y_0-L')g/a \rfloor]$:
+ 	intersect the ranges (careful with floor division of negatives). $x + y$ changes by $(b-a)/g$ per step of $t$, so it is minimal at an end of the range.
+ 
+-	% \kactlimport{phiFunction.h}
++	\kactlimport{CRT.h}
+ 
+-	\subsection{Garner's algorithm}
++	\hsubsection{Garner}{Garner's algorithm}
+ 		% Checked by doc/note-checks/check_numbertheory.py
+ 		CRT for pairwise coprime $m_0, \dots, m_{k-1}$ (for two moduli see \texttt{crt}): write $x = x_0 + x_1 m_0 + x_2 m_0 m_1 + \dots + x_{k-1} m_0 \cdots m_{k-2}$ with $0 \le x_i < m_i$. Then
+ 		$x_i = \bigl(a_i - x_0 - x_1 m_0 - \dots - x_{i-1} m_0 \cdots m_{i-2}\bigr)(m_0 \cdots m_{i-1})^{-1} \bmod m_i$, in $O(k^2)$ with the inverses $m_j^{-1} \bmod m_i$ precomputed:\\
+@@ -47,44 +58,16 @@
+ 		\verb@r = x[k-1]; for i = k-2..0:@\\
+ 		\verb@  r = (r*m[i] + x[i]) % M;@
+ 
+-	\subsection{Exponents}
++	\hsubsection{Exponents}{Exponents}
+ 		Generalized Euler: $a^b \equiv a^{(b \bmod \phi(m)) + \phi(m)} \pmod m$ for every $a$ and every $b \ge \log_2 m$ (use it for $a^{b^c}$ and power towers).
+ 		Lifting the exponent: for an odd prime $p$ with $p \mid x - y$ and $p \nmid xy$, $v_p(x^n - y^n) = v_p(x-y) + v_p(n)$;
+ 		if $n$ is odd and $p \mid x + y$, $v_p(x^n + y^n) = v_p(x+y) + v_p(n)$.
+ 		For $p = 2$ and odd $x, y$: $v_2(x^n - y^n) = v_2(x-y)$ for odd $n$, and $v_2(x-y) + v_2(x+y) + v_2(n) - 1$ for even $n$ (so $v_2(x-y) + v_2(n)$ if $4 \mid x - y$).
+ 
+-\section{Fractions}
+-	\kactlimport{ContinuedFractions.h}
+-	\kactlimport{FracBinarySearch.h}
+-
+-\section{Pythagorean Triples}
+- The Pythagorean triples are uniquely generated by
+- \[ a=k\cdot (m^{2}-n^{2}),\ \,b=k\cdot (2mn),\ \,c=k\cdot (m^{2}+n^{2}), \]
+- with $m > n > 0$, $k > 0$, $m \bot n$, and either $m$ or $n$ even.
+-
+-\section{Primes}
+-	$p=962592769$ is such that $2^{21} \mid p-1$, which may be useful. For hashing
+-	use 970592641 (31-bit number), 31443539979727 (45-bit), 3006703054056749
+-	(52-bit). There are 78498 primes less than 1\,000\,000.
+-
+-	Primitive roots exist modulo any prime power $p^a$, except for $p = 2, a > 2$, and there are $\phi(\phi(p^a))$ many.
+-	For $p = 2, a > 2$, the group $\mathbb Z_{2^a}^\times$ is instead isomorphic to $\mathbb Z_2 \times \mathbb Z_{2^{a-2}}$.
+-
+-\section{Floor blocks}
+-	$\lfloor n/i \rfloor$ takes $O(\sqrt n)$ distinct values; the blocks $[l, r]$ with equal $\lfloor n/i \rfloor$ are:\\
+-	\verb@for (l = 1; l <= n; l = r + 1) {@\\
+-	\verb@  r = n / (n / l); ... }@\\
+-	$\lfloor \lfloor n/a \rfloor / b \rfloor = \lfloor n/(ab) \rfloor$, and
+-	$\sum_{i=1}^{n} \lfloor n/i \rfloor = 2 \sum_{i \le \lfloor\sqrt n\rfloor} \lfloor n/i \rfloor - \lfloor\sqrt n\rfloor^2$.
+-	\kactlimport{Lucy.h}
+-	\kactlimport{DuSieve.h}
+-
+-\section{Estimates}
+-	$\sum_{d|n} d = O(n \log \log n)$.
+-
+-	The number of divisors of $n$ is at most around 100 for $n < 5e4$, 500 for $n < 1e7$, 2000 for $n < 1e10$, 200\,000 for $n < 1e19$.
++	\kactlimport{ExLucas.h}
++	% \kactlimport{phiFunction.h}
+ 
+-\section{Mobius Function}
++\hsection{Mobius}{Mobius Function}
+ \[
+ 	\mu(n) = \begin{cases} 0 & n \textrm{ is not square free}\\ 1 & n \textrm{ has even number of prime factors}\\ -1 & n \textrm{ has odd number of prime factors}\\\end{cases}
+ \]
+@@ -97,3 +80,21 @@
+   $ g(n) = \sum_{n|d} f(d) \Leftrightarrow f(n) = \sum_{n|d} \mu(d/n)g(d)$
+ 
+  $ g(n) = \sum_{1 \leq m \leq n} f(\left\lfloor\frac{n}{m}\right \rfloor ) \Leftrightarrow f(n) = \sum_{1\leq m\leq n} \mu(m)g(\left\lfloor\frac{n}{m}\right\rfloor)$
++
++\hsection{Floor blocks}{Floor blocks}
++	$\lfloor n/i \rfloor$ takes $O(\sqrt n)$ distinct values; the blocks $[l, r]$ with equal $\lfloor n/i \rfloor$ are:\\
++	\verb@for (l = 1; l <= n; l = r + 1) {@\\
++	\verb@  r = n / (n / l); ... }@\\
++	$\lfloor \lfloor n/a \rfloor / b \rfloor = \lfloor n/(ab) \rfloor$, and
++	$\sum_{i=1}^{n} \lfloor n/i \rfloor = 2 \sum_{i \le \lfloor\sqrt n\rfloor} \lfloor n/i \rfloor - \lfloor\sqrt n\rfloor^2$.
++	\kactlimport{Lucy.h}
++	\kactlimport{DuSieve.h}
++
++\section{Fractions}
++	\kactlimport{ContinuedFractions.h}
++	\kactlimport{FracBinarySearch.h}
++
++\hsection{Pythagorean}{Pythagorean Triples}
++ The Pythagorean triples are uniquely generated by
++ \[ a=k\cdot (m^{2}-n^{2}),\ \,b=k\cdot (2mn),\ \,c=k\cdot (m^{2}+n^{2}), \]
++ with $m > n > 0$, $k > 0$, $m \bot n$, and either $m$ or $n$ even.
+diff --git a/content/numerical/chapter.tex b/content/numerical/chapter.tex
+index 5ee2b71..c704426 100644
+--- a/content/numerical/chapter.tex
++++ b/content/numerical/chapter.tex
+@@ -3,11 +3,11 @@
+ \section{Polynomials and recurrences}
+   % \kactlimport{Polynomial.h}
+   % \kactlimport{PolyRoots.h}
+-  \kactlimport{PolyInterpolate.h}
+   \kactlimport{LagrangeInterpolation.h}
+   \kactlimport{BerlekampMassey.h}
+   \kactlimport{LinearRecurrence.h}
+   \kactlimport{BostanMori.h}
++  \kactlimport{PolyInterpolate.h}
+ 
+ \section{Optimization}
+   % \kactlimport{GoldenSectionSearch.h}
+@@ -17,21 +17,21 @@
+   \kactlimport{Simplex.h}
+ 
+ \section{Matrices}
+-  % \kactlimport{Determinant.h}
+-  \kactlimport{IntDeterminant.h}
++  \kactlimport{XorBasis.h}
++  \kactlimport{SolveLinearMod.h}
+   \kactlimport{SolveLinear.h}
+   \kactlimport{SolveLinear2.h}
+   \kactlimport{SolveLinearBinary.h}
+-  \kactlimport{SolveLinearMod.h}
+-  \kactlimport{XorBasis.h}
++  % \kactlimport{Determinant.h}
++  \kactlimport{IntDeterminant.h}
+   % \kactlimport{MatrixInverse.h}
+   \kactlimport{MatrixInverse-mod.h}
+   % \kactlimport{Tridiagonal.h}
+ 
+ \section{Fourier transforms}
++	\kactlimport{NumberTheoreticTransform.h}
+ 	\kactlimport{FastFourierTransform.h}
+ 	\kactlimport{FastFourierTransformMod.h}
+-	\kactlimport{NumberTheoreticTransform.h}
++	\kactlimport{PolyOps.h}
+ 	\kactlimport{FastSubsetTransform.h}
+ 	\kactlimport{SubsetConvolution.h}
+-	\kactlimport{PolyOps.h}
+diff --git a/content/strings/chapter.tex b/content/strings/chapter.tex
+index 25bbc14..692cbfc 100644
+--- a/content/strings/chapter.tex
++++ b/content/strings/chapter.tex
+@@ -1,17 +1,17 @@
+ \chapter{Strings}
+ 
++\kactlimport{Hashing.h}
+ \kactlimport{KMP.h}
+ \kactlimport{Zfunc.h}
+ \kactlimport{Manacher.h}
+-\kactlimport{PalindromicTree.h}
+ \kactlimport{MinRotation.h}
++\kactlimport{AhoCorasick.h}
+ \kactlimport{SuffixArray.h}
+ \kactlimport{SuffixAutomaton.h}
+ % \kactlimport{SuffixTree.h}
+-\kactlimport{Hashing.h}
+-\kactlimport{AhoCorasick.h}
++\kactlimport{PalindromicTree.h}
+ 
+-\section{Suffix array and automaton facts}
++\hsection{SA facts}{Suffix array and automaton facts}
+ 	% Checked by doc/note-checks/check_strings.cpp against SuffixArray.h and SuffixAutomaton.h
+ 	With \texttt{lcp[i] = lcp(sa[i], sa[i-1])}: the lcp of two suffixes with ranks $r_1 < r_2$ is $\min \texttt{lcp}[r_1+1 \ldots r_2]$ (a range minimum query).
+ 	Distinct substrings: $\sum_{i \ge 1} (n - \texttt{sa}[i] - \texttt{lcp}[i]) = n(n+1)/2 - \sum \texttt{lcp}$; suffix \texttt{sa[i]} adds the prefixes longer than \texttt{lcp[i]},
+diff --git a/content/tex/kactlpkg.sty b/content/tex/kactlpkg.sty
+index 16e4396..fea7c2d 100644
+--- a/content/tex/kactlpkg.sty
++++ b/content/tex/kactlpkg.sty
+@@ -82,7 +82,7 @@
+ \AtEndDocument{\immediate\write18{rm -f \@builddir/kactl.tmp}}
+ 
+ % Page header: the university on the left, then (centred) the chapter(s) on the page in bold, each followed
+-% by the files that start on the page, and the page number on the right. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
++% by the files and labelled text sections (italics) that start on the page, and the page number on the right. Every file title and chapter heading writes "\kactlhdrentry{page}{F or C}{name}"
+ % to the .aux when its page is shipped out (like \label), so the page is always right, also in multicols;
+ % the header uses what the previous LaTeX run recorded (make kactl runs LaTeX three times).
+ % A page with no entries shows the chapter it is in.
+@@ -101,10 +101,10 @@
+ \let\ps@plain\ps@fancy
+ 
+ \def\kt@lastch{}
+-\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter) or F (file), name
++\newcommand\kactlhdrentry[3]{% read from the .aux: page, C (chapter), F (file) or T (text section), name
+ 	\@ifundefined{kt@hdr@#1}{%
+ 		\expandafter\gdef\csname kt@hdr@#1\endcsname{}%
+-		\if#2F\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
++		\if#2C\else\ifx\kt@lastch\@empty\else % page starts inside a chapter: name it first
+ 			\expandafter\xdef\csname kt@hdr@#1\endcsname{\noexpand\kactlhdrC{\unexpanded\expandafter{\kt@lastch}}}%
+ 		\fi\fi}{}%
+ 	\expandafter\xdef\csname kt@hdr@#1\endcsname{\unexpanded\expandafter\expandafter\expandafter{\csname kt@hdr@#1\endcsname}%
+@@ -117,6 +117,13 @@
+ \newcommand\kactlhdrC[1]{\ifkt@first\kt@firstfalse\else\kactlhdrsep\fi\mbox{\textbf{#1}}\kt@colontrue}
+ \newcommand\kactlhdrF[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\kt@noext#1.\@nil}
+ \def\kt@noext#1.#2\@nil{#1} % file name without its extension
++\newcommand\kactlhdrT[1]{\ifkt@colon:\nobreak\hspace{0.4em}\kt@colonfalse\else\ifkt@first\kt@firstfalse\else\hspace{0.5em}\fi\fi\textit{#1}}
++% Text sections in the header: \hsection{label}{title} and \hsubsection{label}{title} are \section and \subsection whose
++% page header also shows the short label (in italics). The label is written from inside the heading, so it is on the
++% heading's page.
++\newcommand\kactlhdrlabel[1]{\protected@write\@auxout{}{\string\kactlhdrentry{\thepage}{T}{\unexpanded{#1}}}}
++\newcommand\hsection[2]{\section[#2]{#2\kactlhdrlabel{#1}}}
++\newcommand\hsubsection[2]{\subsection[#2]{#2\kactlhdrlabel{#1}}}
+ \newcommand\kactlhdrsep{\hspace{0.9em}$\cdot$\hspace{0.9em}}
+ \newcommand\kt@hdrcontent{\kt@firsttrue\kt@colonfalse
+ 	\@ifundefined{kt@hdr@\thepage}{% no entries on this page: the chapter in effect
+diff --git a/content/various/chapter.tex b/content/various/chapter.tex
+index 6e2d197..d0f3ab1 100644
+--- a/content/various/chapter.tex
++++ b/content/various/chapter.tex
+@@ -13,13 +13,13 @@
+ \section{Dynamic programming}
+ 	% \kactlimport{KnuthDP.h}
+ 	\kactlimport{DivideAndConquerDP.h}
+-	\subsection{Slope trick}
++	\hsubsection{Slope trick}{Slope trick}
+ 		To keep a convex piecewise-linear $f(x)$ with integer slopes, store the points where the slope changes by 1: left ones in a max-heap $L$, right ones in a min-heap $R$, and the minimum value $m$.
+ 		Add $|x - a|$: push $a$ to both heaps, fix the order of the tops, and add the difference to $m$ if they cross.
+ 		Add $\max(0, x - a)$: push $a$ to $L$, move the top of $L$ to $R$.
+ 		Add $\max(0, a - x)$: push $a$ to $R$, move the top of $R$ to $L$.
+ 		Prefix minimum: clear $R$. Shift by $c$: lazy offsets for $L$ and $R$.
+-	\subsection{Sum over subsets (SOS DP)}
++	\hsubsection{SOS DP}{Sum over subsets (SOS DP)}
+ 		Bits are numbered from 0 on the right. Let $S(x,i)$ be the set of submasks $y \subseteq x$ that equal $x$ on all bits $\ge i$ (only the lowest $i$ bits differ),
+ 		e.g.\ $S(1011010_2, 4)$ is the pattern $101?0?0$ with $?$ free: $1010000,1010010,1011000,1011010$.
+ 		Then $S(x,0) = \{x\}$, $S(x,n)$ is all submasks of $x$, and
+@@ -30,7 +30,7 @@
+ 		Supersets: test \verb@~x >> i & 1@ and add \verb@f[x ^ 1 << i]@ (bit $i$ is clear in $x$, so this is $x$ with bit $i$ set). Inverse (Mobius): same loops with \verb@-=@.
+ 		Any other operation works too (max, min, \verb@|@), since the unions are disjoint.
+ 		Pairs with $y \mathbin{\&} z = 0$: $z$ is a submask of $\sim y$.
+-\section{Debugging tricks}
++\hsection{Debugging}{Debugging tricks}
+ 	\begin{itemize}
+ 		\item \verb@signal(SIGSEGV, [](int) { _Exit(0); });@ converts segfaults into Wrong Answers.
+ 			Similarly one can catch SIGABRT (assertion failures) and SIGFPE (zero divisions).
+@@ -59,13 +59,13 @@
+ 
+ \section{Optimization tricks}
+ 	\verb@__builtin_ia32_ldmxcsr(40896);@ disables denormals (which make floats 20x slower near their minimum value).
+-	\subsection{Bit hacks}
++	\hsubsection{Bit hacks}{Bit hacks}
+ 		\begin{itemize}
+ 			\item \verb@x & -x@ is the least bit in \texttt{x}.
+ 			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
+ 			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
+ 		\end{itemize}
+-	\subsection{Pragmas}
++	\hsubsection{Pragmas}{Pragmas}
+ 		\begin{itemize}
+ 			\item \lstinline{#pragma GCC optimize ("Ofast")} will make GCC auto-vectorize loops and optimizes floating points better.
+ 			\item \lstinline{#pragma GCC target ("avx2")} can double performance of vectorized code, but causes crashes on old machines.
+@@ -79,7 +79,7 @@
+ 	% \kactlimport{Unrolling.h}
+ 	% \kactlimport{SIMD.h}
+ 
+-\section{Python}
++\hsection{Python}{Python}
+ 	% Checked on CPython 3.12.3 and PyPy 7.3.15 (Python 3.9.18), the two interpreters of the judge, by doc/note-checks/check_python.py
+ 	\begin{itemize}
+ 		\item Integers are unbounded, but \verb@int(s)@ and \verb@str(x)@ stop at 4300 digits with a \texttt{ValueError}: start with \verb@sys.set_int_max_str_digits(0)@ (a million digits take about 0.5 s).
